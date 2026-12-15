@@ -1,0 +1,239 @@
+{
+ "metadata": {
+  "matchId": "EUW1_TEST1"
+ },
+ "info": {
+  "frames": [
+   {
+    "timestamp": 0,
+    "participantFrames": {
+     "1": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "2": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "3": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "4": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "5": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "6": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "7": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "8": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "9": {
+      "totalGold": 500,
+      "xp": 0
+     },
+     "10": {
+      "totalGold": 500,
+      "xp": 0
+     }
+    },
+    "events": []
+   },
+   {
+    "timestamp": 60000,
+    "participantFrames": {
+     "1": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "2": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "3": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "4": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "5": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "6": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "7": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "8": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "9": {
+      "totalGold": 600,
+      "xp": 100
+     },
+     "10": {
+      "totalGold": 600,
+      "xp": 100
+     }
+    },
+    "events": [
+     {
+      "type": "CHAMPION_KILL",
+      "timestamp": 50000,
+      "killerId": 2,
+      "victimId": 7
+     }
+    ]
+   },
+   {
+    "timestamp": 120000,
+    "participantFrames": {
+     "1": {
+      "totalGold": 900,
+      "xp": 240
+     },
+     "2": {
+      "totalGold": 900,
+      "xp": 240
+     },
+     "3": {
+      "totalGold": 900,
+      "xp": 240
+     },
+     "4": {
+      "totalGold": 900,
+      "xp": 240
+     },
+     "5": {
+      "totalGold": 900,
+      "xp": 240
+     },
+     "6": {
+      "totalGold": 700,
+      "xp": 200
+     },
+     "7": {
+      "totalGold": 700,
+      "xp": 200
+     },
+     "8": {
+      "totalGold": 700,
+      "xp": 200
+     },
+     "9": {
+      "totalGold": 700,
+      "xp": 200
+     },
+     "10": {
+      "totalGold": 700,
+      "xp": 200
+     }
+    },
+    "events": [
+     {
+      "type": "ELITE_MONSTER_KILL",
+      "timestamp": 100000,
+      "killerTeamId": 100,
+      "monsterType": "DRAGON",
+      "monsterSubType": "FIRE_DRAGON"
+     },
+     {
+      "type": "BUILDING_KILL",
+      "timestamp": 110000,
+      "teamId": 200,
+      "buildingType": "TOWER_BUILDING"
+     },
+     {
+      "type": "CHAMPION_KILL",
+      "timestamp": 115000,
+      "killerId": 0,
+      "victimId": 3
+     }
+    ]
+   },
+   {
+    "timestamp": 180000,
+    "participantFrames": {
+     "1": {
+      "totalGold": 1200,
+      "xp": 400
+     },
+     "2": {
+      "totalGold": 1200,
+      "xp": 400
+     },
+     "3": {
+      "totalGold": 1200,
+      "xp": 400
+     },
+     "4": {
+      "totalGold": 1200,
+      "xp": 400
+     },
+     "5": {
+      "totalGold": 1200,
+      "xp": 400
+     },
+     "6": {
+      "totalGold": 1000,
+      "xp": 360
+     },
+     "7": {
+      "totalGold": 1000,
+      "xp": 360
+     },
+     "8": {
+      "totalGold": 1000,
+      "xp": 360
+     },
+     "9": {
+      "totalGold": 1000,
+      "xp": 360
+     },
+     "10": {
+      "totalGold": 1000,
+      "xp": 360
+     }
+    },
+    "events": [
+     {
+      "type": "ELITE_MONSTER_KILL",
+      "timestamp": 150000,
+      "killerTeamId": 200,
+      "monsterType": "BARON_NASHOR"
+     },
+     {
+      "type": "ELITE_MONSTER_KILL",
+      "timestamp": 160000,
+      "killerTeamId": 100,
+      "monsterType": "HORDE"
+     },
+     {
+      "type": "GAME_END",
+      "timestamp": 179000,
+      "realTimestamp": 1767225600000,
+      "winningTeam": 100
+     }
+    ]
+   }
+  ]
+ }
+}

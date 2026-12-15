@@ -1,90 +1,88 @@
-# Proyecto Esports - Predictor LoL & Valorant
+# Portfolio de análisis de LoL competitivo
 
-Aplicacion de prediccion y recomendacion para esports competitivos: League of Legends y Valorant.
+**Cuatro análisis sobre una misma base SQL de partidas profesionales que responden preguntas reales de un staff: a quién seguir en las ERL, qué hará el próximo rival, qué picks funcionan de verdad y en qué minuto se decide una partida. Cada uno se valida contra lo que pasó después (partidas no vistas, backtests semanales, saltos reales de ERL a LEC) y todo se regenera con un solo comando.**
 
-## Funcionalidades
+![Probabilidad de victoria a lo largo de partidas de la liga](reports/winprob/fig_partidas.png)
 
-- **Recoleccion de datos**: consume la Riot Games API para obtener datos de partidas, jugadores y composiciones
-- **Prediccion de draft (LoL)**: recomienda el mejor campeon segun el estado del draft
-- **Recomendacion de builds (LoL)**: sugiere items y runas optimos
-- **Prediccion de composicion (Valorant)**: recomienda agentes segun mapa y composicion parcial
-- **Probabilidad de victoria**: estima las probabilidades de ganar para ambas composiciones
+> ⚠️ **Sobre las cifras de este repositorio.** Al clonarlo, todo funciona sin descargar nada gracias a un
+> **dataset de demostración sintético** con el mismo esquema exacto que Oracle's Elixir (jugadores y equipos
+> ficticios). Las figuras y tablas que ves en `reports/` salen de él y llevan la marca *DATOS SINTÉTICOS*.
+> Con los datos reales basta con `python run_all.py --mode real` ([cómo conseguirlos](data/README.md)): el
+> código es el mismo y se ha probado de extremo a extremo con CSV reales de Oracle's Elixir.
 
-## Stack Tecnologico
+## Los proyectos
 
-| Componente | Tecnologia |
-|------------|-----------|
-| Backend | FastAPI + Uvicorn |
-| Base de datos | SQLite (dev) / PostgreSQL (prod) |
-| ORM | SQLAlchemy 2.0 + Alembic |
-| ML | scikit-learn, XGBoost |
-| Frontend | Streamlit |
-| API externa | Riot Games API |
+| # | Proyecto | Pregunta del staff | Entregables | Detalle |
+|---|---|---|---|---|
+| 1 | **Scouting de ERL** | ¿Qué jugadores de ligas regionales europeas rinden como los que triunfan en LEC, y a cuáles seguir? | Ranking por rol, perfiles de estilo, validación con saltos reales a LEC, [ficha de jugador](reports/scouting/dashboard.html), [resumen de una página](reports/scouting/resumen_una_pagina.pdf), tablas para Power BI | [docs/1_scouting.md](docs/1_scouting.md) |
+| 2 | **Informe de rival automatizado** | ¿Qué necesita saber un entrenador sobre el próximo rival en una página, y puede generarse solo cada semana? | [PDF por rival](reports/rival/informe_ejemplo.pdf), [dashboard](reports/rival/dashboard.html), backtest semana a semana, DAG de Airflow | [docs/2_informe_rival.md](docs/2_informe_rival.md) |
+| 3 | **Análisis de draft** | ¿Qué picks y combinaciones funcionan de verdad, y cuáles parecen buenos solo porque los juegan los mejores equipos? | [Picks infravalorados y sobrevalorados](reports/draft/resumen_draft.md), sinergias, modelo de recomendación evaluado en parches no vistos, [dashboard](reports/draft/dashboard.html) | [docs/3_draft.md](docs/3_draft.md) |
+| 4 | **Probabilidad de victoria en vivo** | ¿Cuánto vale una ventaja de oro, un dragón o una torre según el minuto, y cuándo se decide una partida? | Modelos calibrados (competitivo y ranked), [qué minuto decide una partida](reports/winprob/que_minuto_decide.md), curvas de partidas | [docs/4_probabilidad_victoria.md](docs/4_probabilidad_victoria.md) |
+| 0 | **Base común** | Ingesta relanzable de Oracle's Elixir a un esquema en estrella, limpieza de nombres y Elo | [Esquema SQL](data/schema.sql), [cobertura](reports/base_comun/cobertura_ligas.csv) | [docs/0_base_comun.md](docs/0_base_comun.md) |
 
-## Instalacion
+Los cuatro siguen los mismos criterios: parten de una pregunta que haría un entrenador o un analista,
+incluyen una **validación** y una sección de **limitaciones**, terminan en una **recomendación** que el
+staff podría aplicar y son **reproducibles** (dos ejecuciones desde cero producen ficheros idénticos byte a byte).
+
+## Cómo ejecutarlo
+
+Requisitos: Python 3.10 o superior. Unos 2 minutos en un portátil.
 
 ```bash
-# Clonar el repositorio
 git clone https://github.com/carlos-esplaa/Proyecto_esports.git
 cd Proyecto_esports
-
-# Crear entorno virtual
-python -m venv venv
-venv\Scripts\activate  # Windows
-# source venv/bin/activate  # Linux/Mac
-
-# Instalar dependencias
+python -m venv .venv
+.venv\Scripts\activate            # Windows   (Linux/Mac: source .venv/bin/activate)
 pip install -r requirements.txt
-
-# Configurar variables de entorno
-cp .env.example .env
-# Editar .env con tu API key de Riot Games
+python run_all.py                 # genera los datos demo, los carga en SQL y corre los 4 proyectos
 ```
 
-## Uso
+Los resultados quedan en `reports/<proyecto>/` (cada carpeta tiene un `RESULTADOS.md` autogenerado).
 
-### Backend API
-```bash
-uvicorn app.main:app --reload
-```
-Accede a la documentacion en `http://localhost:8000/docs`
+| Comando | Qué hace |
+|---|---|
+| `python run_all.py --mode real` | Lo mismo con los CSV reales de Oracle's Elixir (se descargan solos si Google Drive lo permite) |
+| `python -m heretics rival --team "Nombre" --until 2026-07-01` | Informe de un rival con datos hasta una fecha (`pip install -e .` habilita también `heretics ...`) |
+| `python -m heretics draft-recommend --side Blue --ally "top=Aatrox,jng=Vi" --enemy "mid=Ahri" --role mid` | Sugiere picks para un draft parcial |
+| `python -m heretics riot-download --max-matches 500` | Descarga timelines de ranked con la API de Riot (necesita `RIOT_API_KEY` en `.env`) |
+| `python -m heretics leaguepedia` | Completa la lista corta del scouting con fichas de Leaguepedia (país, edad, fichajes) |
+| `python -m pytest -q` | Tests (incluida una ejecución completa con datos demo) |
+| `python scripts/build_notebooks.py --execute` | Regenera y ejecuta los notebooks de exploración |
 
-### Recolectar datos
-```bash
-python -m data_pipeline.etl
-```
+Base de datos: SQLite por defecto (`data/heretics_demo.db`). Para PostgreSQL: `docker compose up -d` y
+`DATABASE_URL=postgresql+psycopg://heretics:heretics@localhost:5432/heretics` en `.env`
+(`pip install "psycopg[binary]"`). La automatización semanal está en [dags/heretics_weekly.py](dags/heretics_weekly.py)
+(Airflow, o cron / Programador de tareas, explicado en el propio fichero).
 
-### Entrenar modelos ML
-```bash
-python -m app.ml.train
-```
-
-### Frontend Streamlit
-```bash
-streamlit run frontend/app.py
-```
-
-## Estructura del Proyecto
+## Estructura
 
 ```
-Proyecto_esports/
-├── app/                    # Backend FastAPI
-│   ├── api/v1/endpoints/   # Endpoints REST
-│   ├── models/             # Modelos SQLAlchemy
-│   ├── schemas/            # Schemas Pydantic
-│   ├── services/           # Logica de negocio
-│   ├── ml/                 # Modelos de Machine Learning
-│   └── db/                 # Configuracion base de datos
-├── data_pipeline/          # ETL y recoleccion de datos
-├── frontend/               # Interfaz Streamlit
-├── tests/                  # Tests
-└── notebooks/              # Notebooks de exploracion
+config/settings.yaml      ligas, temporadas, umbrales y pesos de cada proyecto (un único sitio)
+data/                     guía de datos y licencias, esquema SQL, tablas de referencia (campeones, alias)
+  raw/                    datos descargados o generados (no se suben al repositorio)
+src/heretics/             código reutilizable
+  data/                   descarga OE, generador demo, limpieza, ingesta, API de Riot, Leaguepedia
+  common/                 Elo, estadística (Wilson, suavizado, bootstrap), gráficos, informes
+  scouting/ rival/ draft/ winprob/   un módulo por proyecto (métricas, modelos, salidas)
+  templates/              dashboards HTML
+notebooks/                exploración paso a paso (usa el mismo código que el pipeline)
+reports/                  salidas: figuras, PDFs, dashboards, CSV para Power BI, RESULTADOS.md
+docs/                     una página por proyecto: pregunta, datos, método, validación, limitaciones
+dags/                     DAG de Airflow para la actualización semanal
+tests/                    tests unitarios y de extremo a extremo
 ```
 
-## API Endpoints
+## Fuentes y licencias
 
-- `GET /api/v1/lol/champions` - Lista de campeones con estadisticas
-- `POST /api/v1/predict/lol/draft` - Prediccion de draft
-- `POST /api/v1/predict/lol/winrate` - Probabilidad de victoria LoL
-- `GET /api/v1/val/agents` - Lista de agentes Valorant
-- `POST /api/v1/predict/val/composition` - Prediccion de composicion Valorant
+- **Oracle's Elixir** (Tim Sevenhuysen, [oracleselixir.com](https://oracleselixir.com)): estadísticas de
+  partidas profesionales. Fuente principal de los cuatro proyectos. Los CSV no se suben al repositorio.
+- **Leaguepedia** ([lol.fandom.com](https://lol.fandom.com)): fichas y fichajes, contenido CC BY-SA 3.0.
+- **API de Riot Games** ([developer.riotgames.com](https://developer.riotgames.com)): timelines de ranked.
+  Este proyecto no está respaldado por Riot Games.
+
+Detalle y condiciones de uso en [data/README.md](data/README.md).
+
+---
+
+*La primera versión de este repositorio (una app FastAPI + Streamlit de predicción LoL/Valorant) se conserva
+en la rama `legacy/predictor-v1`.*

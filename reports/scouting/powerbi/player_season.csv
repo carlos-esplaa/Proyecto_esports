@@ -1,0 +1,751 @@
+playerid,playername,teamname,league,level,position,year,games,winrate,reliability,composite,league_coef,score,style
+oe:player:demo00001,Nynir,Ember Sharks,LEC,top,top,2024,54,0.5370370370370371,alta,-0.03833896029158536,1.0,-0.03833896029158536,carry de daño · presente en todo el mapa
+oe:player:demo00001,Nynir,Ember Sharks,LEC,top,top,2025,59,0.6440677966101694,alta,0.017878137748489446,1.0,0.017878137748489446,poco daño · juega aislado
+oe:player:demo00001,Nynir,Ember Sharks,LEC,top,top,2026,54,0.5555555555555556,alta,-0.010798662637414627,1.0,-0.010798662637414627,poco daño · juega aislado
+oe:player:demo00002,Drazorul,Ember Sharks,LEC,top,jng,2024,54,0.5370370370370371,alta,0.05208280617464507,1.0,0.05208280617464507,carry de daño · presente en todo el mapa
+oe:player:demo00002,Drazorul,Ember Sharks,LEC,top,jng,2025,59,0.6440677966101694,alta,0.19814085450274943,1.0,0.19814085450274943,carry de daño · presente en todo el mapa
+oe:player:demo00002,Drazorul,Ember Sharks,LEC,top,jng,2026,54,0.5555555555555556,alta,0.20741054659425934,1.0,0.20741054659425934,carry de daño · presente en todo el mapa
+oe:player:demo00003,Botelul90,Ember Sharks,LEC,top,mid,2024,54,0.5370370370370371,alta,-0.24645021612114937,1.0,-0.24645021612114937,poco daño · juega aislado
+oe:player:demo00003,Botelul90,Ember Sharks,LEC,top,mid,2025,59,0.6440677966101694,alta,-0.10859527927200471,1.0,-0.10859527927200471,poco daño · juega aislado
+oe:player:demo00004,Tavzen,Ember Sharks,LEC,top,bot,2024,54,0.5370370370370371,alta,-0.053251085566323096,1.0,-0.053251085566323096,consume recursos · presente en todo el mapa
+oe:player:demo00004,Tavzen,Ember Sharks,LEC,top,bot,2025,59,0.6440677966101694,alta,0.07972946318060167,1.0,0.07972946318060167,consume recursos · presente en todo el mapa
+oe:player:demo00004,Tavzen,Ember Sharks,LEC,top,bot,2026,54,0.5555555555555556,alta,-0.0393377098751623,1.0,-0.0393377098751623,consume recursos · presente en todo el mapa
+oe:player:demo00005,Pekso,Ember Sharks,LEC,top,sup,2024,54,0.5370370370370371,alta,0.32230832498628353,1.0,0.32230832498628353,poco daño · juega aislado
+oe:player:demo00005,Pekso,Ember Sharks,LEC,top,sup,2025,59,0.6440677966101694,alta,0.606594603344304,1.0,0.606594603344304,poco daño · juega aislado
+oe:player:demo00005,Pekso,Ember Sharks,LEC,top,sup,2026,54,0.5555555555555556,alta,0.6203254169803355,1.0,0.6203254169803355,poco daño · juega aislado
+oe:player:demo00006,Savexlix,Emerald Ravens,LEC,top,top,2024,54,0.2962962962962963,alta,-0.2695220392425278,1.0,-0.2695220392425278,poco daño · juega aislado
+oe:player:demo00006,Savexlix,Emerald Ravens,LEC,top,top,2025,54,0.18518518518518517,alta,-0.27379920792796963,1.0,-0.27379920792796963,poco daño · juega aislado
+oe:player:demo00006,Savexlix,Emerald Ravens,LEC,top,top,2026,54,0.2222222222222222,alta,-0.3289331120837722,1.0,-0.3289331120837722,poco daño · juega aislado
+oe:player:demo00007,Lixnirkel,Emerald Ravens,LEC,top,jng,2024,54,0.2962962962962963,alta,-0.3917045182784013,1.0,-0.3917045182784013,poco daño · juega aislado
+oe:player:demo00007,Lixnirkel,Emerald Ravens,LEC,top,jng,2025,54,0.18518518518518517,alta,-0.34582541245559245,1.0,-0.34582541245559245,poco daño · juega aislado
+oe:player:demo00007,Lixnirkel,Emerald Ravens,LEC,top,jng,2026,54,0.2222222222222222,alta,-0.3895805241617737,1.0,-0.3895805241617737,poco daño · juega aislado
+oe:player:demo00008,Kelbotel,Emerald Ravens,LEC,top,mid,2024,54,0.2962962962962963,alta,0.20670312157551085,1.0,0.20670312157551085,carry de daño · presente en todo el mapa
+oe:player:demo00008,Kelbotel,Ember Vipers,NLC,erl,mid,2025,50,0.68,alta,0.7505094757009463,0.651,0.48858166868131603,carry de daño · presente en todo el mapa
+oe:player:demo00008,Kelbotel,Silver Stags,LEC,top,mid,2026,58,0.5344827586206896,alta,0.33056477218254415,1.0,0.33056477218254415,carry de daño · presente en todo el mapa
+oe:player:demo00009,Telpekri,Emerald Ravens,LEC,top,bot,2024,54,0.2962962962962963,alta,-0.42623746183756717,1.0,-0.42623746183756717,juega con pocos recursos · juega aislado
+oe:player:demo00009,Telpekri,Emerald Ravens,LEC,top,bot,2025,54,0.18518518518518517,alta,-0.5293607747293981,1.0,-0.5293607747293981,juega con pocos recursos · juega aislado
+oe:player:demo00010,Draulxa,Emerald Ravens,LEC,top,sup,2024,54,0.2962962962962963,alta,0.17296759079608584,1.0,0.17296759079608584,carry de daño · presente en todo el mapa
+oe:player:demo00011,Kaionul,Scarlet Owls,LEC,top,top,2024,54,0.12962962962962962,alta,-0.5964497205957613,1.0,-0.5964497205957613,poco daño · juega aislado
+oe:player:demo00012,Zorzorbo,Scarlet Owls,LEC,top,jng,2024,54,0.12962962962962962,alta,-0.1726163254325575,1.0,-0.1726163254325575,carry de daño · presente en todo el mapa
+oe:player:demo00012,Zorzorbo,Shadow Sharks,LEC,top,jng,2025,54,0.4074074074074074,alta,-0.12853191979038592,1.0,-0.12853191979038592,carry de daño · presente en todo el mapa
+oe:player:demo00012,Zorzorbo,Obsidian Ravens,PRM,erl,jng,2026,41,0.6585365853658537,alta,0.32228668596218507,1.0,0.32228668596218507,carry de daño · presente en todo el mapa
+oe:player:demo00013,Samar,Scarlet Owls,LEC,top,mid,2024,54,0.12962962962962962,alta,-0.020587477558570016,1.0,-0.020587477558570016,carry de daño · presente en todo el mapa
+oe:player:demo00013,Samar,Scarlet Owls,LEC,top,mid,2025,54,0.25925925925925924,alta,-0.013941931224199943,1.0,-0.013941931224199943,carry de daño · presente en todo el mapa
+oe:player:demo00013,Samar,Scarlet Owls,LEC,top,mid,2026,54,0.05555555555555555,alta,-0.207917865033484,1.0,-0.207917865033484,carry de daño · presente en todo el mapa
+oe:player:demo00014,Moashkel,Scarlet Owls,LEC,top,bot,2024,54,0.12962962962962962,alta,-0.5910416145784427,1.0,-0.5910416145784427,juega con pocos recursos · juega aislado
+oe:player:demo00015,Sasaash,Scarlet Owls,LEC,top,sup,2024,54,0.12962962962962962,alta,-0.7283500429460178,1.0,-0.7283500429460178,poco daño · juega aislado
+oe:player:demo00015,Sasaash,Scarlet Owls,LEC,top,sup,2025,54,0.25925925925925924,alta,-0.5630537136505069,1.0,-0.5630537136505069,poco daño · juega aislado
+oe:player:demo00015,Sasaash,Scarlet Owls,LEC,top,sup,2026,54,0.05555555555555555,alta,-0.5017073487654932,1.0,-0.5017073487654932,poco daño · juega aislado
+oe:player:demo00016,Zenvextel,Atlas Phoenix,LEC,top,top,2024,74,0.7162162162162162,alta,-0.06014905926896735,1.0,-0.06014905926896735,poco daño · juega aislado
+oe:player:demo00016,Zenvextel,Atlas Phoenix,LEC,top,top,2025,71,0.7323943661971831,alta,-0.03198485919473026,1.0,-0.03198485919473026,poco daño · juega aislado
+oe:player:demo00016,Zenvextel,Atlas Phoenix,LEC,top,top,2026,72,0.8055555555555556,alta,0.0770082872517335,1.0,0.0770082872517335,poco daño · juega aislado
+oe:player:demo00017,Nirzenvin,Atlas Phoenix,LEC,top,jng,2024,74,0.7162162162162162,alta,0.09241939032522603,1.0,0.09241939032522603,poco daño · juega aislado
+oe:player:demo00017,Nirzenvin,Atlas Phoenix,LEC,top,jng,2025,71,0.7323943661971831,alta,0.2161623713714801,1.0,0.2161623713714801,poco daño · juega aislado
+oe:player:demo00017,Nirzenvin,Atlas Phoenix,LEC,top,jng,2026,72,0.8055555555555556,alta,0.20616959325235445,1.0,0.20616959325235445,poco daño · juega aislado
+oe:player:demo00018,Ashsodra41,Atlas Phoenix,LEC,top,mid,2024,74,0.7162162162162162,alta,0.20905905137443884,1.0,0.20905905137443884,carry de daño · presente en todo el mapa
+oe:player:demo00018,Ashsodra41,Atlas Phoenix,LEC,top,mid,2025,71,0.7323943661971831,alta,0.2244324608530648,1.0,0.2244324608530648,carry de daño · presente en todo el mapa
+oe:player:demo00018,Ashsodra41,Atlas Phoenix,LEC,top,mid,2026,72,0.8055555555555556,alta,0.2895787610691233,1.0,0.2895787610691233,carry de daño · presente en todo el mapa
+oe:player:demo00019,Drany,Atlas Phoenix,LEC,top,bot,2024,74,0.7162162162162162,alta,0.06021587667728525,1.0,0.06021587667728525,consume recursos · presente en todo el mapa
+oe:player:demo00019,Drany,Atlas Phoenix,LEC,top,bot,2025,71,0.7323943661971831,alta,0.11671403776273523,1.0,0.11671403776273523,consume recursos · presente en todo el mapa
+oe:player:demo00019,Drany,Atlas Phoenix,LEC,top,bot,2026,72,0.8055555555555556,alta,0.10252894741810999,1.0,0.10252894741810999,consume recursos · presente en todo el mapa
+oe:player:demo00020,Nyzen,Atlas Phoenix,LEC,top,sup,2024,74,0.7162162162162162,alta,0.17031418944678173,1.0,0.17031418944678173,carry de daño · presente en todo el mapa
+oe:player:demo00020,Nyzen,Atlas Phoenix,LEC,top,sup,2025,71,0.7323943661971831,alta,0.22996934394240015,1.0,0.22996934394240015,carry de daño · presente en todo el mapa
+oe:player:demo00021,Katav,Shadow Sharks,LEC,top,top,2024,63,0.6507936507936508,alta,0.32601813610720853,1.0,0.32601813610720853,carry de daño · presente en todo el mapa
+oe:player:demo00022,Torzordra,Shadow Sharks,LEC,top,jng,2024,63,0.6507936507936508,alta,-0.08909572715549582,1.0,-0.08909572715549582,poco daño · juega aislado
+oe:player:demo00022,Torzordra,Wild Orcas,LEC,top,jng,2025,54,0.48148148148148145,alta,-0.055990159834867936,1.0,-0.055990159834867936,poco daño · juega aislado
+oe:player:demo00023,Fixazor,Shadow Sharks,LEC,top,mid,2024,63,0.6507936507936508,alta,-0.1708048372703087,1.0,-0.1708048372703087,poco daño · juega aislado
+oe:player:demo00023,Fixazor,Shadow Sharks,LEC,top,mid,2025,54,0.4074074074074074,alta,-0.3286918633768608,1.0,-0.3286918633768608,poco daño · juega aislado
+oe:player:demo00023,Fixazor,Shadow Sharks,LEC,top,mid,2026,58,0.5344827586206896,alta,-0.2509392470536554,1.0,-0.2509392470536554,poco daño · juega aislado
+oe:player:demo00024,Saqu,Shadow Sharks,LEC,top,bot,2024,63,0.6507936507936508,alta,0.6177487939596633,1.0,0.6177487939596633,consume recursos · presente en todo el mapa
+oe:player:demo00024,Saqu,Shadow Sharks,LEC,top,bot,2025,54,0.4074074074074074,alta,0.3530628070196513,1.0,0.3530628070196513,consume recursos · presente en todo el mapa
+oe:player:demo00024,Saqu,Shadow Sharks,LEC,top,bot,2026,58,0.5344827586206896,alta,0.5539591058650679,1.0,0.5539591058650679,consume recursos · presente en todo el mapa
+oe:player:demo00025,Melvin,Shadow Sharks,LEC,top,sup,2024,63,0.6507936507936508,alta,0.053544187340420414,1.0,0.053544187340420414,poco daño · juega aislado
+oe:player:demo00025,Melvin,Silver Lynx,LVP SL,erl,sup,2025,43,0.5581395348837209,alta,0.19914045266573704,0.767,0.1527407271946203,poco daño · juega aislado
+oe:player:demo00025,Melvin,Silver Lynx,LVP SL,erl,sup,2026,41,0.6829268292682927,alta,0.3148360270033521,0.767,0.24147923271157107,poco daño · juega aislado
+oe:player:demo00026,Kelulri,Wild Orcas,LEC,top,top,2024,56,0.5,alta,0.362230297716566,1.0,0.362230297716566,carry de daño · presente en todo el mapa
+oe:player:demo00026,Kelulri,Wild Orcas,LEC,top,top,2025,54,0.48148148148148145,alta,0.2739409482400613,1.0,0.2739409482400613,carry de daño · presente en todo el mapa
+oe:player:demo00027,Vextor,Wild Orcas,LEC,top,jng,2024,56,0.5,alta,0.0807281033059212,1.0,0.0807281033059212,carry de daño · presente en todo el mapa
+oe:player:demo00027,Vextor,Ember Serpents,LVP SL,erl,jng,2025,38,0.5526315789473685,alta,0.42370189038839606,0.767,0.3249793499278998,carry de daño · presente en todo el mapa
+oe:player:demo00027,Vextor,Wild Orcas,LEC,top,jng,2026,54,0.48148148148148145,alta,0.3552977023881246,1.0,0.3552977023881246,carry de daño · presente en todo el mapa
+oe:player:demo00028,Lony,Wild Orcas,LEC,top,mid,2024,56,0.5,alta,-0.3607041793311354,1.0,-0.3607041793311354,poco daño · juega aislado
+oe:player:demo00028,Lony,Wild Orcas,LEC,top,mid,2025,54,0.48148148148148145,alta,-0.4205608937508963,1.0,-0.4205608937508963,poco daño · juega aislado
+oe:player:demo00028,Lony,Wild Orcas,LEC,top,mid,2026,54,0.48148148148148145,alta,-0.3729534277089301,1.0,-0.3729534277089301,poco daño · juega aislado
+oe:player:demo00029,Quzor,Wild Orcas,LEC,top,bot,2024,56,0.5,alta,-0.00035919147138799843,1.0,-0.00035919147138799843,consume recursos · presente en todo el mapa
+oe:player:demo00029,Quzor,Wild Orcas,LEC,top,bot,2025,54,0.48148148148148145,alta,-0.0760753548405562,1.0,-0.0760753548405562,juega con pocos recursos · juega aislado
+oe:player:demo00029,Quzor,Wild Orcas,LEC,top,bot,2026,54,0.48148148148148145,alta,-0.03853566933252216,1.0,-0.03853566933252216,consume recursos · presente en todo el mapa
+oe:player:demo00030,Monyso,Wild Orcas,LEC,top,sup,2024,56,0.5,alta,0.12331503411064657,1.0,0.12331503411064657,poco daño · juega aislado
+oe:player:demo00030,Monyso,Obsidian Cobras,LVP SL,erl,sup,2025,36,0.5,alta,0.3957067245471011,0.767,0.30350705772762654,poco daño · juega aislado
+oe:player:demo00031,Lixulso48,Atlas Tide,LEC,top,top,2024,73,0.821917808219178,alta,0.5580785593954797,1.0,0.5580785593954797,carry de daño · presente en todo el mapa
+oe:player:demo00031,Lixulso48,Atlas Tide,LEC,top,top,2025,69,0.7246376811594203,alta,0.6264846938739965,1.0,0.6264846938739965,carry de daño · presente en todo el mapa
+oe:player:demo00031,Lixulso48,Atlas Tide,LEC,top,top,2026,63,0.7142857142857143,alta,0.7805972115430785,1.0,0.7805972115430785,carry de daño · presente en todo el mapa
+oe:player:demo00032,Xanirul,Atlas Tide,LEC,top,jng,2024,73,0.821917808219178,alta,0.1829349869596538,1.0,0.1829349869596538,poco daño · juega aislado
+oe:player:demo00032,Xanirul,Atlas Tide,LEC,top,jng,2025,69,0.7246376811594203,alta,0.1552235613708046,1.0,0.1552235613708046,poco daño · juega aislado
+oe:player:demo00032,Xanirul,Atlas Tide,LEC,top,jng,2026,63,0.7142857142857143,alta,0.20457387663980475,1.0,0.20457387663980475,carry de daño · presente en todo el mapa
+oe:player:demo00033,Sotelsa,Atlas Tide,LEC,top,mid,2024,73,0.821917808219178,alta,-0.03586402724375448,1.0,-0.03586402724375448,poco daño · juega aislado
+oe:player:demo00033,Sotelsa,Atlas Tide,LEC,top,mid,2025,69,0.7246376811594203,alta,-0.06883543705746341,1.0,-0.06883543705746341,poco daño · juega aislado
+oe:player:demo00033,Sotelsa,Atlas Tide,LEC,top,mid,2026,63,0.7142857142857143,alta,-0.04693624730039541,1.0,-0.04693624730039541,poco daño · juega aislado
+oe:player:demo00034,Loloqu,Atlas Tide,LEC,top,bot,2024,73,0.821917808219178,alta,0.5605899058488153,1.0,0.5605899058488153,consume recursos · presente en todo el mapa
+oe:player:demo00034,Loloqu,Atlas Tide,LEC,top,bot,2025,69,0.7246376811594203,alta,0.3161830462072029,1.0,0.3161830462072029,consume recursos · presente en todo el mapa
+oe:player:demo00035,Gartavkel,Atlas Tide,LEC,top,sup,2024,73,0.821917808219178,alta,-0.0843032112384866,1.0,-0.0843032112384866,carry de daño · presente en todo el mapa
+oe:player:demo00036,Zorpek,Cobalt Jackals,LEC,top,top,2024,60,0.6,alta,-0.00840008595273066,1.0,-0.00840008595273066,poco daño · juega aislado
+oe:player:demo00036,Zorpek,Ivory Phoenix,LFL,erl,top,2025,43,0.6046511627906976,alta,0.15972202518556372,0.915,0.1461456530447908,poco daño · juega aislado
+oe:player:demo00036,Zorpek,Ivory Phoenix,LFL,erl,top,2026,38,0.5526315789473685,alta,-0.015396446616688845,0.915,-0.014087748654270293,poco daño · juega aislado
+oe:player:demo00037,Quvexul,Cobalt Jackals,LEC,top,jng,2024,60,0.6,alta,0.2771328169149695,1.0,0.2771328169149695,carry de daño · presente en todo el mapa
+oe:player:demo00037,Quvexul,Cobalt Jackals,LEC,top,jng,2025,64,0.640625,alta,0.3001305506034783,1.0,0.3001305506034783,carry de daño · presente en todo el mapa
+oe:player:demo00037,Quvexul,Cobalt Jackals,LEC,top,jng,2026,67,0.7164179104477612,alta,0.429083653254789,1.0,0.429083653254789,carry de daño · presente en todo el mapa
+oe:player:demo00038,Saiondra,Cobalt Jackals,LEC,top,mid,2024,60,0.6,alta,0.752873751010998,1.0,0.752873751010998,carry de daño · presente en todo el mapa
+oe:player:demo00038,Saiondra,Cobalt Jackals,LEC,top,mid,2025,64,0.640625,alta,0.8537334361249582,1.0,0.8537334361249582,carry de daño · presente en todo el mapa
+oe:player:demo00038,Saiondra,Cobalt Jackals,LEC,top,mid,2026,67,0.7164179104477612,alta,0.843776242328405,1.0,0.843776242328405,carry de daño · presente en todo el mapa
+oe:player:demo00039,Bomel,Cobalt Jackals,LEC,top,bot,2024,60,0.6,alta,-0.10952181846737999,1.0,-0.10952181846737999,juega con pocos recursos · juega aislado
+oe:player:demo00039,Bomel,Cobalt Jackals,LEC,top,bot,2025,64,0.640625,alta,-0.17040585705367592,1.0,-0.17040585705367592,juega con pocos recursos · juega aislado
+oe:player:demo00039,Bomel,Ember Bulls,LFL,erl,bot,2026,43,0.627906976744186,alta,0.2855929799021154,0.915,0.2613175766104356,consume recursos · presente en todo el mapa
+oe:player:demo00040,Mobomar,Cobalt Jackals,LEC,top,sup,2024,60,0.6,alta,0.2030102879346774,1.0,0.2030102879346774,poco daño · juega aislado
+oe:player:demo00040,Mobomar,Cobalt Jackals,LEC,top,sup,2025,64,0.640625,alta,0.30828245185790343,1.0,0.30828245185790343,poco daño · juega aislado
+oe:player:demo00041,Lixsazen,Silver Stags,LEC,top,top,2024,54,0.42592592592592593,alta,-0.13361565628733624,1.0,-0.13361565628733624,poco daño · juega aislado
+oe:player:demo00041,Lixsazen,Frost Panthers,LFL,erl,top,2025,39,0.46153846153846156,alta,0.0122073128509554,0.915,0.01116969125862419,carry de daño · presente en todo el mapa
+oe:player:demo00041,Lixsazen,Wild Orcas,LEC,top,top,2026,54,0.48148148148148145,alta,0.0837309762678785,1.0,0.0837309762678785,carry de daño · presente en todo el mapa
+oe:player:demo00042,Garlo,Silver Stags,LEC,top,jng,2024,54,0.42592592592592593,alta,0.00926222424112269,1.0,0.00926222424112269,carry de daño · presente en todo el mapa
+oe:player:demo00042,Garlo,Silver Stags,LEC,top,jng,2025,57,0.543859649122807,alta,0.2322056611104339,1.0,0.2322056611104339,carry de daño · presente en todo el mapa
+oe:player:demo00042,Garlo,Storm Stags,PRM,erl,jng,2026,36,0.4722222222222222,alta,0.254143283493537,1.0,0.254143283493537,carry de daño · presente en todo el mapa
+oe:player:demo00043,Telvin,Silver Stags,LEC,top,mid,2024,54,0.42592592592592593,alta,-0.04901974948298359,1.0,-0.04901974948298359,poco daño · juega aislado
+oe:player:demo00043,Telvin,Silver Stags,LEC,top,mid,2025,57,0.543859649122807,alta,-0.0861033960787772,1.0,-0.0861033960787772,poco daño · juega aislado
+oe:player:demo00043,Telvin,Ember Vipers,NLC,erl,mid,2026,45,0.7555555555555555,alta,0.3280185424965762,0.651,0.2135400711652711,carry de daño · presente en todo el mapa
+oe:player:demo00044,Kadra,Silver Stags,LEC,top,bot,2024,54,0.42592592592592593,alta,0.0952937067168675,1.0,0.0952937067168675,consume recursos · presente en todo el mapa
+oe:player:demo00044,Kadra,Silver Stags,LEC,top,bot,2025,57,0.543859649122807,alta,0.14064458155856047,1.0,0.14064458155856047,consume recursos · presente en todo el mapa
+oe:player:demo00044,Kadra,Silver Stags,LEC,top,bot,2026,58,0.5344827586206896,alta,0.21612610518861394,1.0,0.21612610518861394,consume recursos · presente en todo el mapa
+oe:player:demo00045,Pekulpek,Silver Stags,LEC,top,sup,2024,54,0.42592592592592593,alta,-0.22916716415269148,1.0,-0.22916716415269148,poco daño · juega aislado
+oe:player:demo00045,Pekulpek,Silver Stags,LEC,top,sup,2025,57,0.543859649122807,alta,-0.06670908209691405,1.0,-0.06670908209691405,poco daño · juega aislado
+oe:player:demo00045,Pekulpek,Silver Stags,LEC,top,sup,2026,58,0.5344827586206896,alta,-0.055529538137915536,1.0,-0.055529538137915536,poco daño · juega aislado
+oe:player:demo00046,Dradra,Ivory Panthers,LEC,top,top,2024,54,0.09259259259259259,alta,-0.36312506623508223,1.0,-0.36312506623508223,carry de daño · presente en todo el mapa
+oe:player:demo00046,Dradra,Ivory Panthers,LEC,top,top,2025,54,0.2037037037037037,alta,-0.23176945878327007,1.0,-0.23176945878327007,carry de daño · presente en todo el mapa
+oe:player:demo00046,Dradra,Ivory Panthers,LEC,top,top,2026,54,0.18518518518518517,alta,-0.27544858867482414,1.0,-0.27544858867482414,carry de daño · presente en todo el mapa
+oe:player:demo00047,Telgar,Ivory Panthers,LEC,top,jng,2024,54,0.09259259259259259,alta,-0.18409891690936248,1.0,-0.18409891690936248,poco daño · juega aislado
+oe:player:demo00048,Drarenion,Ivory Panthers,LEC,top,mid,2024,54,0.09259259259259259,alta,-0.3994356560094674,1.0,-0.3994356560094674,poco daño · juega aislado
+oe:player:demo00048,Drarenion,Ivory Panthers,LEC,top,mid,2025,54,0.2037037037037037,alta,-0.1883037343742399,1.0,-0.1883037343742399,poco daño · juega aislado
+oe:player:demo00048,Drarenion,Ember Bulls,LFL,erl,mid,2026,43,0.627906976744186,alta,0.20665868885863004,0.915,0.18909270030564648,poco daño · juega aislado
+oe:player:demo00049,Ionlixri,Ivory Panthers,LEC,top,bot,2024,54,0.09259259259259259,alta,-0.37032126541076155,1.0,-0.37032126541076155,juega con pocos recursos · juega aislado
+oe:player:demo00049,Ionlixri,Ivory Panthers,LEC,top,bot,2025,54,0.2037037037037037,alta,-0.43708112260457577,1.0,-0.43708112260457577,juega con pocos recursos · juega aislado
+oe:player:demo00049,Ionlixri,Ivory Panthers,LEC,top,bot,2026,54,0.18518518518518517,alta,-0.28133118306435484,1.0,-0.28133118306435484,juega con pocos recursos · juega aislado
+oe:player:demo00050,Martav,Ivory Panthers,LEC,top,sup,2024,54,0.09259259259259259,alta,-0.09273519358532169,1.0,-0.09273519358532169,carry de daño · presente en todo el mapa
+oe:player:demo00050,Martav,Ivory Panthers,LEC,top,sup,2025,54,0.2037037037037037,alta,0.07312996398438429,1.0,0.07312996398438429,carry de daño · presente en todo el mapa
+oe:player:demo00050,Martav,Ivory Panthers,LEC,top,sup,2026,54,0.18518518518518517,alta,0.18446144278217766,1.0,0.18446144278217766,carry de daño · presente en todo el mapa
+oe:player:demo00051,Sarenzor,Wild Hornets,LFL,erl,top,2024,36,0.19444444444444445,alta,-0.3144454257166893,0.915,-0.28771756453077074,poco daño · juega aislado
+oe:player:demo00051,Sarenzor,Wild Hornets,LFL,erl,top,2025,36,0.3611111111111111,alta,-0.4196565025984803,0.915,-0.3839856998776095,poco daño · juega aislado
+oe:player:demo00051,Sarenzor,Wild Hornets,LFL,erl,top,2026,38,0.5,alta,-0.21817889399970186,0.915,-0.19963368800972722,poco daño · juega aislado
+oe:player:demo00052,Vexrivin,Wild Hornets,LFL,erl,jng,2024,36,0.19444444444444445,alta,0.03715971945720972,0.915,0.034001143303346894,carry de daño · presente en todo el mapa
+oe:player:demo00052,Vexrivin,Wild Hornets,LFL,erl,jng,2025,36,0.3611111111111111,alta,0.04093816084258508,0.915,0.03745841717096535,poco daño · juega aislado
+oe:player:demo00052,Vexrivin,Wild Hornets,LFL,erl,jng,2026,38,0.5,alta,0.2714059976554127,0.915,0.2483364878547026,carry de daño · presente en todo el mapa
+oe:player:demo00053,Ionlix,Wild Hornets,LFL,erl,mid,2024,36,0.19444444444444445,alta,0.004725372442104471,0.915,0.004323715784525592,poco daño · juega aislado
+oe:player:demo00053,Ionlix,Wild Hornets,LFL,erl,mid,2025,36,0.3611111111111111,alta,0.08109804020865735,0.915,0.07420470679092148,carry de daño · presente en todo el mapa
+oe:player:demo00054,Xatel,Wild Hornets,LFL,erl,bot,2024,36,0.19444444444444445,alta,-0.20107224990283495,0.915,-0.183981108661094,juega con pocos recursos · juega aislado
+oe:player:demo00054,Xatel,Wild Hornets,LFL,erl,bot,2025,36,0.3611111111111111,alta,-0.15610773915776396,0.915,-0.14283858132935404,juega con pocos recursos · juega aislado
+oe:player:demo00055,Drarenash,Wild Hornets,LFL,erl,sup,2024,36,0.19444444444444445,alta,-0.22916951392970364,0.915,-0.20969010524567883,poco daño · juega aislado
+oe:player:demo00055,Drarenash,Wild Hornets,LFL,erl,sup,2025,36,0.3611111111111111,alta,-0.18237124306847705,0.915,-0.1668696874076565,poco daño · juega aislado
+oe:player:demo00056,Ashmar,Solar Rams,LFL,erl,top,2024,45,0.7333333333333333,alta,0.0224663319193683,0.915,0.020556693706221995,poco daño · juega aislado
+oe:player:demo00056,Ashmar,Solar Rams,LFL,erl,top,2025,44,0.6136363636363636,alta,0.07087734444815769,0.915,0.06485277017006429,poco daño · juega aislado
+oe:player:demo00056,Ashmar,Solar Rams,LFL,erl,top,2026,50,0.72,alta,-0.07872144056473473,0.915,-0.07203011811673228,poco daño · juega aislado
+oe:player:demo00057,Tavkelbo,Solar Rams,LFL,erl,jng,2024,45,0.7333333333333333,alta,0.7067259409184794,0.915,0.6466542359404087,carry de daño · presente en todo el mapa
+oe:player:demo00057,Tavkelbo,Solar Rams,LFL,erl,jng,2025,44,0.6136363636363636,alta,0.6526463011994234,0.915,0.5971713655974724,carry de daño · presente en todo el mapa
+oe:player:demo00057,Tavkelbo,Solar Rams,LFL,erl,jng,2026,50,0.72,alta,0.6600669826501464,0.915,0.603961289124884,carry de daño · presente en todo el mapa
+oe:player:demo00058,Fiul,Solar Rams,LFL,erl,mid,2024,45,0.7333333333333333,alta,0.08899645333776807,0.915,0.08143175480405779,poco daño · juega aislado
+oe:player:demo00058,Fiul,Solar Rams,LFL,erl,mid,2025,44,0.6136363636363636,alta,0.06587311747491444,0.915,0.06027390248954671,poco daño · juega aislado
+oe:player:demo00058,Fiul,Solar Rams,LFL,erl,mid,2026,50,0.72,alta,-0.03657371048397373,0.915,-0.033464945092835964,poco daño · juega aislado
+oe:player:demo00059,Markelnir,Solar Rams,LFL,erl,bot,2024,45,0.7333333333333333,alta,-0.2318275745350872,0.915,-0.2121222306996048,juega con pocos recursos · juega aislado
+oe:player:demo00059,Markelnir,Solar Rams,LFL,erl,bot,2025,44,0.6136363636363636,alta,-0.26040383449849663,0.915,-0.23826950856612442,juega con pocos recursos · juega aislado
+oe:player:demo00059,Markelnir,Solar Rams,LFL,erl,bot,2026,50,0.72,alta,-0.34693981188301615,0.915,-0.3174499278729598,juega con pocos recursos · juega aislado
+oe:player:demo00060,Vexionsa,Solar Rams,LFL,erl,sup,2024,45,0.7333333333333333,alta,0.3552744675529666,0.915,0.32507613781096445,poco daño · juega aislado
+oe:player:demo00060,Vexionsa,Solar Rams,LFL,erl,sup,2025,44,0.6136363636363636,alta,0.22631783483754223,0.915,0.20708081887635116,poco daño · juega aislado
+oe:player:demo00060,Vexionsa,Solar Rams,LFL,erl,sup,2026,50,0.72,alta,0.20813493427980978,0.915,0.19044346486602595,poco daño · juega aislado
+oe:player:demo00061,Telritav,Frost Titans,LFL,erl,top,2024,36,0.3888888888888889,alta,-0.11677282167931084,0.915,-0.10684713183656942,carry de daño · presente en todo el mapa
+oe:player:demo00061,Telritav,Frost Titans,LFL,erl,top,2025,43,0.5116279069767442,alta,-0.05215556647081824,0.915,-0.047722343320798694,carry de daño · presente en todo el mapa
+oe:player:demo00061,Telritav,Frost Titans,LFL,erl,top,2026,36,0.4166666666666667,alta,-0.11171172281319877,0.915,-0.10221622637407687,carry de daño · presente en todo el mapa
+oe:player:demo00062,Zorgar,Frost Titans,LFL,erl,jng,2024,36,0.3888888888888889,alta,-0.3140548015594184,0.915,-0.28736014342686783,poco daño · juega aislado
+oe:player:demo00062,Zorgar,Frost Titans,LFL,erl,jng,2025,43,0.5116279069767442,alta,-0.2249833848833388,0.915,-0.205859797168255,poco daño · juega aislado
+oe:player:demo00062,Zorgar,Frost Titans,LFL,erl,jng,2026,36,0.4166666666666667,alta,-0.12191118623119941,0.915,-0.11154873540154747,poco daño · juega aislado
+oe:player:demo00063,Draul,Frost Titans,LFL,erl,mid,2024,36,0.3888888888888889,alta,0.38936749819774946,0.915,0.3562712608509408,carry de daño · presente en todo el mapa
+oe:player:demo00063,Draul,Frost Titans,LFL,erl,mid,2025,43,0.5116279069767442,alta,0.5332342938159538,0.915,0.48790937884159774,carry de daño · presente en todo el mapa
+oe:player:demo00063,Draul,Frost Titans,LFL,erl,mid,2026,36,0.4166666666666667,alta,0.45340889259975725,0.915,0.4148691367287779,carry de daño · presente en todo el mapa
+oe:player:demo00064,Vinmar,Frost Titans,LFL,erl,bot,2024,36,0.3888888888888889,alta,-0.006023504296663551,0.915,-0.00551150643144715,juega con pocos recursos · juega aislado
+oe:player:demo00064,Vinmar,Frost Titans,LFL,erl,bot,2025,43,0.5116279069767442,alta,-0.08056400713562137,0.915,-0.07371606652909356,juega con pocos recursos · juega aislado
+oe:player:demo00064,Vinmar,Frost Titans,LFL,erl,bot,2026,36,0.4166666666666667,alta,-0.11127456908348891,0.915,-0.10181623071139236,juega con pocos recursos · juega aislado
+oe:player:demo00065,Telmo,Frost Titans,LFL,erl,sup,2024,36,0.3888888888888889,alta,-0.35778745667773454,0.915,-0.3273755228601271,carry de daño · presente en todo el mapa
+oe:player:demo00065,Telmo,Frost Titans,LFL,erl,sup,2025,43,0.5116279069767442,alta,-0.3869861001094045,0.915,-0.35409228160010514,carry de daño · presente en todo el mapa
+oe:player:demo00065,Telmo,Frost Titans,LFL,erl,sup,2026,36,0.4166666666666667,alta,-0.38321380050106096,0.915,-0.3506406274584708,carry de daño · presente en todo el mapa
+oe:player:demo00066,Sovex46,Ivory Phoenix,LFL,erl,top,2024,38,0.39473684210526316,alta,-0.05579746338327571,0.915,-0.051054678995697274,poco daño · juega aislado
+oe:player:demo00066,Sovex46,Cobalt Jackals,LEC,top,top,2025,64,0.640625,alta,-0.26638973595974025,1.0,-0.26638973595974025,poco daño · juega aislado
+oe:player:demo00066,Sovex46,Cobalt Jackals,LEC,top,top,2026,67,0.7164179104477612,alta,-0.1346391230950631,1.0,-0.1346391230950631,poco daño · juega aislado
+oe:player:demo00067,Gartav,Ivory Phoenix,LFL,erl,jng,2024,38,0.39473684210526316,alta,-0.25159814399992586,0.915,-0.23021230175993218,poco daño · juega aislado
+oe:player:demo00067,Gartav,Ivory Phoenix,LFL,erl,jng,2025,43,0.6046511627906976,alta,-0.2735617449216411,0.915,-0.25030899660330164,poco daño · juega aislado
+oe:player:demo00067,Gartav,Ivory Phoenix,LFL,erl,jng,2026,38,0.5526315789473685,alta,-0.35216626966036857,0.915,-0.32223213673923723,poco daño · juega aislado
+oe:player:demo00068,Marpek,Ivory Phoenix,LFL,erl,mid,2024,38,0.39473684210526316,alta,0.21383480244636716,0.915,0.19565884423842594,carry de daño · presente en todo el mapa
+oe:player:demo00068,Marpek,Ivory Phoenix,LFL,erl,mid,2025,43,0.6046511627906976,alta,0.173794095864095,0.915,0.15902159771564692,carry de daño · presente en todo el mapa
+oe:player:demo00068,Marpek,Ivory Phoenix,LFL,erl,mid,2026,38,0.5526315789473685,alta,0.1904479429933356,0.915,0.17425986783890207,carry de daño · presente en todo el mapa
+oe:player:demo00069,Bovinmel,Ivory Phoenix,LFL,erl,bot,2024,38,0.39473684210526316,alta,-0.24036388209812287,0.915,-0.21993295211978245,juega con pocos recursos · juega aislado
+oe:player:demo00070,Sari43,Ivory Phoenix,LFL,erl,sup,2024,38,0.39473684210526316,alta,-0.4228011342510519,0.915,-0.38686303783971254,poco daño · juega aislado
+oe:player:demo00070,Sari43,Ivory Phoenix,LFL,erl,sup,2025,43,0.6046511627906976,alta,-0.3528187648333482,0.915,-0.3228291698225136,poco daño · juega aislado
+oe:player:demo00070,Sari43,Ivory Phoenix,LFL,erl,sup,2026,38,0.5526315789473685,alta,-0.4304471571662916,0.915,-0.39385914880715683,poco daño · juega aislado
+oe:player:demo00071,Vexpekri,Ember Bulls,LFL,erl,top,2024,47,0.851063829787234,alta,0.17928103639749188,0.915,0.1640421483037051,poco daño · juega aislado
+oe:player:demo00071,Vexpekri,Ember Bulls,LFL,erl,top,2025,38,0.5526315789473685,alta,0.16762252634370106,0.915,0.15337461160448648,carry de daño · presente en todo el mapa
+oe:player:demo00072,Nirfizen,Ember Bulls,LFL,erl,jng,2024,47,0.851063829787234,alta,0.5192666303145819,0.915,0.47512896673784244,carry de daño · presente en todo el mapa
+oe:player:demo00072,Nirfizen,Ember Bulls,LFL,erl,jng,2025,38,0.5526315789473685,alta,0.31420339993573526,0.915,0.28749611094119776,carry de daño · presente en todo el mapa
+oe:player:demo00073,Ashvexlo,Ember Bulls,LFL,erl,mid,2024,47,0.851063829787234,alta,0.22678672735472172,0.915,0.20750985552957038,poco daño · juega aislado
+oe:player:demo00074,Rengarvin13,Ember Bulls,LFL,erl,bot,2024,47,0.851063829787234,alta,0.5660567406376623,0.915,0.517941917683461,consume recursos · presente en todo el mapa
+oe:player:demo00074,Rengarvin13,Scarlet Owls,LEC,top,bot,2025,54,0.25925925925925924,alta,0.14645568094003775,1.0,0.14645568094003775,consume recursos · presente en todo el mapa
+oe:player:demo00074,Rengarvin13,Scarlet Owls,LEC,top,bot,2026,54,0.05555555555555555,alta,0.08107495490021069,1.0,0.08107495490021069,juega con pocos recursos · juega aislado
+oe:player:demo00075,Zenzorion,Ember Bulls,LFL,erl,sup,2024,47,0.851063829787234,alta,0.07582576021158052,0.915,0.06938057059359617,poco daño · juega aislado
+oe:player:demo00075,Zenzorion,Emerald Ravens,LEC,top,sup,2025,54,0.18518518518518517,alta,-0.2973499204269256,1.0,-0.2973499204269256,carry de daño · presente en todo el mapa
+oe:player:demo00075,Zenzorion,Emerald Ravens,LEC,top,sup,2026,54,0.2222222222222222,alta,-0.1975956634300615,1.0,-0.1975956634300615,carry de daño · presente en todo el mapa
+oe:player:demo00076,Xakelny,Frost Panthers,LFL,erl,top,2024,41,0.5121951219512195,alta,0.2720058420860926,0.915,0.24888534550877472,carry de daño · presente en todo el mapa
+oe:player:demo00076,Xakelny,Silver Stags,LEC,top,top,2025,57,0.543859649122807,alta,-0.08502909609827185,1.0,-0.08502909609827185,carry de daño · presente en todo el mapa
+oe:player:demo00076,Xakelny,Crimson Bulls,PRM,erl,top,2026,36,0.3611111111111111,alta,-0.1693541721047173,1.0,-0.1693541721047173,poco daño · juega aislado
+oe:player:demo00077,Rentor,Frost Panthers,LFL,erl,jng,2024,41,0.5121951219512195,alta,-0.3655380544252882,0.915,-0.3344673197991387,poco daño · juega aislado
+oe:player:demo00078,Vintelmar,Frost Panthers,LFL,erl,mid,2024,41,0.5121951219512195,alta,-0.05709118391483234,0.915,-0.05223843328207159,poco daño · juega aislado
+oe:player:demo00078,Vintelmar,Frost Panthers,LFL,erl,mid,2025,39,0.46153846153846156,alta,-0.21128607723259232,0.915,-0.19332676066782198,poco daño · juega aislado
+oe:player:demo00079,Rentav,Frost Panthers,LFL,erl,bot,2024,41,0.5121951219512195,alta,0.09017717909060932,0.915,0.08251211886790753,consume recursos · presente en todo el mapa
+oe:player:demo00079,Rentav,Frost Panthers,LFL,erl,bot,2025,39,0.46153846153846156,alta,0.09542690052896756,0.915,0.08731561398400532,consume recursos · presente en todo el mapa
+oe:player:demo00079,Rentav,Frost Panthers,LFL,erl,bot,2026,38,0.47368421052631576,alta,-0.05264978968295868,0.915,-0.04817455755990719,juega con pocos recursos · juega aislado
+oe:player:demo00080,Ioniontel,Frost Panthers,LFL,erl,sup,2024,41,0.5121951219512195,alta,-0.3978310908749657,0.915,-0.3640154481505936,poco daño · juega aislado
+oe:player:demo00080,Ioniontel,Frost Panthers,LFL,erl,sup,2025,39,0.46153846153846156,alta,-0.33767624504109234,0.915,-0.3089737642125995,carry de daño · presente en todo el mapa
+oe:player:demo00080,Ioniontel,Frost Panthers,LFL,erl,sup,2026,38,0.47368421052631576,alta,-0.3201109661163077,0.915,-0.29290153399642155,poco daño · juega aislado
+oe:player:demo00081,Lomarbo,Obsidian Phoenix Academy,LFL,erl,top,2024,38,0.47368421052631576,alta,0.20449541504106478,0.915,0.1871133047625743,carry de daño · presente en todo el mapa
+oe:player:demo00081,Lomarbo,Obsidian Phoenix Academy,LFL,erl,top,2025,36,0.4444444444444444,alta,0.1867916392171936,0.915,0.17091434988373216,carry de daño · presente en todo el mapa
+oe:player:demo00081,Lomarbo,Scarlet Owls,LEC,top,top,2026,54,0.05555555555555555,alta,-0.42727422932750525,1.0,-0.42727422932750525,carry de daño · presente en todo el mapa
+oe:player:demo00082,Vintor,Obsidian Phoenix Academy,LFL,erl,jng,2024,38,0.47368421052631576,alta,-0.20523332055792065,0.915,-0.1877884883104974,poco daño · juega aislado
+oe:player:demo00082,Vintor,Obsidian Phoenix Academy,LFL,erl,jng,2025,36,0.4444444444444444,alta,-0.21029396762584948,0.915,-0.1924189803776523,poco daño · juega aislado
+oe:player:demo00082,Vintor,Obsidian Phoenix Academy,LFL,erl,jng,2026,36,0.2777777777777778,alta,-0.18524648297591462,0.915,-0.16950053192296188,poco daño · juega aislado
+oe:player:demo00083,Kazen,Obsidian Phoenix Academy,LFL,erl,mid,2024,38,0.47368421052631576,alta,-0.357614807256714,0.915,-0.32721754863989333,poco daño · juega aislado
+oe:player:demo00083,Kazen,Obsidian Phoenix Academy,LFL,erl,mid,2025,36,0.4444444444444444,alta,-0.29436041095545384,0.915,-0.26933977602424025,poco daño · juega aislado
+oe:player:demo00083,Kazen,Obsidian Phoenix Academy,LFL,erl,mid,2026,36,0.2777777777777778,alta,-0.43851875955143965,0.915,-0.4012446649895673,poco daño · juega aislado
+oe:player:demo00084,Xalixpek69,Obsidian Phoenix Academy,LFL,erl,bot,2024,38,0.47368421052631576,alta,0.14463588662928245,0.915,0.13234183626579346,consume recursos · presente en todo el mapa
+oe:player:demo00084,Xalixpek69,Obsidian Phoenix Academy,LFL,erl,bot,2025,36,0.4444444444444444,alta,-0.04434133229161853,0.915,-0.04057231904683096,juega con pocos recursos · juega aislado
+oe:player:demo00084,Xalixpek69,Obsidian Phoenix Academy,LFL,erl,bot,2026,36,0.2777777777777778,alta,-0.07083782723916966,0.915,-0.06481661192384024,juega con pocos recursos · juega aislado
+oe:player:demo00085,Vinzennir,Obsidian Phoenix Academy,LFL,erl,sup,2024,38,0.47368421052631576,alta,0.32142164504266496,0.915,0.2941008052140385,carry de daño · presente en todo el mapa
+oe:player:demo00085,Vinzennir,Obsidian Phoenix Academy,LFL,erl,sup,2025,36,0.4444444444444444,alta,0.2543630590325853,0.915,0.23274219901481558,carry de daño · presente en todo el mapa
+oe:player:demo00085,Vinzennir,Obsidian Phoenix Academy,LFL,erl,sup,2026,36,0.2777777777777778,alta,0.1137904023798475,0.915,0.10411821817756046,carry de daño · presente en todo el mapa
+oe:player:demo00086,Drakelso,Obsidian Owls,LFL,erl,top,2024,36,0.3055555555555556,alta,-0.49506880489727795,0.915,-0.4529879564810093,poco daño · juega aislado
+oe:player:demo00086,Drakelso,Obsidian Owls,LFL,erl,top,2025,36,0.25,alta,-0.4273234397537794,0.915,-0.39100094737470814,poco daño · juega aislado
+oe:player:demo00086,Drakelso,Obsidian Owls,LFL,erl,top,2026,36,0.16666666666666666,alta,-0.3578085009196216,0.915,-0.32739477834145375,poco daño · juega aislado
+oe:player:demo00087,Kelkelso,Obsidian Owls,LFL,erl,jng,2024,36,0.3055555555555556,alta,-0.13589766501436748,0.915,-0.12434636348814625,carry de daño · presente en todo el mapa
+oe:player:demo00087,Kelkelso,Obsidian Owls,LFL,erl,jng,2025,36,0.25,alta,-0.1765992481364405,0.915,-0.16158831204484309,poco daño · juega aislado
+oe:player:demo00087,Kelkelso,Obsidian Owls,LFL,erl,jng,2026,36,0.16666666666666666,alta,-0.19482920456482777,0.915,-0.1782687221768174,poco daño · juega aislado
+oe:player:demo00088,Nykatav,Obsidian Owls,LFL,erl,mid,2024,36,0.3055555555555556,alta,-0.26438957549439035,0.915,-0.24191646157736718,poco daño · juega aislado
+oe:player:demo00088,Nykatav,Obsidian Owls,LFL,erl,mid,2025,36,0.25,alta,-0.2801284782688872,0.915,-0.2563175576160318,poco daño · juega aislado
+oe:player:demo00088,Nykatav,Obsidian Owls,LFL,erl,mid,2026,36,0.16666666666666666,alta,-0.38401222605174806,0.915,-0.35137118683734947,poco daño · juega aislado
+oe:player:demo00089,Kafi,Obsidian Owls,LFL,erl,bot,2024,36,0.3055555555555556,alta,-0.16995976430812593,0.915,-0.15551318434193523,juega con pocos recursos · juega aislado
+oe:player:demo00089,Kafi,Obsidian Owls,LFL,erl,bot,2025,36,0.25,alta,-0.24736974099026482,0.915,-0.2263433130060923,juega con pocos recursos · juega aislado
+oe:player:demo00089,Kafi,Obsidian Owls,LFL,erl,bot,2026,36,0.16666666666666666,alta,-0.12262309291199514,0.915,-0.11220013001447555,juega con pocos recursos · juega aislado
+oe:player:demo00090,Ionvin,Obsidian Owls,LFL,erl,sup,2024,36,0.3055555555555556,alta,-0.11019261209871024,0.915,-0.10082624007031987,carry de daño · presente en todo el mapa
+oe:player:demo00090,Ionvin,Obsidian Owls,LFL,erl,sup,2025,36,0.25,alta,-0.2158545793362354,0.915,-0.1975069400926554,carry de daño · presente en todo el mapa
+oe:player:demo00090,Ionvin,Obsidian Owls,LFL,erl,sup,2026,36,0.16666666666666666,alta,-0.22245574906783702,0.915,-0.20354701039707088,carry de daño · presente en todo el mapa
+oe:player:demo00091,Keltavvex,Frost Hornets Academy,LFL,erl,top,2024,36,0.5277777777777778,alta,0.14096260074083117,0.915,0.12898077967786054,carry de daño · presente en todo el mapa
+oe:player:demo00091,Keltavvex,Frost Hornets Academy,LFL,erl,top,2025,38,0.4473684210526316,alta,-0.0008714511693383706,0.915,-0.0007973778199446091,carry de daño · presente en todo el mapa
+oe:player:demo00091,Keltavvex,Frost Hornets Academy,LFL,erl,top,2026,38,0.5,alta,0.12457090371097537,0.915,0.11398237689554247,carry de daño · presente en todo el mapa
+oe:player:demo00092,Kellixren,Frost Hornets Academy,LFL,erl,jng,2024,36,0.5277777777777778,alta,0.038097776608839375,0.915,0.03485946559708803,poco daño · juega aislado
+oe:player:demo00092,Kellixren,Frost Hornets Academy,LFL,erl,jng,2025,38,0.4473684210526316,alta,-0.14927627501375687,0.915,-0.13658779163758755,poco daño · juega aislado
+oe:player:demo00092,Kellixren,Frost Hornets Academy,LFL,erl,jng,2026,38,0.5,alta,-0.09110225673180558,0.915,-0.08335856490960211,poco daño · juega aislado
+oe:player:demo00093,Torka93,Frost Hornets Academy,LFL,erl,mid,2024,36,0.5277777777777778,alta,-0.18182739632694797,0.915,-0.1663720676391574,poco daño · juega aislado
+oe:player:demo00094,Tavfimo62,Frost Hornets Academy,LFL,erl,bot,2024,36,0.5277777777777778,alta,0.003460240028777972,0.915,0.0031661196263318447,juega con pocos recursos · juega aislado
+oe:player:demo00095,Kelquvex,Frost Hornets Academy,LFL,erl,sup,2024,36,0.5277777777777778,alta,0.5594840023680175,0.915,0.511927862166736,poco daño · juega aislado
+oe:player:demo00095,Kelquvex,Frost Hornets Academy,LFL,erl,sup,2025,38,0.4473684210526316,alta,0.5380951520265476,0.915,0.49235706410429103,poco daño · juega aislado
+oe:player:demo00095,Kelquvex,Frost Hornets Academy,LFL,erl,sup,2026,38,0.5,alta,0.5205370055854254,0.915,0.47629136011066425,poco daño · juega aislado
+oe:player:demo00096,Zennir,Ember Ravens,LFL,erl,top,2024,39,0.46153846153846156,alta,0.1325893836142788,0.915,0.12131928600706511,carry de daño · presente en todo el mapa
+oe:player:demo00096,Zennir,Ember Ravens,LFL,erl,top,2025,45,0.6666666666666666,alta,0.20091047191980382,0.915,0.1838330818066205,carry de daño · presente en todo el mapa
+oe:player:demo00096,Zennir,Ember Ravens,LFL,erl,top,2026,43,0.627906976744186,alta,0.4189422157452402,0.915,0.3833321274068948,carry de daño · presente en todo el mapa
+oe:player:demo00097,Telgartel,Ember Ravens,LFL,erl,jng,2024,39,0.46153846153846156,alta,-0.12997447687209707,0.915,-0.11892664633796882,poco daño · juega aislado
+oe:player:demo00098,Vinvinkel,Ember Ravens,LFL,erl,mid,2024,39,0.46153846153846156,alta,-0.2483536077814654,0.915,-0.22724355112004085,poco daño · juega aislado
+oe:player:demo00099,Ashzenzen,Ember Ravens,LFL,erl,bot,2024,39,0.46153846153846156,alta,0.015726861120868095,0.915,0.014390077925594307,consume recursos · presente en todo el mapa
+oe:player:demo00099,Ashzenzen,Ember Ravens,LFL,erl,bot,2025,45,0.6666666666666666,alta,0.04352153013727183,0.915,0.03982220007560373,consume recursos · presente en todo el mapa
+oe:player:demo00099,Ashzenzen,Ember Ravens,LFL,erl,bot,2026,43,0.627906976744186,alta,0.2586072810440166,0.915,0.2366256621552752,consume recursos · presente en todo el mapa
+oe:player:demo00100,Kelvintav42,Ember Ravens,LFL,erl,sup,2024,39,0.46153846153846156,alta,0.2463510838522908,0.915,0.22541124172484608,carry de daño · presente en todo el mapa
+oe:player:demo00101,Somo81,Silver Rams,LVP SL,erl,top,2024,44,0.45454545454545453,alta,-0.028872807421234728,0.767,-0.022145443292087036,poco daño · juega aislado
+oe:player:demo00101,Somo81,Silver Rams,LVP SL,erl,top,2025,36,0.4444444444444444,alta,-0.0470124676455673,0.767,-0.03605856268415012,poco daño · juega aislado
+oe:player:demo00101,Somo81,Silver Rams,LVP SL,erl,top,2026,39,0.5128205128205128,alta,0.0020645969432569263,0.767,0.0015835458554780625,poco daño · juega aislado
+oe:player:demo00102,Kelvex,Silver Rams,LVP SL,erl,jng,2024,44,0.45454545454545453,alta,-0.16008475882025472,0.767,-0.12278501001513537,carry de daño · presente en todo el mapa
+oe:player:demo00102,Kelvex,Silver Rams,LVP SL,erl,jng,2025,36,0.4444444444444444,alta,-0.13298569650740927,0.767,-0.10200002922118291,poco daño · juega aislado
+oe:player:demo00102,Kelvex,Silver Rams,LVP SL,erl,jng,2026,39,0.5128205128205128,alta,-0.08571378471717667,0.767,-0.0657424728780745,poco daño · juega aislado
+oe:player:demo00103,Tavsaren,Silver Rams,LVP SL,erl,mid,2024,44,0.45454545454545453,alta,-0.13169961348612197,0.767,-0.10101360354385555,poco daño · juega aislado
+oe:player:demo00103,Tavsaren,Silver Rams,LVP SL,erl,mid,2025,36,0.4444444444444444,alta,-0.2879304935883512,0.767,-0.22084268858226538,poco daño · juega aislado
+oe:player:demo00103,Tavsaren,Silver Rams,LVP SL,erl,mid,2026,39,0.5128205128205128,alta,-0.20617098869319253,0.767,-0.15813314832767866,poco daño · juega aislado
+oe:player:demo00104,Fivin,Silver Rams,LVP SL,erl,bot,2024,44,0.45454545454545453,alta,0.31534902885546084,0.767,0.24187270513213846,consume recursos · presente en todo el mapa
+oe:player:demo00104,Fivin,Silver Rams,LVP SL,erl,bot,2025,36,0.4444444444444444,alta,0.25613527235705524,0.767,0.19645575389786138,consume recursos · presente en todo el mapa
+oe:player:demo00104,Fivin,Silver Rams,LVP SL,erl,bot,2026,39,0.5128205128205128,alta,0.4152409178764108,0.767,0.3184897840112071,consume recursos · presente en todo el mapa
+oe:player:demo00105,Rilo,Silver Rams,LVP SL,erl,sup,2024,44,0.45454545454545453,alta,-0.22899804437803728,0.767,-0.1756415000379546,carry de daño · presente en todo el mapa
+oe:player:demo00106,Renvexnir,Velvet Wyverns,LVP SL,erl,top,2024,39,0.5897435897435898,alta,-0.18383917379129236,0.767,-0.14100464629792125,poco daño · juega aislado
+oe:player:demo00106,Renvexnir,Velvet Wyverns,LVP SL,erl,top,2025,42,0.5714285714285714,alta,-0.04706818601323898,0.767,-0.036101298672154294,poco daño · juega aislado
+oe:player:demo00107,Lixlofi97,Velvet Wyverns,LVP SL,erl,jng,2024,39,0.5897435897435898,alta,0.25928853105043,0.767,0.1988743033156798,carry de daño · presente en todo el mapa
+oe:player:demo00107,Lixlofi97,Velvet Wyverns,LVP SL,erl,jng,2025,42,0.5714285714285714,alta,0.16564966428565733,0.767,0.12705329250709918,carry de daño · presente en todo el mapa
+oe:player:demo00107,Lixlofi97,Velvet Wyverns,LVP SL,erl,jng,2026,36,0.5555555555555556,alta,0.15944670083698737,0.767,0.12229561954196931,carry de daño · presente en todo el mapa
+oe:player:demo00108,Zorny,Velvet Wyverns,LVP SL,erl,mid,2024,39,0.5897435897435898,alta,0.2652672802348415,0.767,0.20346000394012342,carry de daño · presente en todo el mapa
+oe:player:demo00108,Zorny,Velvet Wyverns,LVP SL,erl,mid,2025,42,0.5714285714285714,alta,0.30442664574273814,0.767,0.23349523728468016,carry de daño · presente en todo el mapa
+oe:player:demo00108,Zorny,Ember Sharks,LEC,top,mid,2026,54,0.5555555555555556,alta,-0.06279466594112819,1.0,-0.06279466594112819,poco daño · juega aislado
+oe:player:demo00109,Mofilix,Velvet Wyverns,LVP SL,erl,bot,2024,39,0.5897435897435898,alta,-0.0993065088201596,0.767,-0.07616809226506241,consume recursos · presente en todo el mapa
+oe:player:demo00110,Kellix,Velvet Wyverns,LVP SL,erl,sup,2024,39,0.5897435897435898,alta,-0.5332996241669891,0.767,-0.40904081173608065,poco daño · juega aislado
+oe:player:demo00110,Kellix,Velvet Wyverns,LVP SL,erl,sup,2025,42,0.5714285714285714,alta,-0.6189749590476505,0.767,-0.474753793589548,poco daño · juega aislado
+oe:player:demo00111,Pekfiash,Obsidian Cobras,LVP SL,erl,top,2024,46,0.6086956521739131,alta,0.0155203179256124,0.767,0.01190408384894471,poco daño · juega aislado
+oe:player:demo00112,Ionvinmar,Obsidian Cobras,LVP SL,erl,jng,2024,46,0.6086956521739131,alta,0.07970808734686446,0.767,0.061136102995045044,poco daño · juega aislado
+oe:player:demo00112,Ionvinmar,Obsidian Cobras,LVP SL,erl,jng,2025,36,0.5,alta,-0.008707056870146147,0.767,-0.006678312619402095,poco daño · juega aislado
+oe:player:demo00112,Ionvinmar,Obsidian Cobras,LVP SL,erl,jng,2026,40,0.55,alta,-0.050755465184116694,0.767,-0.038929441796217504,poco daño · juega aislado
+oe:player:demo00113,Ulny,Obsidian Cobras,LVP SL,erl,mid,2024,46,0.6086956521739131,alta,-0.21324373008537495,0.767,-0.1635579409754826,poco daño · juega aislado
+oe:player:demo00113,Ulny,Obsidian Cobras,LVP SL,erl,mid,2025,36,0.5,alta,-0.24133745800584308,0.767,-0.18510583029048164,poco daño · juega aislado
+oe:player:demo00113,Ulny,Obsidian Cobras,LVP SL,erl,mid,2026,40,0.55,alta,-0.22865906624213062,0.767,-0.1753815038077142,poco daño · juega aislado
+oe:player:demo00114,Ulren,Obsidian Cobras,LVP SL,erl,bot,2024,46,0.6086956521739131,alta,0.22040922766292398,0.767,0.16905387761746268,juega con pocos recursos · juega aislado
+oe:player:demo00114,Ulren,Obsidian Cobras,LVP SL,erl,bot,2025,36,0.5,alta,0.19387766354977792,0.767,0.14870416794267968,juega con pocos recursos · juega aislado
+oe:player:demo00114,Ulren,Obsidian Cobras,LVP SL,erl,bot,2026,40,0.55,alta,0.1770431707865281,0.767,0.13579211199326705,juega con pocos recursos · juega aislado
+oe:player:demo00115,Somo,Obsidian Cobras,LVP SL,erl,sup,2024,46,0.6086956521739131,alta,0.022056196422326427,0.767,0.01691710265592437,poco daño · juega aislado
+oe:player:demo00115,Somo,Wild Orcas,LEC,top,sup,2025,54,0.48148148148148145,alta,-0.1685228131133337,1.0,-0.1685228131133337,carry de daño · presente en todo el mapa
+oe:player:demo00115,Somo,Wild Orcas,LEC,top,sup,2026,54,0.48148148148148145,alta,-0.17008418973460665,1.0,-0.17008418973460665,poco daño · juega aislado
+oe:player:demo00116,Renmo,Silver Lynx,LVP SL,erl,top,2024,36,0.5277777777777778,alta,0.3051349525395006,0.767,0.23403850859779698,carry de daño · presente en todo el mapa
+oe:player:demo00116,Renmo,Silver Lynx,LVP SL,erl,top,2025,43,0.5581395348837209,alta,0.3429796010395283,0.767,0.26306535399731823,carry de daño · presente en todo el mapa
+oe:player:demo00117,Marmelxa,Silver Lynx,LVP SL,erl,jng,2024,36,0.5277777777777778,alta,-0.17649817960049868,0.767,-0.1353741037535825,poco daño · juega aislado
+oe:player:demo00118,Nirvin,Silver Lynx,LVP SL,erl,mid,2024,36,0.5277777777777778,alta,0.38300667240573777,0.767,0.2937661177352009,carry de daño · presente en todo el mapa
+oe:player:demo00118,Nirvin,Silver Lynx,LVP SL,erl,mid,2025,43,0.5581395348837209,alta,0.1809106254081463,0.767,0.13875844968804824,carry de daño · presente en todo el mapa
+oe:player:demo00118,Nirvin,Silver Lynx,LVP SL,erl,mid,2026,41,0.6829268292682927,alta,0.6046695943834826,0.767,0.4637815788921311,carry de daño · presente en todo el mapa
+oe:player:demo00119,Ulmar89,Silver Lynx,LVP SL,erl,bot,2024,36,0.5277777777777778,alta,-0.03334595919648968,0.767,-0.025576350703707586,consume recursos · presente en todo el mapa
+oe:player:demo00119,Ulmar89,Silver Lynx,LVP SL,erl,bot,2025,43,0.5581395348837209,alta,-0.05157609146762887,0.767,-0.039558862155671344,consume recursos · presente en todo el mapa
+oe:player:demo00120,Vexnir,Silver Lynx,LVP SL,erl,sup,2024,36,0.5277777777777778,alta,-0.03804357740268142,0.767,-0.029179423867856647,poco daño · juega aislado
+oe:player:demo00120,Vexnir,Shadow Sharks,LEC,top,sup,2025,54,0.4074074074074074,alta,-0.24090642686397554,1.0,-0.24090642686397554,poco daño · juega aislado
+oe:player:demo00120,Vexnir,Shadow Sharks,LEC,top,sup,2026,58,0.5344827586206896,alta,-0.23870924197111032,1.0,-0.23870924197111032,poco daño · juega aislado
+oe:player:demo00121,Pekpek,Ember Serpents,LVP SL,erl,top,2024,36,0.4166666666666667,alta,0.04969872833828815,0.767,0.03811892463546701,carry de daño · presente en todo el mapa
+oe:player:demo00121,Pekpek,Ember Serpents,LVP SL,erl,top,2025,38,0.5526315789473685,alta,-0.07887678842811914,0.767,-0.060498496724367384,carry de daño · presente en todo el mapa
+oe:player:demo00121,Pekpek,Ember Serpents,LVP SL,erl,top,2026,36,0.3888888888888889,alta,0.030146110736059877,0.767,0.023122066934557924,carry de daño · presente en todo el mapa
+oe:player:demo00122,Nytelqu,Ember Serpents,LVP SL,erl,jng,2024,36,0.4166666666666667,alta,0.28728292667738237,0.767,0.22034600476155228,carry de daño · presente en todo el mapa
+oe:player:demo00122,Nytelqu,Scarlet Owls,LEC,top,jng,2025,54,0.25925925925925924,alta,-0.38235112814417566,1.0,-0.38235112814417566,poco daño · juega aislado
+oe:player:demo00123,Vinbopek,Ember Serpents,LVP SL,erl,mid,2024,36,0.4166666666666667,alta,-0.584588338527994,0.767,-0.44837925565097136,poco daño · juega aislado
+oe:player:demo00123,Vinbopek,Ember Serpents,LVP SL,erl,mid,2025,38,0.5526315789473685,alta,-0.5769056023678052,0.767,-0.4424865970161066,poco daño · juega aislado
+oe:player:demo00123,Vinbopek,Ember Serpents,LVP SL,erl,mid,2026,36,0.3888888888888889,alta,-0.33802042679448796,0.767,-0.2592616673513723,poco daño · juega aislado
+oe:player:demo00124,Vinzorfi,Ember Serpents,LVP SL,erl,bot,2024,36,0.4166666666666667,alta,-0.06189099513623392,0.767,-0.047470393269491415,consume recursos · presente en todo el mapa
+oe:player:demo00124,Vinzorfi,Ember Serpents,LVP SL,erl,bot,2025,38,0.5526315789473685,alta,-0.17169990793345208,0.767,-0.13169382938495774,consume recursos · presente en todo el mapa
+oe:player:demo00124,Vinzorfi,Ember Serpents,LVP SL,erl,bot,2026,36,0.3888888888888889,alta,-0.16961048503770365,0.767,-0.1300912420239187,consume recursos · presente en todo el mapa
+oe:player:demo00125,Melri,Ember Serpents,LVP SL,erl,sup,2024,36,0.4166666666666667,alta,-0.17621502603078507,0.767,-0.13515692496561216,carry de daño · presente en todo el mapa
+oe:player:demo00125,Melri,Ember Serpents,LVP SL,erl,sup,2025,38,0.5526315789473685,alta,-0.21358129641983253,0.767,-0.16381685435401155,carry de daño · presente en todo el mapa
+oe:player:demo00125,Melri,Ember Serpents,LVP SL,erl,sup,2026,36,0.3888888888888889,alta,-0.3672782475234609,0.767,-0.2817024158504945,carry de daño · presente en todo el mapa
+oe:player:demo00126,Pekmoka,Crimson Orcas,LVP SL,erl,top,2024,44,0.6136363636363636,alta,-0.09685076956675646,0.767,-0.0742845402577022,poco daño · juega aislado
+oe:player:demo00127,Zentormar,Crimson Orcas,LVP SL,erl,jng,2024,44,0.6136363636363636,alta,-0.29746275240284303,0.767,-0.2281539310929806,poco daño · juega aislado
+oe:player:demo00127,Zentormar,Crimson Orcas,LVP SL,erl,jng,2025,40,0.575,alta,-0.3122626760496716,0.767,-0.23950547253009813,poco daño · juega aislado
+oe:player:demo00127,Zentormar,Crimson Orcas,LVP SL,erl,jng,2026,47,0.6170212765957447,alta,-0.2687146013338448,0.767,-0.20610409922305895,poco daño · juega aislado
+oe:player:demo00128,Bonir,Crimson Orcas,LVP SL,erl,mid,2024,44,0.6136363636363636,alta,-0.245290671706446,0.767,-0.18813794519884408,poco daño · juega aislado
+oe:player:demo00128,Bonir,Crimson Orcas,LVP SL,erl,mid,2025,40,0.575,alta,-0.2059981011130622,0.767,-0.1580005435537187,poco daño · juega aislado
+oe:player:demo00128,Bonir,Crimson Orcas,LVP SL,erl,mid,2026,47,0.6170212765957447,alta,-0.21548070949479411,0.767,-0.1652737041825071,poco daño · juega aislado
+oe:player:demo00129,Nymel,Crimson Orcas,LVP SL,erl,bot,2024,44,0.6136363636363636,alta,0.2304735977146163,0.767,0.1767732494471107,consume recursos · presente en todo el mapa
+oe:player:demo00129,Nymel,Crimson Orcas,LVP SL,erl,bot,2025,40,0.575,alta,0.19626462655167604,0.767,0.1505349685651355,consume recursos · presente en todo el mapa
+oe:player:demo00129,Nymel,Crimson Orcas,LVP SL,erl,bot,2026,47,0.6170212765957447,alta,0.23936542253386137,0.767,0.18359327908347167,consume recursos · presente en todo el mapa
+oe:player:demo00130,Xaul,Crimson Orcas,LVP SL,erl,sup,2024,44,0.6136363636363636,alta,0.2176464121184602,0.767,0.16693479809485898,poco daño · juega aislado
+oe:player:demo00130,Xaul,Crimson Orcas,LVP SL,erl,sup,2025,40,0.575,alta,0.09738620028140374,0.767,0.07469521561583667,poco daño · juega aislado
+oe:player:demo00130,Xaul,Crimson Orcas,LVP SL,erl,sup,2026,47,0.6170212765957447,alta,0.1498703317800991,0.767,0.11495054447533601,poco daño · juega aislado
+oe:player:demo00131,Bovex,Onyx Mantis,LVP SL,erl,top,2024,36,0.4444444444444444,alta,0.16117097289004706,0.767,0.12361813620666609,poco daño · juega aislado
+oe:player:demo00131,Bovex,Scarlet Owls,LEC,top,top,2025,54,0.25925925925925924,alta,-0.03245252596547592,1.0,-0.03245252596547592,carry de daño · presente en todo el mapa
+oe:player:demo00132,Renvinka,Onyx Mantis,LVP SL,erl,jng,2024,36,0.4444444444444444,alta,0.12619546116462563,0.767,0.09679191871326785,carry de daño · presente en todo el mapa
+oe:player:demo00132,Renvinka,Ivory Panthers,LEC,top,jng,2025,54,0.2037037037037037,alta,-0.3277860060910663,1.0,-0.3277860060910663,poco daño · juega aislado
+oe:player:demo00132,Renvinka,Ivory Panthers,LEC,top,jng,2026,54,0.18518518518518517,alta,-0.28407643831662927,1.0,-0.28407643831662927,carry de daño · presente en todo el mapa
+oe:player:demo00133,Zorvinqu,Onyx Mantis,LVP SL,erl,mid,2024,36,0.4444444444444444,alta,0.2929643199768536,0.767,0.22470363342224672,carry de daño · presente en todo el mapa
+oe:player:demo00133,Zorvinqu,Onyx Mantis,LVP SL,erl,mid,2025,39,0.5128205128205128,alta,0.2271030247248757,0.767,0.17418801996397967,carry de daño · presente en todo el mapa
+oe:player:demo00134,Mofigar,Onyx Mantis,LVP SL,erl,bot,2024,36,0.4444444444444444,alta,-0.12886463128600312,0.767,-0.0988391721963644,juega con pocos recursos · juega aislado
+oe:player:demo00134,Mofigar,Onyx Mantis,LVP SL,erl,bot,2025,39,0.5128205128205128,alta,-0.09959718334204423,0.767,-0.07639103962334792,juega con pocos recursos · juega aislado
+oe:player:demo00134,Mofigar,Onyx Mantis,LVP SL,erl,bot,2026,36,0.4166666666666667,alta,-0.05336899641388963,0.767,-0.04093402024945335,juega con pocos recursos · juega aislado
+oe:player:demo00135,Lonyfi,Onyx Mantis,LVP SL,erl,sup,2024,36,0.4444444444444444,alta,0.04407002041552631,0.767,0.03380170565870868,poco daño · juega aislado
+oe:player:demo00135,Lonyfi,Onyx Mantis,LVP SL,erl,sup,2025,39,0.5128205128205128,alta,-0.04934803370704063,0.767,-0.037849941853300165,poco daño · juega aislado
+oe:player:demo00135,Lonyfi,Onyx Mantis,LVP SL,erl,sup,2026,36,0.4166666666666667,alta,-0.09939877759736164,0.767,-0.07623886241717638,poco daño · juega aislado
+oe:player:demo00136,Riso,Thunder Falcons Academy,LVP SL,erl,top,2024,43,0.5581395348837209,alta,0.12375597053510701,0.767,0.09492082940042708,carry de daño · presente en todo el mapa
+oe:player:demo00136,Riso,Thunder Falcons Academy,LVP SL,erl,top,2025,42,0.5952380952380952,alta,0.19726943205688616,0.767,0.1513056543876317,carry de daño · presente en todo el mapa
+oe:player:demo00136,Riso,Thunder Falcons Academy,LVP SL,erl,top,2026,45,0.6222222222222222,alta,0.16644654647593377,0.767,0.1276645011470412,carry de daño · presente en todo el mapa
+oe:player:demo00137,Fidra91,Thunder Falcons Academy,LVP SL,erl,jng,2024,43,0.5581395348837209,alta,0.22595988520090984,0.767,0.17331123194909787,carry de daño · presente en todo el mapa
+oe:player:demo00137,Fidra91,Thunder Falcons Academy,LVP SL,erl,jng,2025,42,0.5952380952380952,alta,0.08274211560063131,0.767,0.06346320266568421,poco daño · juega aislado
+oe:player:demo00137,Fidra91,Thunder Falcons Academy,LVP SL,erl,jng,2026,45,0.6222222222222222,alta,0.1776729110471217,0.767,0.13627512277314235,poco daño · juega aislado
+oe:player:demo00138,Lixri,Thunder Falcons Academy,LVP SL,erl,mid,2024,43,0.5581395348837209,alta,-0.004388179499435829,0.767,-0.0033657336760672812,carry de daño · presente en todo el mapa
+oe:player:demo00139,Fivex,Thunder Falcons Academy,LVP SL,erl,bot,2024,43,0.5581395348837209,alta,0.21340828629782554,0.767,0.1636841555904322,juega con pocos recursos · juega aislado
+oe:player:demo00139,Fivex,Thunder Falcons Academy,LVP SL,erl,bot,2025,42,0.5952380952380952,alta,0.16536829073591788,0.767,0.12683747899444903,juega con pocos recursos · juega aislado
+oe:player:demo00139,Fivex,Thunder Falcons Academy,LVP SL,erl,bot,2026,45,0.6222222222222222,alta,0.1600182872570497,0.767,0.12273402632615713,juega con pocos recursos · juega aislado
+oe:player:demo00140,Bony,Thunder Falcons Academy,LVP SL,erl,sup,2024,43,0.5581395348837209,alta,0.35927459788858923,0.767,0.27556361658054795,poco daño · juega aislado
+oe:player:demo00140,Bony,Atlas Tide,LEC,top,sup,2025,69,0.7246376811594203,alta,0.01193667915069371,1.0,0.01193667915069371,poco daño · juega aislado
+oe:player:demo00141,Renren,Azure Bulls,LVP SL,erl,top,2024,40,0.55,alta,0.21386069311336695,0.767,0.16403115161795245,carry de daño · presente en todo el mapa
+oe:player:demo00141,Renren,Azure Bulls,LVP SL,erl,top,2025,44,0.5681818181818182,alta,0.20952981769177653,0.767,0.1607093701695926,carry de daño · presente en todo el mapa
+oe:player:demo00141,Renren,Azure Bulls,LVP SL,erl,top,2026,36,0.4166666666666667,alta,0.16203828297894063,0.767,0.12428336304484747,carry de daño · presente en todo el mapa
+oe:player:demo00142,Ionzorqu,Azure Bulls,LVP SL,erl,jng,2024,40,0.55,alta,-0.041957453564330366,0.767,-0.03218136688384139,poco daño · juega aislado
+oe:player:demo00142,Ionzorqu,Azure Bulls,LVP SL,erl,jng,2025,44,0.5681818181818182,alta,-0.11481097795038518,0.767,-0.08806002008794543,poco daño · juega aislado
+oe:player:demo00143,Garmar,Azure Bulls,LVP SL,erl,mid,2024,40,0.55,alta,0.46229365688544016,0.767,0.35457923483113263,carry de daño · presente en todo el mapa
+oe:player:demo00143,Garmar,Azure Bulls,LVP SL,erl,mid,2025,44,0.5681818181818182,alta,0.35424961609147015,0.767,0.27170945554215764,carry de daño · presente en todo el mapa
+oe:player:demo00144,Zortavvin,Azure Bulls,LVP SL,erl,bot,2024,40,0.55,alta,-0.385777676688081,0.767,-0.2958914780197581,juega con pocos recursos · juega aislado
+oe:player:demo00144,Zortavvin,Azure Bulls,LVP SL,erl,bot,2025,44,0.5681818181818182,alta,-0.3315877827699936,0.767,-0.2543278293845851,juega con pocos recursos · juega aislado
+oe:player:demo00144,Zortavvin,Atlas Tide,LEC,top,bot,2026,63,0.7142857142857143,alta,-0.30101454090219215,1.0,-0.30101454090219215,juega con pocos recursos · juega aislado
+oe:player:demo00145,Nirnirka32,Azure Bulls,LVP SL,erl,sup,2024,40,0.55,alta,0.4231287901564058,0.767,0.32453978204996325,carry de daño · presente en todo el mapa
+oe:player:demo00145,Nirnirka32,Azure Bulls,LVP SL,erl,sup,2025,44,0.5681818181818182,alta,0.3637730632616504,0.767,0.27901393952168585,carry de daño · presente en todo el mapa
+oe:player:demo00146,Marnir,Emerald Mantis,LVP SL,erl,top,2024,36,0.16666666666666666,alta,-0.5842500156199947,0.767,-0.44811976198053594,poco daño · juega aislado
+oe:player:demo00146,Marnir,Emerald Mantis,LVP SL,erl,top,2025,36,0.05555555555555555,alta,-0.6231556596419662,0.767,-0.47796039094538806,poco daño · juega aislado
+oe:player:demo00146,Marnir,Emerald Mantis,LVP SL,erl,top,2026,36,0.1388888888888889,alta,-0.528361972698813,0.767,-0.40525363305998957,poco daño · juega aislado
+oe:player:demo00147,Mosator,Emerald Mantis,LVP SL,erl,jng,2024,36,0.16666666666666666,alta,-0.2578645840364527,0.767,-0.1977821359559592,poco daño · juega aislado
+oe:player:demo00148,Vexdra,Emerald Mantis,LVP SL,erl,mid,2024,36,0.16666666666666666,alta,-0.20807353451701416,0.767,-0.15959240097454985,carry de daño · presente en todo el mapa
+oe:player:demo00148,Vexdra,Emerald Mantis,LVP SL,erl,mid,2025,36,0.05555555555555555,alta,-0.21605985297560046,0.767,-0.16571790723228555,carry de daño · presente en todo el mapa
+oe:player:demo00148,Vexdra,Emerald Mantis,LVP SL,erl,mid,2026,36,0.1388888888888889,alta,-0.1191248083718524,0.767,-0.0913687280212108,carry de daño · presente en todo el mapa
+oe:player:demo00149,Sagar,Emerald Mantis,LVP SL,erl,bot,2024,36,0.16666666666666666,alta,-0.2821446881445836,0.767,-0.21640497580689563,juega con pocos recursos · juega aislado
+oe:player:demo00149,Sagar,Emerald Mantis,LVP SL,erl,bot,2025,36,0.05555555555555555,alta,-0.2650464225226642,0.767,-0.20329060607488345,juega con pocos recursos · juega aislado
+oe:player:demo00149,Sagar,Emerald Mantis,LVP SL,erl,bot,2026,36,0.1388888888888889,alta,-0.3325376920956983,0.767,-0.2550564098374006,juega con pocos recursos · juega aislado
+oe:player:demo00150,Melrixa,Emerald Mantis,LVP SL,erl,sup,2024,36,0.16666666666666666,alta,-0.02716191515384652,0.767,-0.020833188923000283,carry de daño · presente en todo el mapa
+oe:player:demo00150,Melrixa,Emerald Mantis,LVP SL,erl,sup,2025,36,0.05555555555555555,alta,-0.016398541125172337,0.767,-0.012577681043007183,carry de daño · presente en todo el mapa
+oe:player:demo00151,Zorsa,Storm Stags,PRM,erl,top,2024,50,0.72,alta,0.29269996507570406,1.0,0.29269996507570406,carry de daño · presente en todo el mapa
+oe:player:demo00151,Zorsa,Storm Stags,PRM,erl,top,2025,50,0.52,alta,0.053001367194381734,1.0,0.053001367194381734,carry de daño · presente en todo el mapa
+oe:player:demo00152,Zenmovin,Storm Stags,PRM,erl,jng,2024,50,0.72,alta,0.004592387392596375,1.0,0.004592387392596375,poco daño · juega aislado
+oe:player:demo00152,Zenmovin,Storm Stags,PRM,erl,jng,2025,50,0.52,alta,-0.08239708369055629,1.0,-0.08239708369055629,poco daño · juega aislado
+oe:player:demo00152,Zenmovin,Silver Stags,LEC,top,jng,2026,58,0.5344827586206896,alta,-0.3514776206049306,1.0,-0.3514776206049306,poco daño · juega aislado
+oe:player:demo00153,Ionulsa,Storm Stags,PRM,erl,mid,2024,50,0.72,alta,-0.1004227367836263,1.0,-0.1004227367836263,poco daño · juega aislado
+oe:player:demo00153,Ionulsa,Storm Stags,PRM,erl,mid,2025,50,0.52,alta,-0.18258319443497836,1.0,-0.18258319443497836,poco daño · juega aislado
+oe:player:demo00153,Ionulsa,Storm Stags,PRM,erl,mid,2026,36,0.4722222222222222,alta,-0.29098376409690985,1.0,-0.29098376409690985,poco daño · juega aislado
+oe:player:demo00154,Saxa,Storm Stags,PRM,erl,bot,2024,50,0.72,alta,0.11983359599151959,1.0,0.11983359599151959,consume recursos · presente en todo el mapa
+oe:player:demo00154,Saxa,Storm Stags,PRM,erl,bot,2025,50,0.52,alta,-0.06562151480464432,1.0,-0.06562151480464432,juega con pocos recursos · juega aislado
+oe:player:demo00155,Draso,Storm Stags,PRM,erl,sup,2024,50,0.72,alta,-0.3392116898530049,1.0,-0.3392116898530049,carry de daño · presente en todo el mapa
+oe:player:demo00156,Salixdra,Scarlet Sharks,PRM,erl,top,2024,36,0.25,alta,-0.27544606740813593,1.0,-0.27544606740813593,poco daño · juega aislado
+oe:player:demo00156,Salixdra,Scarlet Sharks,PRM,erl,top,2025,36,0.2777777777777778,alta,-0.24292448380516957,1.0,-0.24292448380516957,poco daño · juega aislado
+oe:player:demo00157,Ashlo,Scarlet Sharks,PRM,erl,jng,2024,36,0.25,alta,-0.17493785929130978,1.0,-0.17493785929130978,poco daño · juega aislado
+oe:player:demo00157,Ashlo,Scarlet Sharks,PRM,erl,jng,2025,36,0.2777777777777778,alta,-0.18990874038132466,1.0,-0.18990874038132466,poco daño · juega aislado
+oe:player:demo00157,Ashlo,Scarlet Sharks,PRM,erl,jng,2026,36,0.4722222222222222,alta,-0.21393798843831852,1.0,-0.21393798843831852,poco daño · juega aislado
+oe:player:demo00158,Marlix,Scarlet Sharks,PRM,erl,mid,2024,36,0.25,alta,-0.033695878030473816,1.0,-0.033695878030473816,carry de daño · presente en todo el mapa
+oe:player:demo00158,Marlix,Scarlet Sharks,PRM,erl,mid,2025,36,0.2777777777777778,alta,0.06313733072165212,1.0,0.06313733072165212,carry de daño · presente en todo el mapa
+oe:player:demo00158,Marlix,Scarlet Sharks,PRM,erl,mid,2026,36,0.4722222222222222,alta,0.2767437960565205,1.0,0.2767437960565205,carry de daño · presente en todo el mapa
+oe:player:demo00159,Nirquzen9,Scarlet Sharks,PRM,erl,bot,2024,36,0.25,alta,-0.24893904303443795,1.0,-0.24893904303443795,juega con pocos recursos · juega aislado
+oe:player:demo00160,Zorzenfi,Scarlet Sharks,PRM,erl,sup,2024,36,0.25,alta,-0.2527062897654236,1.0,-0.2527062897654236,carry de daño · presente en todo el mapa
+oe:player:demo00160,Zorzenfi,Scarlet Sharks,PRM,erl,sup,2025,36,0.2777777777777778,alta,-0.3508964072853748,1.0,-0.3508964072853748,poco daño · juega aislado
+oe:player:demo00160,Zorzenfi,Scarlet Sharks,PRM,erl,sup,2026,36,0.4722222222222222,alta,-0.35279722461126845,1.0,-0.35279722461126845,poco daño · juega aislado
+oe:player:demo00161,Soash,Wild Titans,PRM,erl,top,2024,38,0.42105263157894735,alta,0.24279808809391407,1.0,0.24279808809391407,carry de daño · presente en todo el mapa
+oe:player:demo00161,Soash,Wild Titans,PRM,erl,top,2025,36,0.4722222222222222,alta,0.08337042667194486,1.0,0.08337042667194486,carry de daño · presente en todo el mapa
+oe:player:demo00161,Soash,Wild Titans,PRM,erl,top,2026,50,0.6,alta,-0.03339120045578675,1.0,-0.03339120045578675,carry de daño · presente en todo el mapa
+oe:player:demo00162,Pekquzen,Wild Titans,PRM,erl,jng,2024,38,0.42105263157894735,alta,0.05756491694123405,1.0,0.05756491694123405,carry de daño · presente en todo el mapa
+oe:player:demo00162,Pekquzen,Wild Titans,PRM,erl,jng,2025,36,0.4722222222222222,alta,0.014991696099380879,1.0,0.014991696099380879,carry de daño · presente en todo el mapa
+oe:player:demo00163,Lixlix,Wild Titans,PRM,erl,mid,2024,38,0.42105263157894735,alta,-0.08046606839893297,1.0,-0.08046606839893297,poco daño · juega aislado
+oe:player:demo00163,Lixlix,Wild Titans,PRM,erl,mid,2025,36,0.4722222222222222,alta,-0.0754300904199068,1.0,-0.0754300904199068,poco daño · juega aislado
+oe:player:demo00163,Lixlix,Wild Titans,PRM,erl,mid,2026,50,0.6,alta,-0.06455705641786996,1.0,-0.06455705641786996,poco daño · juega aislado
+oe:player:demo00164,Telrimo70,Wild Titans,PRM,erl,bot,2024,38,0.42105263157894735,alta,0.009744797425957774,1.0,0.009744797425957774,juega con pocos recursos · juega aislado
+oe:player:demo00164,Telrimo70,Wild Titans,PRM,erl,bot,2025,36,0.4722222222222222,alta,-0.145370464958527,1.0,-0.145370464958527,juega con pocos recursos · juega aislado
+oe:player:demo00164,Telrimo70,Wild Titans,PRM,erl,bot,2026,50,0.6,alta,0.2178015804384248,1.0,0.2178015804384248,juega con pocos recursos · juega aislado
+oe:player:demo00165,Lolo,Wild Titans,PRM,erl,sup,2024,38,0.42105263157894735,alta,-0.04222290193207064,1.0,-0.04222290193207064,poco daño · juega aislado
+oe:player:demo00166,Sapek,Obsidian Ravens,PRM,erl,top,2024,36,0.3333333333333333,alta,-0.10584933492345859,1.0,-0.10584933492345859,carry de daño · presente en todo el mapa
+oe:player:demo00166,Sapek,Obsidian Ravens,PRM,erl,top,2025,44,0.6363636363636364,alta,0.1444221354551943,1.0,0.1444221354551943,carry de daño · presente en todo el mapa
+oe:player:demo00166,Sapek,Obsidian Ravens,PRM,erl,top,2026,41,0.6585365853658537,alta,0.10414662120075717,1.0,0.10414662120075717,poco daño · juega aislado
+oe:player:demo00167,Pekzen,Obsidian Ravens,PRM,erl,jng,2024,36,0.3333333333333333,alta,-0.06690980159110199,1.0,-0.06690980159110199,poco daño · juega aislado
+oe:player:demo00167,Pekzen,Obsidian Ravens,PRM,erl,jng,2025,44,0.6363636363636364,alta,-0.0387708346555341,1.0,-0.0387708346555341,poco daño · juega aislado
+oe:player:demo00167,Pekzen,Shadow Sharks,LEC,top,jng,2026,58,0.5344827586206896,alta,-0.24299165941400605,1.0,-0.24299165941400605,poco daño · juega aislado
+oe:player:demo00168,Nirzenpek,Obsidian Ravens,PRM,erl,mid,2024,36,0.3333333333333333,alta,-0.18982928813643588,1.0,-0.18982928813643588,poco daño · juega aislado
+oe:player:demo00169,Firen,Obsidian Ravens,PRM,erl,bot,2024,36,0.3333333333333333,alta,-0.1974569050335783,1.0,-0.1974569050335783,juega con pocos recursos · juega aislado
+oe:player:demo00169,Firen,Obsidian Ravens,PRM,erl,bot,2025,44,0.6363636363636364,alta,-0.15424557475195583,1.0,-0.15424557475195583,juega con pocos recursos · juega aislado
+oe:player:demo00169,Firen,Obsidian Ravens,PRM,erl,bot,2026,41,0.6585365853658537,alta,-0.17704632989657743,1.0,-0.17704632989657743,juega con pocos recursos · juega aislado
+oe:player:demo00170,Garbo,Obsidian Ravens,PRM,erl,sup,2024,36,0.3333333333333333,alta,-0.3020185436722653,1.0,-0.3020185436722653,carry de daño · presente en todo el mapa
+oe:player:demo00171,Pekkelso,Velvet Cobras,PRM,erl,top,2024,36,0.3333333333333333,alta,-0.05742414486025516,1.0,-0.05742414486025516,carry de daño · presente en todo el mapa
+oe:player:demo00171,Pekkelso,Velvet Cobras,PRM,erl,top,2025,36,0.4722222222222222,alta,0.005718709425928386,1.0,0.005718709425928386,poco daño · juega aislado
+oe:player:demo00172,Pekmar,Velvet Cobras,PRM,erl,jng,2024,36,0.3333333333333333,alta,-0.0203096523370013,1.0,-0.0203096523370013,carry de daño · presente en todo el mapa
+oe:player:demo00172,Pekmar,Velvet Cobras,PRM,erl,jng,2025,36,0.4722222222222222,alta,-0.03934967594180552,1.0,-0.03934967594180552,carry de daño · presente en todo el mapa
+oe:player:demo00172,Pekmar,Velvet Cobras,PRM,erl,jng,2026,36,0.3333333333333333,alta,-0.2058295195499187,1.0,-0.2058295195499187,poco daño · juega aislado
+oe:player:demo00173,Melmarlix,Velvet Cobras,PRM,erl,mid,2024,36,0.3333333333333333,alta,0.4786393106858534,1.0,0.4786393106858534,carry de daño · presente en todo el mapa
+oe:player:demo00173,Melmarlix,Velvet Cobras,PRM,erl,mid,2025,36,0.4722222222222222,alta,0.42915653009154037,1.0,0.42915653009154037,carry de daño · presente en todo el mapa
+oe:player:demo00174,Rendrazen,Velvet Cobras,PRM,erl,bot,2024,36,0.3333333333333333,alta,-0.6291355043899658,1.0,-0.6291355043899658,juega con pocos recursos · juega aislado
+oe:player:demo00175,Samelvin,Velvet Cobras,PRM,erl,sup,2024,36,0.3333333333333333,alta,-0.01767907058853962,1.0,-0.01767907058853962,poco daño · juega aislado
+oe:player:demo00175,Samelvin,Velvet Cobras,PRM,erl,sup,2025,36,0.4722222222222222,alta,-0.15669086963747908,1.0,-0.15669086963747908,poco daño · juega aislado
+oe:player:demo00175,Samelvin,Atlas Tide,LEC,top,sup,2026,63,0.7142857142857143,alta,-0.12414292667814568,1.0,-0.12414292667814568,poco daño · juega aislado
+oe:player:demo00176,Xagarfi,Wild Phoenix,PRM,erl,top,2024,44,0.6136363636363636,alta,-0.035510447820616894,1.0,-0.035510447820616894,poco daño · juega aislado
+oe:player:demo00176,Xagarfi,Wild Phoenix,PRM,erl,top,2025,36,0.4444444444444444,alta,-0.16389825624141838,1.0,-0.16389825624141838,poco daño · juega aislado
+oe:player:demo00176,Xagarfi,Wild Phoenix,PRM,erl,top,2026,41,0.6097560975609756,alta,0.09143811214576941,1.0,0.09143811214576941,poco daño · juega aislado
+oe:player:demo00177,Vexvin,Wild Phoenix,PRM,erl,jng,2024,44,0.6136363636363636,alta,-0.01569759507861023,1.0,-0.01569759507861023,poco daño · juega aislado
+oe:player:demo00178,Ashlix,Wild Phoenix,PRM,erl,mid,2024,44,0.6136363636363636,alta,0.16573306299579388,1.0,0.16573306299579388,carry de daño · presente en todo el mapa
+oe:player:demo00178,Ashlix,Wild Phoenix,PRM,erl,mid,2025,36,0.4444444444444444,alta,0.10336648185955681,1.0,0.10336648185955681,carry de daño · presente en todo el mapa
+oe:player:demo00179,Torxa88,Wild Phoenix,PRM,erl,bot,2024,44,0.6136363636363636,alta,0.2599489236942406,1.0,0.2599489236942406,consume recursos · presente en todo el mapa
+oe:player:demo00179,Torxa88,Wild Phoenix,PRM,erl,bot,2025,36,0.4444444444444444,alta,0.04404755021243963,1.0,0.04404755021243963,consume recursos · presente en todo el mapa
+oe:player:demo00180,Vingar,Wild Phoenix,PRM,erl,sup,2024,44,0.6136363636363636,alta,0.2057015124955766,1.0,0.2057015124955766,poco daño · juega aislado
+oe:player:demo00180,Vingar,Wild Phoenix,PRM,erl,sup,2025,36,0.4444444444444444,alta,0.08541039017375272,1.0,0.08541039017375272,poco daño · juega aislado
+oe:player:demo00181,Sozor,Northern Serpents,PRM,erl,top,2024,38,0.4473684210526316,alta,0.07746775364701958,1.0,0.07746775364701958,carry de daño · presente en todo el mapa
+oe:player:demo00182,Telulmar,Northern Serpents,PRM,erl,jng,2024,38,0.4473684210526316,alta,-0.007562272935603194,1.0,-0.007562272935603194,carry de daño · presente en todo el mapa
+oe:player:demo00182,Telulmar,Northern Serpents,PRM,erl,jng,2025,36,0.2777777777777778,alta,-0.08533145204825417,1.0,-0.08533145204825417,poco daño · juega aislado
+oe:player:demo00183,Torren6,Northern Serpents,PRM,erl,mid,2024,38,0.4473684210526316,alta,0.02545354663922818,1.0,0.02545354663922818,poco daño · juega aislado
+oe:player:demo00184,Ionzorka,Northern Serpents,PRM,erl,bot,2024,38,0.4473684210526316,alta,-0.03746737108847261,1.0,-0.03746737108847261,juega con pocos recursos · juega aislado
+oe:player:demo00185,Ashul,Northern Serpents,PRM,erl,sup,2024,38,0.4473684210526316,alta,0.14762353897257705,1.0,0.14762353897257705,carry de daño · presente en todo el mapa
+oe:player:demo00185,Ashul,Northern Serpents,PRM,erl,sup,2025,36,0.2777777777777778,alta,0.01034668098979799,1.0,0.01034668098979799,carry de daño · presente en todo el mapa
+oe:player:demo00186,Zortel,Frost Mantis,PRM,erl,top,2024,36,0.4444444444444444,alta,-0.5468339861028277,1.0,-0.5468339861028277,poco daño · juega aislado
+oe:player:demo00186,Zortel,Frost Mantis,PRM,erl,top,2025,36,0.3611111111111111,alta,-0.36689296641056535,1.0,-0.36689296641056535,carry de daño · presente en todo el mapa
+oe:player:demo00186,Zortel,Frost Mantis,PRM,erl,top,2026,36,0.3055555555555556,alta,-0.41293982984805855,1.0,-0.41293982984805855,carry de daño · presente en todo el mapa
+oe:player:demo00187,Gargarul,Frost Mantis,PRM,erl,jng,2024,36,0.4444444444444444,alta,-0.15313666856028665,1.0,-0.15313666856028665,poco daño · juega aislado
+oe:player:demo00188,Zormelvex,Frost Mantis,PRM,erl,mid,2024,36,0.4444444444444444,alta,-0.23174759459401137,1.0,-0.23174759459401137,poco daño · juega aislado
+oe:player:demo00188,Zormelvex,Frost Mantis,PRM,erl,mid,2025,36,0.3611111111111111,alta,-0.08956467814682598,1.0,-0.08956467814682598,poco daño · juega aislado
+oe:player:demo00188,Zormelvex,Frost Mantis,PRM,erl,mid,2026,36,0.3055555555555556,alta,0.05808578431182415,1.0,0.05808578431182415,carry de daño · presente en todo el mapa
+oe:player:demo00189,Nysa77,Frost Mantis,PRM,erl,bot,2024,36,0.4444444444444444,alta,0.44613190157609595,1.0,0.44613190157609595,consume recursos · presente en todo el mapa
+oe:player:demo00189,Nysa77,Frost Mantis,PRM,erl,bot,2025,36,0.3611111111111111,alta,0.6308489134566908,1.0,0.6308489134566908,consume recursos · presente en todo el mapa
+oe:player:demo00190,Tellix,Frost Mantis,PRM,erl,sup,2024,36,0.4444444444444444,alta,-0.11853379583271573,1.0,-0.11853379583271573,carry de daño · presente en todo el mapa
+oe:player:demo00190,Tellix,Frost Mantis,PRM,erl,sup,2025,36,0.3611111111111111,alta,-0.1717675556635437,1.0,-0.1717675556635437,carry de daño · presente en todo el mapa
+oe:player:demo00190,Tellix,Frost Mantis,PRM,erl,sup,2026,36,0.3055555555555556,alta,-0.25702630929156045,1.0,-0.25702630929156045,carry de daño · presente en todo el mapa
+oe:player:demo00191,Tavbo,Granite Foxes,PRM,erl,top,2024,46,0.717391304347826,alta,0.2444995956802641,1.0,0.2444995956802641,poco daño · juega aislado
+oe:player:demo00191,Tavbo,Granite Foxes,PRM,erl,top,2025,41,0.7073170731707317,alta,0.16629091341671248,1.0,0.16629091341671248,poco daño · juega aislado
+oe:player:demo00191,Tavbo,Granite Foxes,PRM,erl,top,2026,50,0.66,alta,0.21360646960409108,1.0,0.21360646960409108,poco daño · juega aislado
+oe:player:demo00192,Pekkel,Granite Foxes,PRM,erl,jng,2024,46,0.717391304347826,alta,0.44434527195414314,1.0,0.44434527195414314,carry de daño · presente en todo el mapa
+oe:player:demo00192,Pekkel,Granite Foxes,PRM,erl,jng,2025,41,0.7073170731707317,alta,0.35111886551910715,1.0,0.35111886551910715,carry de daño · presente en todo el mapa
+oe:player:demo00192,Pekkel,Granite Foxes,PRM,erl,jng,2026,50,0.66,alta,0.1233674174194887,1.0,0.1233674174194887,carry de daño · presente en todo el mapa
+oe:player:demo00193,Sovexul,Granite Foxes,PRM,erl,mid,2024,46,0.717391304347826,alta,-0.045669041176076196,1.0,-0.045669041176076196,poco daño · juega aislado
+oe:player:demo00193,Sovexul,Granite Foxes,PRM,erl,mid,2025,41,0.7073170731707317,alta,0.03122668188795254,1.0,0.03122668188795254,poco daño · juega aislado
+oe:player:demo00193,Sovexul,Granite Foxes,PRM,erl,mid,2026,50,0.66,alta,0.11519151343937029,1.0,0.11519151343937029,carry de daño · presente en todo el mapa
+oe:player:demo00194,Tormogar,Granite Foxes,PRM,erl,bot,2024,46,0.717391304347826,alta,0.2730823791010716,1.0,0.2730823791010716,consume recursos · presente en todo el mapa
+oe:player:demo00194,Tormogar,Granite Foxes,PRM,erl,bot,2025,41,0.7073170731707317,alta,0.10404481135951249,1.0,0.10404481135951249,consume recursos · presente en todo el mapa
+oe:player:demo00194,Tormogar,Granite Foxes,PRM,erl,bot,2026,50,0.66,alta,0.23943931842078253,1.0,0.23943931842078253,consume recursos · presente en todo el mapa
+oe:player:demo00195,Fitelri,Granite Foxes,PRM,erl,sup,2024,46,0.717391304347826,alta,0.4167280042708814,1.0,0.4167280042708814,poco daño · juega aislado
+oe:player:demo00195,Fitelri,Granite Foxes,PRM,erl,sup,2025,41,0.7073170731707317,alta,0.22432794636109507,1.0,0.22432794636109507,poco daño · juega aislado
+oe:player:demo00195,Fitelri,Granite Foxes,PRM,erl,sup,2026,50,0.66,alta,0.11254497882746699,1.0,0.11254497882746699,poco daño · juega aislado
+oe:player:demo00196,Vinzen,Crimson Bulls,PRM,erl,top,2024,38,0.5526315789473685,alta,-0.035310208181477655,1.0,-0.035310208181477655,poco daño · juega aislado
+oe:player:demo00196,Vinzen,Crimson Bulls,PRM,erl,top,2025,45,0.7111111111111111,alta,0.1988419516695221,1.0,0.1988419516695221,poco daño · juega aislado
+oe:player:demo00196,Vinzen,Silver Stags,LEC,top,top,2026,58,0.5344827586206896,alta,-0.0869750743107061,1.0,-0.0869750743107061,poco daño · juega aislado
+oe:player:demo00197,Vexvex,Crimson Bulls,PRM,erl,jng,2024,38,0.5526315789473685,alta,-0.19358233641510064,1.0,-0.19358233641510064,poco daño · juega aislado
+oe:player:demo00197,Vexvex,Crimson Bulls,PRM,erl,jng,2025,45,0.7111111111111111,alta,-0.06836930585430284,1.0,-0.06836930585430284,poco daño · juega aislado
+oe:player:demo00198,Vinxaash,Crimson Bulls,PRM,erl,mid,2024,38,0.5526315789473685,alta,0.006187294031213606,1.0,0.006187294031213606,poco daño · juega aislado
+oe:player:demo00198,Vinxaash,Crimson Bulls,PRM,erl,mid,2025,45,0.7111111111111111,alta,0.135549679634473,1.0,0.135549679634473,poco daño · juega aislado
+oe:player:demo00199,Nymar,Crimson Bulls,PRM,erl,bot,2024,38,0.5526315789473685,alta,-0.0825431975276519,1.0,-0.0825431975276519,consume recursos · presente en todo el mapa
+oe:player:demo00199,Nymar,Crimson Bulls,PRM,erl,bot,2025,45,0.7111111111111111,alta,0.17347405023000267,1.0,0.17347405023000267,consume recursos · presente en todo el mapa
+oe:player:demo00199,Nymar,Crimson Bulls,PRM,erl,bot,2026,36,0.3611111111111111,alta,0.11641991290480305,1.0,0.11641991290480305,consume recursos · presente en todo el mapa
+oe:player:demo00200,Satav,Crimson Bulls,PRM,erl,sup,2024,38,0.5526315789473685,alta,0.20528323807601276,1.0,0.20528323807601276,carry de daño · presente en todo el mapa
+oe:player:demo00201,Peknir,Atlas Rams,NLC,erl,top,2024,36,0.4444444444444444,alta,0.1267418174310333,0.651,0.08250892314760268,carry de daño · presente en todo el mapa
+oe:player:demo00201,Peknir,Atlas Rams,NLC,erl,top,2025,42,0.6428571428571429,alta,0.05669295674423648,0.651,0.03690711484049795,poco daño · juega aislado
+oe:player:demo00201,Peknir,Atlas Rams,NLC,erl,top,2026,38,0.4473684210526316,alta,-0.11293299535363002,0.651,-0.07351937997521314,poco daño · juega aislado
+oe:player:demo00202,Boren,Atlas Rams,NLC,erl,jng,2024,36,0.4444444444444444,alta,-0.29788977356792956,0.651,-0.19392624259272215,poco daño · juega aislado
+oe:player:demo00202,Boren,Atlas Rams,NLC,erl,jng,2025,42,0.6428571428571429,alta,-0.13379728214452805,0.651,-0.08710203067608777,poco daño · juega aislado
+oe:player:demo00202,Boren,Atlas Rams,NLC,erl,jng,2026,38,0.4473684210526316,alta,-0.18194884948021775,0.651,-0.11844870101162176,poco daño · juega aislado
+oe:player:demo00203,Zengar,Atlas Rams,NLC,erl,mid,2024,36,0.4444444444444444,alta,-0.10234838640950211,0.651,-0.06662879955258588,poco daño · juega aislado
+oe:player:demo00203,Zengar,Atlas Rams,NLC,erl,mid,2025,42,0.6428571428571429,alta,-0.08147658132888501,0.651,-0.053041254445104144,poco daño · juega aislado
+oe:player:demo00204,Marzenul,Atlas Rams,NLC,erl,bot,2024,36,0.4444444444444444,alta,-0.1386522819002289,0.651,-0.09026263551704902,consume recursos · presente en todo el mapa
+oe:player:demo00205,Garzentor,Atlas Rams,NLC,erl,sup,2024,36,0.4444444444444444,alta,-0.2824308896902328,0.651,-0.18386250918834154,carry de daño · presente en todo el mapa
+oe:player:demo00205,Garzentor,Atlas Rams,NLC,erl,sup,2025,42,0.6428571428571429,alta,-0.4240989757558657,0.651,-0.27608843321706855,carry de daño · presente en todo el mapa
+oe:player:demo00205,Garzentor,Atlas Rams,NLC,erl,sup,2026,38,0.4473684210526316,alta,-0.2567444130655227,0.651,-0.1671406129056553,carry de daño · presente en todo el mapa
+oe:player:demo00206,Pekmo,Ember Vipers,NLC,erl,top,2024,39,0.5384615384615384,alta,-0.01155068239240548,0.651,-0.007519494237455967,poco daño · juega aislado
+oe:player:demo00206,Pekmo,Ember Vipers,NLC,erl,top,2025,50,0.68,alta,0.04147621616008673,0.651,0.027001016720216462,poco daño · juega aislado
+oe:player:demo00206,Pekmo,Ember Vipers,NLC,erl,top,2026,45,0.7555555555555555,alta,0.09333224493179088,0.651,0.06075929145059586,poco daño · juega aislado
+oe:player:demo00207,Vinlotel,Ember Vipers,NLC,erl,jng,2024,39,0.5384615384615384,alta,-0.07360595182775194,0.651,-0.047917474639866516,poco daño · juega aislado
+oe:player:demo00208,Zendra,Ember Vipers,NLC,erl,mid,2024,39,0.5384615384615384,alta,0.34758630916488076,0.651,0.22627868726633737,carry de daño · presente en todo el mapa
+oe:player:demo00208,Zendra,Emerald Ravens,LEC,top,mid,2025,54,0.18518518518518517,alta,-0.014553075021090272,1.0,-0.014553075021090272,carry de daño · presente en todo el mapa
+oe:player:demo00208,Zendra,Emerald Ravens,LEC,top,mid,2026,54,0.2222222222222222,alta,-0.11917402056558397,1.0,-0.11917402056558397,carry de daño · presente en todo el mapa
+oe:player:demo00209,Ulfi,Ember Vipers,NLC,erl,bot,2024,39,0.5384615384615384,alta,-0.06172710446851718,0.651,-0.04018434500900469,consume recursos · presente en todo el mapa
+oe:player:demo00209,Ulfi,Ember Vipers,NLC,erl,bot,2025,50,0.68,alta,-0.126628029525008,0.651,-0.08243484722078022,juega con pocos recursos · juega aislado
+oe:player:demo00209,Ulfi,Ember Vipers,NLC,erl,bot,2026,45,0.7555555555555555,alta,0.11043039817132697,0.651,0.07189018920953386,consume recursos · presente en todo el mapa
+oe:player:demo00210,Drator,Ember Vipers,NLC,erl,sup,2024,39,0.5384615384615384,alta,-0.5299555259099339,0.651,-0.345001047367367,poco daño · juega aislado
+oe:player:demo00210,Drator,Ember Vipers,NLC,erl,sup,2025,50,0.68,alta,-0.42204660342043293,0.651,-0.27475233882670186,carry de daño · presente en todo el mapa
+oe:player:demo00211,Ulnynir,Iron Wolves,NLC,erl,top,2024,36,0.3333333333333333,alta,-0.14519185721986924,0.651,-0.09451989905013487,poco daño · juega aislado
+oe:player:demo00211,Ulnynir,Iron Wolves,NLC,erl,top,2025,36,0.1388888888888889,alta,-0.3372820042938685,0.651,-0.21957058479530842,poco daño · juega aislado
+oe:player:demo00211,Ulnynir,Iron Wolves,NLC,erl,top,2026,36,0.1111111111111111,alta,-0.301717267754171,0.651,-0.19641794130796533,poco daño · juega aislado
+oe:player:demo00212,Pekdra,Iron Wolves,NLC,erl,jng,2024,36,0.3333333333333333,alta,-0.2636095981496422,0.651,-0.17160984839541707,poco daño · juega aislado
+oe:player:demo00213,Sapekion,Iron Wolves,NLC,erl,mid,2024,36,0.3333333333333333,alta,-0.3405090907452429,0.651,-0.22167141807515311,poco daño · juega aislado
+oe:player:demo00213,Sapekion,Iron Wolves,NLC,erl,mid,2025,36,0.1388888888888889,alta,-0.4636960580962764,0.651,-0.30186613382067595,poco daño · juega aislado
+oe:player:demo00213,Sapekion,Iron Wolves,NLC,erl,mid,2026,36,0.1111111111111111,alta,-0.35978859742037667,0.651,-0.23422237692066522,poco daño · juega aislado
+oe:player:demo00214,Lixmori,Iron Wolves,NLC,erl,bot,2024,36,0.3333333333333333,alta,-0.22076567564896793,0.651,-0.14371845484747814,juega con pocos recursos · juega aislado
+oe:player:demo00215,Pekri,Iron Wolves,NLC,erl,sup,2024,36,0.3333333333333333,alta,0.262639443852856,0.651,0.17097827794820925,carry de daño · presente en todo el mapa
+oe:player:demo00215,Pekri,Iron Wolves,NLC,erl,sup,2025,36,0.1388888888888889,alta,0.24275126301689398,0.651,0.15803107222399798,carry de daño · presente en todo el mapa
+oe:player:demo00216,Melzor,Thunder Tide,NLC,erl,top,2024,51,0.6470588235294118,alta,0.401203424157972,0.651,0.2611834291268398,carry de daño · presente en todo el mapa
+oe:player:demo00216,Melzor,Thunder Tide,NLC,erl,top,2025,41,0.5853658536585366,alta,0.24344338382724925,0.651,0.15848164287153926,carry de daño · presente en todo el mapa
+oe:player:demo00216,Melzor,Thunder Tide,NLC,erl,top,2026,51,0.5882352941176471,alta,0.2536818868207685,0.651,0.16514690832032028,carry de daño · presente en todo el mapa
+oe:player:demo00217,Kanymo,Thunder Tide,NLC,erl,jng,2024,51,0.6470588235294118,alta,0.16088805483097354,0.651,0.10473812369496378,poco daño · juega aislado
+oe:player:demo00217,Kanymo,Thunder Tide,NLC,erl,jng,2025,41,0.5853658536585366,alta,0.27371218229324984,0.651,0.17818663067290566,poco daño · juega aislado
+oe:player:demo00217,Kanymo,Thunder Tide,NLC,erl,jng,2026,51,0.5882352941176471,alta,0.28956820214511814,0.651,0.1885088995964719,carry de daño · presente en todo el mapa
+oe:player:demo00218,Telbo37,Thunder Tide,NLC,erl,mid,2024,51,0.6470588235294118,alta,-0.1506145770069549,0.651,-0.09805008963152764,poco daño · juega aislado
+oe:player:demo00219,Mardratel36,Thunder Tide,NLC,erl,bot,2024,51,0.6470588235294118,alta,0.43451031919054844,0.651,0.28286621779304705,consume recursos · presente en todo el mapa
+oe:player:demo00219,Mardratel36,Thunder Tide,NLC,erl,bot,2025,41,0.5853658536585366,alta,0.1604832771539574,0.651,0.10447461342722628,consume recursos · presente en todo el mapa
+oe:player:demo00219,Mardratel36,Thunder Tide,NLC,erl,bot,2026,51,0.5882352941176471,alta,0.23591024576467134,0.651,0.15357756999280106,consume recursos · presente en todo el mapa
+oe:player:demo00220,Loso,Thunder Tide,NLC,erl,sup,2024,51,0.6470588235294118,alta,-0.3382800575671038,0.651,-0.22022031747618456,poco daño · juega aislado
+oe:player:demo00220,Loso,Thunder Tide,NLC,erl,sup,2025,41,0.5853658536585366,alta,-0.3959923174196836,0.651,-0.25779099864021404,poco daño · juega aislado
+oe:player:demo00220,Loso,Thunder Tide,NLC,erl,sup,2026,51,0.5882352941176471,alta,-0.18436329376266483,0.651,-0.12002050423949481,poco daño · juega aislado
+oe:player:demo00221,Fiso,Golden Mantis,NLC,erl,top,2024,39,0.5384615384615384,alta,-0.0010383686676473849,0.651,-0.0006759780026384476,poco daño · juega aislado
+oe:player:demo00221,Fiso,Golden Mantis,NLC,erl,top,2025,51,0.6666666666666666,alta,-0.08557620421170481,0.651,-0.05571010894181983,poco daño · juega aislado
+oe:player:demo00221,Fiso,Golden Mantis,NLC,erl,top,2026,45,0.6222222222222222,alta,-0.1266006010429738,0.651,-0.08241699127897595,carry de daño · presente en todo el mapa
+oe:player:demo00222,Sony,Golden Mantis,NLC,erl,jng,2024,39,0.5384615384615384,alta,0.32275986498149817,0.651,0.21011667210295532,carry de daño · presente en todo el mapa
+oe:player:demo00222,Sony,Golden Mantis,NLC,erl,jng,2025,51,0.6666666666666666,alta,0.4426044662846438,0.651,0.2881355075513031,carry de daño · presente en todo el mapa
+oe:player:demo00222,Sony,Golden Mantis,NLC,erl,jng,2026,45,0.6222222222222222,alta,0.37269191495693016,0.651,0.24262243663696154,carry de daño · presente en todo el mapa
+oe:player:demo00223,Vexny,Golden Mantis,NLC,erl,mid,2024,39,0.5384615384615384,alta,-0.34090461278371936,0.651,-0.22192890292220133,poco daño · juega aislado
+oe:player:demo00223,Vexny,Golden Mantis,NLC,erl,mid,2025,51,0.6666666666666666,alta,-0.3016356131227515,0.651,-0.19636478414291123,poco daño · juega aislado
+oe:player:demo00223,Vexny,Golden Mantis,NLC,erl,mid,2026,45,0.6222222222222222,alta,-0.4191064455525571,0.651,-0.2728382960547147,poco daño · juega aislado
+oe:player:demo00224,Tavnir,Golden Mantis,NLC,erl,bot,2024,39,0.5384615384615384,alta,-0.2701916674960593,0.651,-0.1758947755399346,juega con pocos recursos · juega aislado
+oe:player:demo00224,Tavnir,Golden Mantis,NLC,erl,bot,2025,51,0.6666666666666666,alta,-0.28327278007700707,0.651,-0.18441057983013162,juega con pocos recursos · juega aislado
+oe:player:demo00224,Tavnir,Golden Mantis,NLC,erl,bot,2026,45,0.6222222222222222,alta,-0.3989034456970165,0.651,-0.25968614314875776,juega con pocos recursos · juega aislado
+oe:player:demo00225,Modravex,Golden Mantis,NLC,erl,sup,2024,39,0.5384615384615384,alta,0.10331118018248354,0.651,0.06725557829879679,carry de daño · presente en todo el mapa
+oe:player:demo00225,Modravex,Golden Mantis,NLC,erl,sup,2025,51,0.6666666666666666,alta,0.2402849592608643,0.651,0.15642550847882267,carry de daño · presente en todo el mapa
+oe:player:demo00225,Modravex,Golden Mantis,NLC,erl,sup,2026,45,0.6222222222222222,alta,0.3513700165210762,0.651,0.22874188075522062,carry de daño · presente en todo el mapa
+oe:player:demo00226,Xalopek,Thunder Wolves,NLC,erl,top,2024,51,0.6666666666666666,alta,-0.4379067669133591,0.651,-0.28507730526059677,poco daño · juega aislado
+oe:player:demo00227,Lixzorpek,Thunder Wolves,NLC,erl,jng,2024,51,0.6666666666666666,alta,0.23898150289738243,0.651,0.15557695838619598,poco daño · juega aislado
+oe:player:demo00228,Renqu,Thunder Wolves,NLC,erl,mid,2024,51,0.6666666666666666,alta,0.6277510547551618,0.651,0.40866593664561035,carry de daño · presente en todo el mapa
+oe:player:demo00228,Renqu,Thunder Wolves,NLC,erl,mid,2025,36,0.5277777777777778,alta,0.6043775935269969,0.651,0.39344981338607504,carry de daño · presente en todo el mapa
+oe:player:demo00228,Renqu,Thunder Wolves,NLC,erl,mid,2026,39,0.6410256410256411,alta,0.7637123938610406,0.651,0.4971767684035375,carry de daño · presente en todo el mapa
+oe:player:demo00229,Ashionzor,Thunder Wolves,NLC,erl,bot,2024,51,0.6666666666666666,alta,0.09097530299895754,0.651,0.05922492225232136,juega con pocos recursos · juega aislado
+oe:player:demo00229,Ashionzor,Thunder Wolves,NLC,erl,bot,2025,36,0.5277777777777778,alta,0.07625747278303525,0.651,0.049643614781755954,juega con pocos recursos · juega aislado
+oe:player:demo00229,Ashionzor,Thunder Wolves,NLC,erl,bot,2026,39,0.6410256410256411,alta,0.10510680854077706,0.651,0.06842453236004586,juega con pocos recursos · juega aislado
+oe:player:demo00230,Vinbo,Thunder Wolves,NLC,erl,sup,2024,51,0.6666666666666666,alta,0.4495219694200097,0.651,0.2926388020924263,carry de daño · presente en todo el mapa
+oe:player:demo00230,Vinbo,Thunder Wolves,NLC,erl,sup,2025,36,0.5277777777777778,alta,0.482520384241243,0.651,0.3141207701410492,carry de daño · presente en todo el mapa
+oe:player:demo00231,Garulny,Ivory Wyverns,NLC,erl,top,2024,36,0.2777777777777778,alta,-0.25978747572205685,0.651,-0.16912164669505902,carry de daño · presente en todo el mapa
+oe:player:demo00231,Garulny,Ivory Wyverns,NLC,erl,top,2025,36,0.3611111111111111,alta,-0.2571640640479826,0.651,-0.16741380569523667,carry de daño · presente en todo el mapa
+oe:player:demo00231,Garulny,Ivory Wyverns,NLC,erl,top,2026,36,0.4444444444444444,alta,-0.13584845327421094,0.651,-0.08843734308151133,carry de daño · presente en todo el mapa
+oe:player:demo00232,Tormar,Ivory Wyverns,NLC,erl,jng,2024,36,0.2777777777777778,alta,-0.09789867160828217,0.651,-0.0637320352169917,carry de daño · presente en todo el mapa
+oe:player:demo00232,Tormar,Ivory Wyverns,NLC,erl,jng,2025,36,0.3611111111111111,alta,-0.06963342232172058,0.651,-0.0453313579314401,carry de daño · presente en todo el mapa
+oe:player:demo00232,Tormar,Ivory Wyverns,NLC,erl,jng,2026,36,0.4444444444444444,alta,-0.04394920054167349,0.651,-0.028610929552629442,carry de daño · presente en todo el mapa
+oe:player:demo00233,Telvinqu,Ivory Wyverns,NLC,erl,mid,2024,36,0.2777777777777778,alta,-0.02333601075337751,0.651,-0.01519174300044876,poco daño · juega aislado
+oe:player:demo00233,Telvinqu,Ivory Wyverns,NLC,erl,mid,2025,36,0.3611111111111111,alta,0.044039649603320824,0.651,0.02866981189176186,carry de daño · presente en todo el mapa
+oe:player:demo00233,Telvinqu,Ivory Wyverns,NLC,erl,mid,2026,36,0.4444444444444444,alta,0.15836910288708167,0.651,0.10309828597949017,carry de daño · presente en todo el mapa
+oe:player:demo00234,Kakavex86,Ivory Wyverns,NLC,erl,bot,2024,36,0.2777777777777778,alta,-0.3327243733401463,0.651,-0.21660356704443526,juega con pocos recursos · juega aislado
+oe:player:demo00235,Kelmel,Ivory Wyverns,NLC,erl,sup,2024,36,0.2777777777777778,alta,0.02366374160933294,0.651,0.015405095787675745,poco daño · juega aislado
+oe:player:demo00235,Kelmel,Ivory Wyverns,NLC,erl,sup,2025,36,0.3611111111111111,alta,-0.008741065087626463,0.651,-0.005690433372044827,poco daño · juega aislado
+oe:player:demo00235,Kelmel,Ivory Wyverns,NLC,erl,sup,2026,36,0.4444444444444444,alta,0.12489408276876422,0.651,0.08130604788246551,poco daño · juega aislado
+oe:player:demo00236,Quash,Frost Falcons,NLC,erl,top,2024,38,0.5,alta,0.045297389015738,0.651,0.02948860024924544,poco daño · juega aislado
+oe:player:demo00236,Quash,Frost Falcons,NLC,erl,top,2025,36,0.5277777777777778,alta,-0.10648306153435041,0.651,-0.06932047305886212,poco daño · juega aislado
+oe:player:demo00236,Quash,Frost Falcons,NLC,erl,top,2026,36,0.4166666666666667,alta,-0.1768385234609333,0.651,-0.11512187877306758,poco daño · juega aislado
+oe:player:demo00237,Moulul,Frost Falcons,NLC,erl,jng,2024,38,0.5,alta,-0.22207390393016238,0.651,-0.1445701114585357,poco daño · juega aislado
+oe:player:demo00238,Drapek,Frost Falcons,NLC,erl,mid,2024,38,0.5,alta,0.018876995735681606,0.651,0.012288924223928726,poco daño · juega aislado
+oe:player:demo00238,Drapek,Frost Falcons,NLC,erl,mid,2025,36,0.5277777777777778,alta,-0.020406236746807804,0.651,-0.013284460122171882,carry de daño · presente en todo el mapa
+oe:player:demo00238,Drapek,Frost Falcons,NLC,erl,mid,2026,36,0.4166666666666667,alta,-0.08367898724497469,0.651,-0.05447502069647853,poco daño · juega aislado
+oe:player:demo00239,Melsa,Frost Falcons,NLC,erl,bot,2024,38,0.5,alta,0.42689084560723306,0.651,0.27790594049030876,consume recursos · presente en todo el mapa
+oe:player:demo00239,Melsa,Frost Falcons,NLC,erl,bot,2025,36,0.5277777777777778,alta,0.4331806954068522,0.651,0.2820006327098608,consume recursos · presente en todo el mapa
+oe:player:demo00239,Melsa,Frost Falcons,NLC,erl,bot,2026,36,0.4166666666666667,alta,0.23135804310426047,0.651,0.15061408606087356,consume recursos · presente en todo el mapa
+oe:player:demo00240,Rennygar,Frost Falcons,NLC,erl,sup,2024,38,0.5,alta,0.04362888775367574,0.651,0.028402405927642906,poco daño · juega aislado
+oe:player:demo00240,Rennygar,Frost Falcons,NLC,erl,sup,2025,36,0.5277777777777778,alta,0.015074396815555545,0.651,0.00981343232692666,poco daño · juega aislado
+oe:player:demo00241,Ulnymel,Atlas Orcas Academy,NLC,erl,top,2024,38,0.47368421052631576,alta,-0.0695847187679642,0.651,-0.045299651917944696,carry de daño · presente en todo el mapa
+oe:player:demo00241,Ulnymel,Atlas Orcas Academy,NLC,erl,top,2025,36,0.4444444444444444,alta,-0.05936951724428174,0.651,-0.038649555726027414,carry de daño · presente en todo el mapa
+oe:player:demo00242,Sotav,Atlas Orcas Academy,NLC,erl,jng,2024,38,0.47368421052631576,alta,0.001836121818954132,0.651,0.00119531530413914,poco daño · juega aislado
+oe:player:demo00242,Sotav,Atlas Orcas Academy,NLC,erl,jng,2025,36,0.4444444444444444,alta,-0.016363923013681562,0.651,-0.010652913881906697,carry de daño · presente en todo el mapa
+oe:player:demo00242,Sotav,Atlas Orcas Academy,NLC,erl,jng,2026,36,0.5,alta,0.004511017617776954,0.651,0.002936672469172797,carry de daño · presente en todo el mapa
+oe:player:demo00243,Nirqu,Atlas Orcas Academy,NLC,erl,mid,2024,38,0.47368421052631576,alta,-0.06978243878551606,0.651,-0.04542836764937096,carry de daño · presente en todo el mapa
+oe:player:demo00244,Molo11,Atlas Orcas Academy,NLC,erl,bot,2024,38,0.47368421052631576,alta,-0.15057938637830165,0.651,-0.09802718053227438,juega con pocos recursos · juega aislado
+oe:player:demo00244,Molo11,Atlas Orcas Academy,NLC,erl,bot,2025,36,0.4444444444444444,alta,-0.14498499029684817,0.651,-0.09438522868324815,juega con pocos recursos · juega aislado
+oe:player:demo00244,Molo11,Atlas Orcas Academy,NLC,erl,bot,2026,36,0.5,alta,-0.0721933084889107,0.651,-0.04699784382628087,juega con pocos recursos · juega aislado
+oe:player:demo00245,Mokelkel,Atlas Orcas Academy,NLC,erl,sup,2024,38,0.47368421052631576,alta,-0.0744529264799142,0.651,-0.048468855138424145,carry de daño · presente en todo el mapa
+oe:player:demo00245,Mokelkel,Atlas Orcas Academy,NLC,erl,sup,2025,36,0.4444444444444444,alta,-0.0754092169506994,0.651,-0.04909140023490531,carry de daño · presente en todo el mapa
+oe:player:demo00246,Garka,Scarlet Rams,NLC,erl,top,2024,36,0.4444444444444444,alta,0.2731960082686627,0.651,0.17785060138289943,carry de daño · presente en todo el mapa
+oe:player:demo00246,Garka,Scarlet Rams,NLC,erl,top,2025,36,0.25,alta,0.15208882540101146,0.651,0.09900982533605847,carry de daño · presente en todo el mapa
+oe:player:demo00246,Garka,Scarlet Rams,NLC,erl,top,2026,36,0.3333333333333333,alta,-0.06945618529928291,0.651,-0.04521597662983318,carry de daño · presente en todo el mapa
+oe:player:demo00247,Ulxa,Scarlet Rams,NLC,erl,jng,2024,36,0.4444444444444444,alta,0.18038979374006453,0.651,0.11743375572478201,poco daño · juega aislado
+oe:player:demo00247,Ulxa,Scarlet Rams,NLC,erl,jng,2025,36,0.25,alta,-0.041754614748417455,0.651,-0.027182254201219766,carry de daño · presente en todo el mapa
+oe:player:demo00247,Ulxa,Scarlet Rams,NLC,erl,jng,2026,36,0.3333333333333333,alta,-0.06189884319353803,0.651,-0.040296146918993254,poco daño · juega aislado
+oe:player:demo00248,Kelquso,Scarlet Rams,NLC,erl,mid,2024,36,0.4444444444444444,alta,-0.11152564582145219,0.651,-0.07260319542976539,poco daño · juega aislado
+oe:player:demo00248,Kelquso,Scarlet Rams,NLC,erl,mid,2025,36,0.25,alta,-0.2196337803235846,0.651,-0.14298159099065358,poco daño · juega aislado
+oe:player:demo00248,Kelquso,Scarlet Rams,NLC,erl,mid,2026,36,0.3333333333333333,alta,-0.15016667604391531,0.651,-0.09775850610458887,poco daño · juega aislado
+oe:player:demo00249,Fivinmel,Scarlet Rams,NLC,erl,bot,2024,36,0.4444444444444444,alta,0.1324667345288329,0.651,0.08623584417827022,consume recursos · presente en todo el mapa
+oe:player:demo00249,Fivinmel,Scarlet Rams,NLC,erl,bot,2025,36,0.25,alta,-0.04812147023612988,0.651,-0.03132707712372055,consume recursos · presente en todo el mapa
+oe:player:demo00250,Ulion,Scarlet Rams,NLC,erl,sup,2024,36,0.4444444444444444,alta,0.27429797322329985,0.651,0.1785679805683682,poco daño · juega aislado
+oe:player:demo00250,Ulion,Scarlet Rams,NLC,erl,sup,2025,36,0.25,alta,0.25268272109142204,0.651,0.16449645143051575,carry de daño · presente en todo el mapa
+oe:player:demo00251,Lixrenlix,Shadow Sharks,LEC,top,top,2025,54,0.4074074074074074,alta,-0.13427386329406527,1.0,-0.13427386329406527,carry de daño · presente en todo el mapa
+oe:player:demo00251,Lixrenlix,Shadow Sharks,LEC,top,top,2026,58,0.5344827586206896,alta,0.23495435601268924,1.0,0.23495435601268924,carry de daño · presente en todo el mapa
+oe:player:demo00254,Kagar,Onyx Mantis,LVP SL,erl,jng,2025,39,0.5128205128205128,alta,0.3505891918027066,0.767,0.26890191011267595,carry de daño · presente en todo el mapa
+oe:player:demo00254,Kagar,Onyx Mantis,LVP SL,erl,jng,2026,36,0.4166666666666667,alta,0.3099432418053836,0.767,0.2377264664647292,carry de daño · presente en todo el mapa
+oe:player:demo00255,Xany35,Ivory Phoenix,LFL,erl,bot,2025,43,0.6046511627906976,alta,0.23715646460405831,0.915,0.21699816511271336,consume recursos · presente en todo el mapa
+oe:player:demo00255,Xany35,Ivory Phoenix,LFL,erl,bot,2026,38,0.5526315789473685,alta,0.27225120663160995,0.915,0.24910985406792313,consume recursos · presente en todo el mapa
+oe:player:demo00256,Renrenri,Ember Bulls,LFL,erl,mid,2025,38,0.5526315789473685,alta,-0.056248927118797795,0.915,-0.05146776831369999,poco daño · juega aislado
+oe:player:demo00256,Renrenri,Ivory Panthers,LEC,top,mid,2026,54,0.18518518518518517,alta,-0.6017272239769194,1.0,-0.6017272239769194,poco daño · juega aislado
+oe:player:demo00257,Zorzenul,Ember Bulls,LFL,erl,bot,2025,38,0.5526315789473685,alta,0.05059378805470525,0.915,0.0462933160700553,consume recursos · presente en todo el mapa
+oe:player:demo00257,Zorzenul,Cobalt Jackals,LEC,top,bot,2026,67,0.7164179104477612,alta,-0.067907231298903,1.0,-0.067907231298903,juega con pocos recursos · juega aislado
+oe:player:demo00258,Zenvin,Ember Bulls,LFL,erl,sup,2025,38,0.5526315789473685,alta,0.2701587143948831,0.915,0.24719522367131805,poco daño · juega aislado
+oe:player:demo00258,Zenvin,Ember Bulls,LFL,erl,sup,2026,43,0.627906976744186,alta,0.2283990037565362,0.915,0.20898508843723065,poco daño · juega aislado
+oe:player:demo00259,Garkavex,Frost Panthers,LFL,erl,jng,2025,39,0.46153846153846156,alta,-0.10387606793859758,0.915,-0.09504660216381679,poco daño · juega aislado
+oe:player:demo00259,Garkavex,Frost Panthers,LFL,erl,jng,2026,38,0.47368421052631576,alta,-0.1135571206555565,0.915,-0.1039047653998342,poco daño · juega aislado
+oe:player:demo00260,Melkelash,Frost Hornets Academy,LFL,erl,mid,2025,38,0.4473684210526316,alta,-0.3006575048224049,0.915,-0.27510161691250046,poco daño · juega aislado
+oe:player:demo00260,Melkelash,Frost Hornets Academy,LFL,erl,mid,2026,38,0.5,alta,-0.1669875186116292,0.915,-0.1527935795296407,poco daño · juega aislado
+oe:player:demo00261,Sadrabo,Frost Hornets Academy,LFL,erl,bot,2025,38,0.4473684210526316,alta,0.34708777688781256,0.915,0.3175853158523485,consume recursos · presente en todo el mapa
+oe:player:demo00262,Xakel,Ember Ravens,LFL,erl,jng,2025,45,0.6666666666666666,alta,0.10769637438533568,0.915,0.09854218256258215,carry de daño · presente en todo el mapa
+oe:player:demo00262,Xakel,Scarlet Owls,LEC,top,jng,2026,54,0.05555555555555555,alta,-0.24269803447518445,1.0,-0.24269803447518445,carry de daño · presente en todo el mapa
+oe:player:demo00263,Marzen,Ember Ravens,LFL,erl,mid,2025,45,0.6666666666666666,alta,0.19496320039754078,0.915,0.17839132836374982,poco daño · juega aislado
+oe:player:demo00263,Marzen,Ember Ravens,LFL,erl,mid,2026,43,0.627906976744186,alta,0.08252844551958727,0.915,0.07551352765042235,poco daño · juega aislado
+oe:player:demo00264,Ashmelvin,Ember Ravens,LFL,erl,sup,2025,45,0.6666666666666666,alta,0.14440880715539908,0.915,0.13213405854719015,carry de daño · presente en todo el mapa
+oe:player:demo00264,Ashmelvin,Ember Ravens,LFL,erl,sup,2026,43,0.627906976744186,alta,0.17311908729054842,0.915,0.15840396487085182,carry de daño · presente en todo el mapa
+oe:player:demo00265,Kazor14,Silver Rams,LVP SL,erl,sup,2025,36,0.4444444444444444,alta,-0.21451841886263737,0.767,-0.16453562726764287,carry de daño · presente en todo el mapa
+oe:player:demo00265,Kazor14,Silver Rams,LVP SL,erl,sup,2026,39,0.5128205128205128,alta,-0.19786166354730403,0.767,-0.15175989594078218,carry de daño · presente en todo el mapa
+oe:player:demo00266,Solix,Velvet Wyverns,LVP SL,erl,bot,2025,42,0.5714285714285714,alta,0.0618710754642083,0.767,0.04745511488104777,juega con pocos recursos · juega aislado
+oe:player:demo00267,Zennirtor,Obsidian Cobras,LVP SL,erl,top,2025,36,0.5,alta,0.21652553983893436,0.767,0.16607508905646265,carry de daño · presente en todo el mapa
+oe:player:demo00267,Zennirtor,Obsidian Cobras,LVP SL,erl,top,2026,40,0.55,alta,0.19405349040160438,0.767,0.14883902713803057,carry de daño · presente en todo el mapa
+oe:player:demo00268,Torqu53,Silver Lynx,LVP SL,erl,jng,2025,43,0.5581395348837209,alta,0.1339020842057219,0.767,0.1027028985857887,poco daño · juega aislado
+oe:player:demo00268,Torqu53,Silver Lynx,LVP SL,erl,jng,2026,41,0.6829268292682927,alta,0.06473210601877549,0.767,0.0496495253164008,poco daño · juega aislado
+oe:player:demo00269,Sonir,Crimson Orcas,LVP SL,erl,top,2025,40,0.575,alta,-0.10027745091585123,0.767,-0.0769128048524579,poco daño · juega aislado
+oe:player:demo00269,Sonir,Crimson Orcas,LVP SL,erl,top,2026,47,0.6170212765957447,alta,0.06127685118757382,0.767,0.04699934486086912,poco daño · juega aislado
+oe:player:demo00270,Zenpekren67,Onyx Mantis,LVP SL,erl,top,2025,39,0.5128205128205128,alta,-0.12472043962829975,0.767,-0.09566057719490591,poco daño · juega aislado
+oe:player:demo00270,Zenpekren67,Onyx Mantis,LVP SL,erl,top,2026,36,0.4166666666666667,alta,-0.014677846393219033,0.767,-0.011257908183599,carry de daño · presente en todo el mapa
+oe:player:demo00271,Tavnytav,Thunder Falcons Academy,LVP SL,erl,mid,2025,42,0.5952380952380952,alta,0.43930321507713804,0.767,0.33694556596416486,carry de daño · presente en todo el mapa
+oe:player:demo00271,Tavnytav,Thunder Falcons Academy,LVP SL,erl,mid,2026,45,0.6222222222222222,alta,0.4545757319340559,0.767,0.34865958639342093,carry de daño · presente en todo el mapa
+oe:player:demo00272,Lixashion,Thunder Falcons Academy,LVP SL,erl,sup,2025,42,0.5952380952380952,alta,0.16054194391434945,0.767,0.12313567098230603,poco daño · juega aislado
+oe:player:demo00272,Lixashion,Thunder Falcons Academy,LVP SL,erl,sup,2026,45,0.6222222222222222,alta,0.18067989011011365,0.767,0.13858147571445717,poco daño · juega aislado
+oe:player:demo00273,Zorzen,Emerald Mantis,LVP SL,erl,jng,2025,36,0.05555555555555555,alta,-0.5321732127809653,0.767,-0.40817685420300037,poco daño · juega aislado
+oe:player:demo00273,Zorzen,Emerald Mantis,LVP SL,erl,jng,2026,36,0.1388888888888889,alta,-0.4401870791210173,0.767,-0.3376234896858203,poco daño · juega aislado
+oe:player:demo00274,Ashtavqu,Storm Stags,PRM,erl,sup,2025,50,0.52,alta,-0.4715334877889386,1.0,-0.4715334877889386,carry de daño · presente en todo el mapa
+oe:player:demo00274,Ashtavqu,Storm Stags,PRM,erl,sup,2026,36,0.4722222222222222,alta,-0.43714012079178227,1.0,-0.43714012079178227,carry de daño · presente en todo el mapa
+oe:player:demo00275,Vinvexmar,Scarlet Sharks,PRM,erl,bot,2025,36,0.2777777777777778,alta,-0.13561183775627075,1.0,-0.13561183775627075,juega con pocos recursos · juega aislado
+oe:player:demo00276,Torzorso,Wild Titans,PRM,erl,sup,2025,36,0.4722222222222222,alta,0.12429965582363858,1.0,0.12429965582363858,carry de daño · presente en todo el mapa
+oe:player:demo00276,Torzorso,Cobalt Jackals,LEC,top,sup,2026,67,0.7164179104477612,alta,0.14076729970988894,1.0,0.14076729970988894,carry de daño · presente en todo el mapa
+oe:player:demo00277,Zorzorlo,Obsidian Ravens,PRM,erl,mid,2025,44,0.6363636363636364,alta,-0.14643663387265068,1.0,-0.14643663387265068,poco daño · juega aislado
+oe:player:demo00277,Zorzorlo,Obsidian Ravens,PRM,erl,mid,2026,41,0.6585365853658537,alta,-0.02365696824550864,1.0,-0.02365696824550864,poco daño · juega aislado
+oe:player:demo00278,Renteltor,Obsidian Ravens,PRM,erl,sup,2025,44,0.6363636363636364,alta,0.3416442633953496,1.0,0.3416442633953496,carry de daño · presente en todo el mapa
+oe:player:demo00278,Renteltor,Obsidian Ravens,PRM,erl,sup,2026,41,0.6585365853658537,alta,0.41022131914914967,1.0,0.41022131914914967,poco daño · juega aislado
+oe:player:demo00279,Garash,Velvet Cobras,PRM,erl,bot,2025,36,0.4722222222222222,alta,-0.43234983672630367,1.0,-0.43234983672630367,juega con pocos recursos · juega aislado
+oe:player:demo00279,Garash,Velvet Cobras,PRM,erl,bot,2026,36,0.3333333333333333,alta,-0.49569339365650283,1.0,-0.49569339365650283,juega con pocos recursos · juega aislado
+oe:player:demo00280,Melpek,Wild Phoenix,PRM,erl,jng,2025,36,0.4444444444444444,alta,0.22430946098974197,1.0,0.22430946098974197,carry de daño · presente en todo el mapa
+oe:player:demo00280,Melpek,Wild Phoenix,PRM,erl,jng,2026,41,0.6097560975609756,alta,0.2690486183378073,1.0,0.2690486183378073,carry de daño · presente en todo el mapa
+oe:player:demo00281,Kaionbo,Northern Serpents,PRM,erl,top,2025,36,0.2777777777777778,alta,0.04999591044407958,1.0,0.04999591044407958,poco daño · juega aislado
+oe:player:demo00281,Kaionbo,Northern Serpents,PRM,erl,top,2026,36,0.3888888888888889,alta,0.24555996689432352,1.0,0.24555996689432352,carry de daño · presente en todo el mapa
+oe:player:demo00282,Loren,Northern Serpents,PRM,erl,mid,2025,36,0.2777777777777778,alta,-0.37623535577212935,1.0,-0.37623535577212935,poco daño · juega aislado
+oe:player:demo00282,Loren,Northern Serpents,PRM,erl,mid,2026,36,0.3888888888888889,alta,-0.23337891625725402,1.0,-0.23337891625725402,poco daño · juega aislado
+oe:player:demo00283,Tavsazen,Northern Serpents,PRM,erl,bot,2025,36,0.2777777777777778,alta,-0.016409045468865333,1.0,-0.016409045468865333,consume recursos · presente en todo el mapa
+oe:player:demo00283,Tavsazen,Emerald Ravens,LEC,top,bot,2026,54,0.2222222222222222,alta,-0.37417588980184446,1.0,-0.37417588980184446,consume recursos · presente en todo el mapa
+oe:player:demo00284,Ionzor,Frost Mantis,PRM,erl,jng,2025,36,0.3611111111111111,alta,-0.2560009905678655,1.0,-0.2560009905678655,poco daño · juega aislado
+oe:player:demo00284,Ionzor,Frost Mantis,PRM,erl,jng,2026,36,0.3055555555555556,alta,-0.24348631541537047,1.0,-0.24348631541537047,poco daño · juega aislado
+oe:player:demo00285,Filixul,Crimson Bulls,PRM,erl,sup,2025,45,0.7111111111111111,alta,0.26861422178569355,1.0,0.26861422178569355,poco daño · juega aislado
+oe:player:demo00285,Filixul,Atlas Phoenix,LEC,top,sup,2026,72,0.8055555555555556,alta,0.2615975170754755,1.0,0.2615975170754755,poco daño · juega aislado
+oe:player:demo00286,Telzorsa,Atlas Rams,NLC,erl,bot,2025,42,0.6428571428571429,alta,0.23577479951611896,0.651,0.15348939448499344,consume recursos · presente en todo el mapa
+oe:player:demo00286,Telzorsa,Atlas Rams,NLC,erl,bot,2026,38,0.4473684210526316,alta,0.006241198792329994,0.651,0.004063020413806826,juega con pocos recursos · juega aislado
+oe:player:demo00287,Nykeltav,Ember Vipers,NLC,erl,jng,2025,50,0.68,alta,-0.047462760084102606,0.651,-0.030898256814750797,poco daño · juega aislado
+oe:player:demo00287,Nykeltav,Ember Vipers,NLC,erl,jng,2026,45,0.7555555555555555,alta,0.08191857302258063,0.651,0.05332899103769999,poco daño · juega aislado
+oe:player:demo00288,Garxagar,Iron Wolves,NLC,erl,jng,2025,36,0.1388888888888889,alta,-0.1170509819954117,0.651,-0.07620018927901302,poco daño · juega aislado
+oe:player:demo00288,Garxagar,Iron Wolves,NLC,erl,jng,2026,36,0.1111111111111111,alta,-0.2056699147226713,0.651,-0.133891114484459,poco daño · juega aislado
+oe:player:demo00289,Zenren,Iron Wolves,NLC,erl,bot,2025,36,0.1388888888888889,alta,-0.5052833413388014,0.651,-0.3289394552115597,juega con pocos recursos · juega aislado
+oe:player:demo00289,Zenren,Iron Wolves,NLC,erl,bot,2026,36,0.1111111111111111,alta,-0.49725558445133017,0.651,-0.323713385477816,juega con pocos recursos · juega aislado
+oe:player:demo00290,Lixzor,Thunder Tide,NLC,erl,mid,2025,41,0.5853658536585366,alta,-0.09274610056651818,0.651,-0.06037771146880334,poco daño · juega aislado
+oe:player:demo00291,Ashmarren,Thunder Wolves,NLC,erl,top,2025,36,0.5277777777777778,alta,0.29601742213304677,0.651,0.19270734180861346,carry de daño · presente en todo el mapa
+oe:player:demo00291,Ashmarren,Thunder Wolves,NLC,erl,top,2026,39,0.6410256410256411,alta,0.36883336340401607,0.651,0.24011051957601448,carry de daño · presente en todo el mapa
+oe:player:demo00292,Nykelash,Thunder Wolves,NLC,erl,jng,2025,36,0.5277777777777778,alta,-0.0403481748853387,0.651,-0.026266661850355495,poco daño · juega aislado
+oe:player:demo00292,Nykelash,Thunder Wolves,NLC,erl,jng,2026,39,0.6410256410256411,alta,-0.043616916509985545,0.651,-0.02839461264800059,poco daño · juega aislado
+oe:player:demo00293,Meldraxa40,Ivory Wyverns,NLC,erl,bot,2025,36,0.3611111111111111,alta,0.08575662327281758,0.651,0.05582756175060424,consume recursos · presente en todo el mapa
+oe:player:demo00293,Meldraxa40,Ivory Wyverns,NLC,erl,bot,2026,36,0.4444444444444444,alta,0.13115816924071275,0.651,0.085383968175704,consume recursos · presente en todo el mapa
+oe:player:demo00294,Keltavmo,Frost Falcons,NLC,erl,jng,2025,36,0.5277777777777778,alta,-0.26928628280964956,0.651,-0.17530537010908187,poco daño · juega aislado
+oe:player:demo00294,Keltavmo,Frost Falcons,NLC,erl,jng,2026,36,0.4166666666666667,alta,-0.3206935481718295,0.651,-0.20877149985986101,poco daño · juega aislado
+oe:player:demo00295,Zenrilo,Atlas Orcas Academy,NLC,erl,mid,2025,36,0.4444444444444444,alta,-0.23377219763527896,0.651,-0.1521857006605666,poco daño · juega aislado
+oe:player:demo00295,Zenrilo,Atlas Orcas Academy,NLC,erl,mid,2026,36,0.5,alta,-0.15876760362538714,0.651,-0.10335770996012703,poco daño · juega aislado
+oe:player:demo00296,Nirmar56,Northern Serpents,PRM,erl,bot,2026,36,0.3888888888888889,alta,-0.2353732891876395,1.0,-0.2353732891876395,juega con pocos recursos · juega aislado
+oe:player:demo00298,Xabolo,Ember Ravens,LFL,erl,jng,2026,43,0.627906976744186,alta,-0.2719937598070581,0.915,-0.24887429022345817,poco daño · juega aislado
+oe:player:demo00299,Soion,Crimson Bulls,PRM,erl,sup,2026,36,0.3611111111111111,alta,0.14615371653485207,1.0,0.14615371653485207,poco daño · juega aislado
+oe:player:demo00300,Torzor,Ember Serpents,LVP SL,erl,jng,2026,36,0.3888888888888889,alta,0.045863537740273956,0.767,0.035177333446790124,poco daño · juega aislado
+oe:player:demo00302,Gartor,Wild Titans,PRM,erl,sup,2026,50,0.6,alta,-0.16332234988535074,1.0,-0.16332234988535074,poco daño · juega aislado
+oe:player:demo00303,Melion,Wild Hornets,LFL,erl,mid,2026,38,0.5,alta,0.027651900425104313,0.915,0.025301488888970446,poco daño · juega aislado
+oe:player:demo00304,Garvex4,Wild Hornets,LFL,erl,bot,2026,38,0.5,alta,0.10844967183336433,0.915,0.09923144972752837,consume recursos · presente en todo el mapa
+oe:player:demo00305,Finyvex,Wild Hornets,LFL,erl,sup,2026,38,0.5,alta,0.13795767583732746,0.915,0.12623127339115464,carry de daño · presente en todo el mapa
+oe:player:demo00306,Vinvinnir,Ember Bulls,LFL,erl,top,2026,43,0.627906976744186,alta,0.01933120403066853,0.915,0.017688051688061708,poco daño · juega aislado
+oe:player:demo00307,Sovinlix,Ember Bulls,LFL,erl,jng,2026,43,0.627906976744186,alta,0.292676895344253,0.915,0.2677993592399915,carry de daño · presente en todo el mapa
+oe:player:demo00308,Pekash,Frost Panthers,LFL,erl,top,2026,38,0.47368421052631576,alta,0.5908067967182593,0.915,0.5405882189972073,carry de daño · presente en todo el mapa
+oe:player:demo00309,Dramolo,Frost Panthers,LFL,erl,mid,2026,38,0.47368421052631576,alta,-0.11760917272081808,0.915,-0.10761239303954855,poco daño · juega aislado
+oe:player:demo00310,Nysolix,Obsidian Phoenix Academy,LFL,erl,top,2026,36,0.2777777777777778,alta,-0.4164273716594986,0.915,-0.38103104506844127,carry de daño · presente en todo el mapa
+oe:player:demo00311,Tortorkel,Frost Hornets Academy,LFL,erl,bot,2026,38,0.5,alta,-0.1801541083770949,0.915,-0.16484100916504182,consume recursos · presente en todo el mapa
+oe:player:demo00312,Fitavmar45,Velvet Wyverns,LVP SL,erl,top,2026,36,0.5555555555555556,alta,0.18570731013129604,0.767,0.14243750687070406,poco daño · juega aislado
+oe:player:demo00313,Martav93,Velvet Wyverns,LVP SL,erl,mid,2026,36,0.5555555555555556,alta,0.2022957846685947,0.767,0.15516086684081215,carry de daño · presente en todo el mapa
+oe:player:demo00314,Ashash,Velvet Wyverns,LVP SL,erl,bot,2026,36,0.5555555555555556,alta,-0.25786884347974814,0.767,-0.19778540294896682,consume recursos · presente en todo el mapa
+oe:player:demo00315,Torzenfi,Velvet Wyverns,LVP SL,erl,sup,2026,36,0.5555555555555556,alta,-0.016115436333981065,0.767,-0.012360539668163478,poco daño · juega aislado
+oe:player:demo00316,Kelzornir,Obsidian Cobras,LVP SL,erl,sup,2026,40,0.55,alta,-0.0954452871430673,0.767,-0.07320653523873262,poco daño · juega aislado
+oe:player:demo00317,Ulka21,Silver Lynx,LVP SL,erl,top,2026,41,0.6829268292682927,alta,-0.31308355921487163,0.767,-0.24013508991780655,poco daño · juega aislado
+oe:player:demo00318,Rinyul,Silver Lynx,LVP SL,erl,bot,2026,41,0.6829268292682927,alta,-0.06825836635986016,0.767,-0.05235416699801274,consume recursos · presente en todo el mapa
+oe:player:demo00319,Xany,Onyx Mantis,LVP SL,erl,mid,2026,36,0.4166666666666667,alta,-0.14723232546113862,0.767,-0.11292719362869333,poco daño · juega aislado
+oe:player:demo00320,Kelvexri,Azure Bulls,LVP SL,erl,jng,2026,36,0.4166666666666667,alta,0.06172255801213789,0.767,0.047341201995309765,poco daño · juega aislado
+oe:player:demo00321,Samo,Azure Bulls,LVP SL,erl,mid,2026,36,0.4166666666666667,alta,-0.015507536742929803,0.767,-0.011894280681827159,poco daño · juega aislado
+oe:player:demo00322,Ulnytel89,Azure Bulls,LVP SL,erl,bot,2026,36,0.4166666666666667,alta,-0.03474754152043927,0.767,-0.026651364346176917,consume recursos · presente en todo el mapa
+oe:player:demo00323,Ashtelqu,Azure Bulls,LVP SL,erl,sup,2026,36,0.4166666666666667,alta,0.08587068448538879,0.767,0.0658628150002932,carry de daño · presente en todo el mapa
+oe:player:demo00324,Ashnirtor,Emerald Mantis,LVP SL,erl,sup,2026,36,0.1388888888888889,alta,0.0594657815398923,0.767,0.0456102544410974,carry de daño · presente en todo el mapa
+oe:player:demo00325,Pekren,Storm Stags,PRM,erl,top,2026,36,0.4722222222222222,alta,0.04725600036163369,1.0,0.04725600036163369,poco daño · juega aislado
+oe:player:demo00326,Margarren,Storm Stags,PRM,erl,bot,2026,36,0.4722222222222222,alta,-0.13481444391271108,1.0,-0.13481444391271108,consume recursos · presente en todo el mapa
+oe:player:demo00327,Bonypek63,Scarlet Sharks,PRM,erl,top,2026,36,0.4722222222222222,alta,-0.042749451409649766,1.0,-0.042749451409649766,poco daño · juega aislado
+oe:player:demo00328,Zortor,Scarlet Sharks,PRM,erl,bot,2026,36,0.4722222222222222,alta,0.32384918397374685,1.0,0.32384918397374685,consume recursos · presente en todo el mapa
+oe:player:demo00329,Fitor,Wild Titans,PRM,erl,jng,2026,50,0.6,alta,0.12903802414108387,1.0,0.12903802414108387,poco daño · juega aislado
+oe:player:demo00330,Qutel33,Velvet Cobras,PRM,erl,top,2026,36,0.3333333333333333,alta,-0.16863483226797096,1.0,-0.16863483226797096,carry de daño · presente en todo el mapa
+oe:player:demo00331,Zenqulo,Velvet Cobras,PRM,erl,mid,2026,36,0.3333333333333333,alta,-0.0003384886928002091,1.0,-0.0003384886928002091,carry de daño · presente en todo el mapa
+oe:player:demo00332,Karenny,Velvet Cobras,PRM,erl,sup,2026,36,0.3333333333333333,alta,0.10291834595651699,1.0,0.10291834595651699,carry de daño · presente en todo el mapa
+oe:player:demo00333,Draion,Wild Phoenix,PRM,erl,mid,2026,41,0.6097560975609756,alta,-0.008149720785497928,1.0,-0.008149720785497928,poco daño · juega aislado
+oe:player:demo00334,Qukelvex,Wild Phoenix,PRM,erl,bot,2026,41,0.6097560975609756,alta,0.23279003582368518,1.0,0.23279003582368518,consume recursos · presente en todo el mapa
+oe:player:demo00335,Bogar,Wild Phoenix,PRM,erl,sup,2026,41,0.6097560975609756,alta,0.34226883004313846,1.0,0.34226883004313846,carry de daño · presente en todo el mapa
+oe:player:demo00336,Marlo,Northern Serpents,PRM,erl,jng,2026,36,0.3888888888888889,alta,-0.2997430091470347,1.0,-0.2997430091470347,poco daño · juega aislado
+oe:player:demo00337,Telso,Northern Serpents,PRM,erl,sup,2026,36,0.3888888888888889,alta,0.07987509564273118,1.0,0.07987509564273118,carry de daño · presente en todo el mapa
+oe:player:demo00338,Garsari,Frost Mantis,PRM,erl,bot,2026,36,0.3055555555555556,alta,-0.10632116115446419,1.0,-0.10632116115446419,juega con pocos recursos · juega aislado
+oe:player:demo00339,Draionmar,Crimson Bulls,PRM,erl,jng,2026,36,0.3611111111111111,alta,-0.19341550727285395,1.0,-0.19341550727285395,poco daño · juega aislado
+oe:player:demo00340,Garkari68,Crimson Bulls,PRM,erl,mid,2026,36,0.3611111111111111,alta,0.10154226344878099,1.0,0.10154226344878099,carry de daño · presente en todo el mapa
+oe:player:demo00341,Moquny,Atlas Rams,NLC,erl,mid,2026,38,0.4473684210526316,alta,-0.1040409195730465,0.651,-0.06773063864205327,poco daño · juega aislado
+oe:player:demo00342,Ulvex,Ember Vipers,NLC,erl,sup,2026,45,0.7555555555555555,alta,-0.25472513465150753,0.651,-0.1658260626581314,carry de daño · presente en todo el mapa
+oe:player:demo00343,Sokari,Iron Wolves,NLC,erl,sup,2026,36,0.1111111111111111,alta,-0.27661524571172186,0.651,-0.18007652495833093,carry de daño · presente en todo el mapa
+oe:player:demo00344,Torzen,Thunder Tide,NLC,erl,mid,2026,51,0.5882352941176471,alta,-0.01370804301084699,0.651,-0.00892393600006139,poco daño · juega aislado
+oe:player:demo00345,Nynytav93,Thunder Wolves,NLC,erl,sup,2026,39,0.6410256410256411,alta,0.3802983558178256,0.651,0.2475742296374045,poco daño · juega aislado
+oe:player:demo00346,Lomar51,Frost Falcons,NLC,erl,sup,2026,36,0.4166666666666667,alta,-0.13702628743952056,0.651,-0.08920411312312788,carry de daño · presente en todo el mapa
+oe:player:demo00347,Lixkaash,Atlas Orcas Academy,NLC,erl,top,2026,36,0.5,alta,0.01692032085670435,0.651,0.011015128877714532,poco daño · juega aislado
+oe:player:demo00348,Draionlix,Atlas Orcas Academy,NLC,erl,sup,2026,36,0.5,alta,0.29269589043083194,0.651,0.1905450246704716,carry de daño · presente en todo el mapa
+oe:player:demo00349,Lixul,Scarlet Rams,NLC,erl,bot,2026,36,0.3333333333333333,alta,0.09554141909873674,0.651,0.06219746383327762,consume recursos · presente en todo el mapa
+oe:player:demo00350,Niriontor,Scarlet Rams,NLC,erl,sup,2026,36,0.3333333333333333,alta,-0.056864775667853674,0.651,-0.03701896895977275,poco daño · juega aislado

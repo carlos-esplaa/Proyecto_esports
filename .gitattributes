@@ -1,0 +1,9 @@
+# Finales de línea coherentes en todos los sistemas; binarios intactos
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.gz binary
+*.joblib binary
+*.db binary
+*.bat text eol=crlf
+*.ps1 text eol=crlf

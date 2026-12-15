@@ -1,0 +1,161 @@
+team,league,n_games,metric,kind,team_value,league_value
+Ember Sharks,LEC,18,Winrate,pct,0.5,0.5
+Ember Sharks,LEC,18,Winrate lado azul,pct,0.4444444444444444,0.494949494949495
+Ember Sharks,LEC,18,Winrate lado rojo,pct,0.5555555555555556,0.5050505050505051
+Ember Sharks,LEC,18,Duración media (min),f1,31.228703703703705,30.185521885521887
+Ember Sharks,LEC,18,Dif. oro @10,int,210.94444444444446,0.0
+Ember Sharks,LEC,18,Dif. oro @15,int,463.77777777777777,0.0
+Ember Sharks,LEC,18,Por delante a los 15,pct,0.5555555555555556,0.5
+Ember Sharks,LEC,18,Kills totales / min,f2,0.8426611111111111,0.8380757575757576
+Ember Sharks,LEC,18,Primera sangre,pct,0.5,0.5
+Ember Sharks,LEC,18,Primer dragón,pct,0.6111111111111112,0.5
+Ember Sharks,LEC,18,% de dragones,pct,0.5113636363636364,0.5
+Ember Sharks,LEC,18,% de larvas,pct,0.6666666666666666,0.5
+Ember Sharks,LEC,18,Primer heraldo,pct,0.5714285714285714,0.5
+Ember Sharks,LEC,18,Primera torre,pct,0.6111111111111112,0.5
+Ember Sharks,LEC,18,Primero a 3 torres,pct,0.5882352941176471,0.5
+Ember Sharks,LEC,18,% de barones,pct,0.7,0.5
+Emerald Ravens,LEC,18,Winrate,pct,0.2222222222222222,0.5
+Emerald Ravens,LEC,18,Winrate lado azul,pct,0.2222222222222222,0.4897959183673469
+Emerald Ravens,LEC,18,Winrate lado rojo,pct,0.2222222222222222,0.5102040816326531
+Emerald Ravens,LEC,18,Duración media (min),f1,29.264814814814816,30.241666666666667
+Emerald Ravens,LEC,18,Dif. oro @10,int,-720.8333333333334,0.0
+Emerald Ravens,LEC,18,Dif. oro @15,int,-1681.2777777777778,0.0
+Emerald Ravens,LEC,18,Por delante a los 15,pct,0.16666666666666666,0.5
+Emerald Ravens,LEC,18,Kills totales / min,f2,0.8724777777777777,0.8362928571428573
+Emerald Ravens,LEC,18,Primera sangre,pct,0.5555555555555556,0.5
+Emerald Ravens,LEC,18,Primer dragón,pct,0.2777777777777778,0.5
+Emerald Ravens,LEC,18,% de dragones,pct,0.19480519480519481,0.5
+Emerald Ravens,LEC,18,% de larvas,pct,0.2037037037037037,0.5
+Emerald Ravens,LEC,18,Primer heraldo,pct,0.3125,0.5
+Emerald Ravens,LEC,18,Primera torre,pct,0.3333333333333333,0.5
+Emerald Ravens,LEC,18,Primero a 3 torres,pct,0.23529411764705882,0.5
+Emerald Ravens,LEC,18,% de barones,pct,0.25,0.5
+Scarlet Owls,LEC,18,Winrate,pct,0.1111111111111111,0.5
+Scarlet Owls,LEC,18,Winrate lado azul,pct,0.1111111111111111,0.4948453608247423
+Scarlet Owls,LEC,18,Winrate lado rojo,pct,0.1111111111111111,0.5051546391752577
+Scarlet Owls,LEC,18,Duración media (min),f1,28.694444444444446,30.212886597938144
+Scarlet Owls,LEC,18,Dif. oro @10,int,-1244.7777777777778,0.0
+Scarlet Owls,LEC,18,Dif. oro @15,int,-2069.277777777778,0.0
+Scarlet Owls,LEC,18,Por delante a los 15,pct,0.16666666666666666,0.5
+Scarlet Owls,LEC,18,Kills totales / min,f2,0.768788888888889,0.8352402061855669
+Scarlet Owls,LEC,18,Primera sangre,pct,0.4444444444444444,0.5
+Scarlet Owls,LEC,18,Primer dragón,pct,0.3888888888888889,0.5
+Scarlet Owls,LEC,18,% de dragones,pct,0.3170731707317073,0.5
+Scarlet Owls,LEC,18,% de larvas,pct,0.4074074074074074,0.5
+Scarlet Owls,LEC,18,Primer heraldo,pct,0.25,0.5
+Scarlet Owls,LEC,18,Primera torre,pct,0.3888888888888889,0.5
+Scarlet Owls,LEC,18,Primero a 3 torres,pct,0.1111111111111111,0.5
+Scarlet Owls,LEC,18,% de barones,pct,0.13043478260869565,0.5
+Atlas Phoenix,LEC,31,Winrate,pct,0.8709677419354839,0.5
+Atlas Phoenix,LEC,31,Winrate lado azul,pct,0.8125,0.48598130841121495
+Atlas Phoenix,LEC,31,Winrate lado rojo,pct,0.9333333333333333,0.514018691588785
+Atlas Phoenix,LEC,31,Duración media (min),f1,30.288709677419355,30.021806853582557
+Atlas Phoenix,LEC,31,Dif. oro @10,int,781.3548387096774,0.0
+Atlas Phoenix,LEC,31,Dif. oro @15,int,1741.7096774193549,0.0
+Atlas Phoenix,LEC,31,Por delante a los 15,pct,0.8064516129032258,0.5
+Atlas Phoenix,LEC,31,Kills totales / min,f2,0.8584548387096773,0.8276971962616824
+Atlas Phoenix,LEC,31,Primera sangre,pct,0.6451612903225806,0.5
+Atlas Phoenix,LEC,31,Primer dragón,pct,0.5161290322580645,0.5
+Atlas Phoenix,LEC,31,% de dragones,pct,0.7659574468085106,0.5
+Atlas Phoenix,LEC,31,% de larvas,pct,0.6021505376344086,0.5
+Atlas Phoenix,LEC,31,Primer heraldo,pct,0.7037037037037037,0.5
+Atlas Phoenix,LEC,31,Primera torre,pct,0.7741935483870968,0.5
+Atlas Phoenix,LEC,31,Primero a 3 torres,pct,0.8709677419354839,0.5
+Atlas Phoenix,LEC,31,% de barones,pct,0.8780487804878049,0.5
+Shadow Sharks,LEC,20,Winrate,pct,0.35,0.5
+Shadow Sharks,LEC,20,Winrate lado azul,pct,0.4,0.4857142857142857
+Shadow Sharks,LEC,20,Winrate lado rojo,pct,0.3,0.5142857142857142
+Shadow Sharks,LEC,20,Duración media (min),f1,32.5075,30.05587301587302
+Shadow Sharks,LEC,20,Dif. oro @10,int,-15.4,0.0
+Shadow Sharks,LEC,20,Dif. oro @15,int,-91.75,0.0
+Shadow Sharks,LEC,20,Por delante a los 15,pct,0.35,0.5
+Shadow Sharks,LEC,20,Kills totales / min,f2,0.8295899999999999,0.8325009523809523
+Shadow Sharks,LEC,20,Primera sangre,pct,0.35,0.5
+Shadow Sharks,LEC,20,Primer dragón,pct,0.35,0.5
+Shadow Sharks,LEC,20,% de dragones,pct,0.422680412371134,0.5
+Shadow Sharks,LEC,20,% de larvas,pct,0.31666666666666665,0.5
+Shadow Sharks,LEC,20,Primer heraldo,pct,0.375,0.5
+Shadow Sharks,LEC,20,Primera torre,pct,0.4,0.5
+Shadow Sharks,LEC,20,Primero a 3 torres,pct,0.35,0.5
+Shadow Sharks,LEC,20,% de barones,pct,0.36,0.5
+Wild Orcas,LEC,18,Winrate,pct,0.5,0.5
+Wild Orcas,LEC,18,Winrate lado azul,pct,0.4444444444444444,0.5052631578947369
+Wild Orcas,LEC,18,Winrate lado rojo,pct,0.5555555555555556,0.49473684210526314
+Wild Orcas,LEC,18,Duración media (min),f1,30.02777777777778,30.116666666666667
+Wild Orcas,LEC,18,Dif. oro @10,int,-245.83333333333334,0.0
+Wild Orcas,LEC,18,Dif. oro @15,int,-135.27777777777777,0.0
+Wild Orcas,LEC,18,Por delante a los 15,pct,0.6666666666666666,0.5
+Wild Orcas,LEC,18,Kills totales / min,f2,0.8176888888888888,0.8368494736842105
+Wild Orcas,LEC,18,Primera sangre,pct,0.3333333333333333,0.5
+Wild Orcas,LEC,18,Primer dragón,pct,0.3333333333333333,0.5
+Wild Orcas,LEC,18,% de dragones,pct,0.39759036144578314,0.5
+Wild Orcas,LEC,18,% de larvas,pct,0.35185185185185186,0.5
+Wild Orcas,LEC,18,Primer heraldo,pct,0.3076923076923077,0.5
+Wild Orcas,LEC,18,Primera torre,pct,0.5555555555555556,0.5
+Wild Orcas,LEC,18,Primero a 3 torres,pct,0.4375,0.5
+Wild Orcas,LEC,18,% de barones,pct,0.3888888888888889,0.5
+Atlas Tide,LEC,27,Winrate,pct,0.7407407407407407,0.5
+Atlas Tide,LEC,27,Winrate lado azul,pct,0.7692307692307693,0.48598130841121495
+Atlas Tide,LEC,27,Winrate lado rojo,pct,0.7142857142857143,0.514018691588785
+Atlas Tide,LEC,27,Duración media (min),f1,29.926543209876545,30.021806853582557
+Atlas Tide,LEC,27,Dif. oro @10,int,820.2962962962963,0.0
+Atlas Tide,LEC,27,Dif. oro @15,int,1497.0740740740741,0.0
+Atlas Tide,LEC,27,Por delante a los 15,pct,0.7777777777777778,0.5
+Atlas Tide,LEC,27,Kills totales / min,f2,0.8018222222222221,0.8276971962616824
+Atlas Tide,LEC,27,Primera sangre,pct,0.6666666666666666,0.5
+Atlas Tide,LEC,27,Primer dragón,pct,0.6666666666666666,0.5
+Atlas Tide,LEC,27,% de dragones,pct,0.6666666666666666,0.5
+Atlas Tide,LEC,27,% de larvas,pct,0.6419753086419753,0.5
+Atlas Tide,LEC,27,Primer heraldo,pct,0.7894736842105263,0.5
+Atlas Tide,LEC,27,Primera torre,pct,0.5925925925925926,0.5
+Atlas Tide,LEC,27,Primero a 3 torres,pct,0.7307692307692307,0.5
+Atlas Tide,LEC,27,% de barones,pct,0.7272727272727273,0.5
+Cobalt Jackals,LEC,26,Winrate,pct,0.6923076923076923,0.5
+Cobalt Jackals,LEC,26,Winrate lado azul,pct,0.6923076923076923,0.4857142857142857
+Cobalt Jackals,LEC,26,Winrate lado rojo,pct,0.6923076923076923,0.5142857142857142
+Cobalt Jackals,LEC,26,Duración media (min),f1,28.22051282051282,30.05587301587302
+Cobalt Jackals,LEC,26,Dif. oro @10,int,561.1923076923077,0.0
+Cobalt Jackals,LEC,26,Dif. oro @15,int,829.6923076923077,0.0
+Cobalt Jackals,LEC,26,Por delante a los 15,pct,0.5384615384615384,0.5
+Cobalt Jackals,LEC,26,Kills totales / min,f2,0.7708153846153846,0.8325009523809523
+Cobalt Jackals,LEC,26,Primera sangre,pct,0.6538461538461539,0.5
+Cobalt Jackals,LEC,26,Primer dragón,pct,0.7307692307692307,0.5
+Cobalt Jackals,LEC,26,% de dragones,pct,0.631578947368421,0.5
+Cobalt Jackals,LEC,26,% de larvas,pct,0.6410256410256411,0.5
+Cobalt Jackals,LEC,26,Primer heraldo,pct,0.6666666666666666,0.5
+Cobalt Jackals,LEC,26,Primera torre,pct,0.6538461538461539,0.5
+Cobalt Jackals,LEC,26,Primero a 3 torres,pct,0.7083333333333334,0.5
+Cobalt Jackals,LEC,26,% de barones,pct,0.6285714285714286,0.5
+Silver Stags,LEC,20,Winrate,pct,0.5,0.5
+Silver Stags,LEC,20,Winrate lado azul,pct,0.5,0.4897959183673469
+Silver Stags,LEC,20,Winrate lado rojo,pct,0.5,0.5102040816326531
+Silver Stags,LEC,20,Duración media (min),f1,32.58,30.241666666666667
+Silver Stags,LEC,20,Dif. oro @10,int,-93.35,0.0
+Silver Stags,LEC,20,Dif. oro @15,int,135.5,0.0
+Silver Stags,LEC,20,Por delante a los 15,pct,0.45,0.5
+Silver Stags,LEC,20,Kills totales / min,f2,0.8402899999999999,0.8362928571428573
+Silver Stags,LEC,20,Primera sangre,pct,0.3,0.5
+Silver Stags,LEC,20,Primer dragón,pct,0.75,0.5
+Silver Stags,LEC,20,% de dragones,pct,0.6304347826086957,0.5
+Silver Stags,LEC,20,% de larvas,pct,0.6833333333333333,0.5
+Silver Stags,LEC,20,Primer heraldo,pct,0.5,0.5
+Silver Stags,LEC,20,Primera torre,pct,0.35,0.5
+Silver Stags,LEC,20,Primero a 3 torres,pct,0.45,0.5
+Silver Stags,LEC,20,% de barones,pct,0.38461538461538464,0.5
+Ivory Panthers,LEC,18,Winrate,pct,0.05555555555555555,0.5
+Ivory Panthers,LEC,18,Winrate lado azul,pct,0.0,0.494949494949495
+Ivory Panthers,LEC,18,Winrate lado rojo,pct,0.1111111111111111,0.5050505050505051
+Ivory Panthers,LEC,18,Duración media (min),f1,27.574074074074073,30.185521885521887
+Ivory Panthers,LEC,18,Dif. oro @10,int,-1265.388888888889,0.0
+Ivory Panthers,LEC,18,Dif. oro @15,int,-3070.222222222222,0.0
+Ivory Panthers,LEC,18,Por delante a los 15,pct,0.16666666666666666,0.5
+Ivory Panthers,LEC,18,Kills totales / min,f2,0.8887777777777778,0.8380757575757576
+Ivory Panthers,LEC,18,Primera sangre,pct,0.3333333333333333,0.5
+Ivory Panthers,LEC,18,Primer dragón,pct,0.16666666666666666,0.5
+Ivory Panthers,LEC,18,% de dragones,pct,0.1038961038961039,0.5
+Ivory Panthers,LEC,18,% de larvas,pct,0.2777777777777778,0.5
+Ivory Panthers,LEC,18,Primer heraldo,pct,0.21428571428571427,0.5
+Ivory Panthers,LEC,18,Primera torre,pct,0.05555555555555555,0.5
+Ivory Panthers,LEC,18,Primero a 3 torres,pct,0.058823529411764705,0.5
+Ivory Panthers,LEC,18,% de barones,pct,0.09523809523809523,0.5

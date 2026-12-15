@@ -1,0 +1,49 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<div class="filters">
+  <label>Rival <select id="f-team"></select></label>
+  <span class="muted" id="meta"></span>
+</div>
+<div class="card" style="margin-bottom:16px"><h2>Claves para el staff</h2><ul id="ins" style="margin:4px 0 0 18px;padding:0"></ul></div>
+<div class="grid cols-3">
+  <div class="card"><h2>Ritmo y objetivos frente a la liga</h2>
+    <table id="kpi"><thead><tr><th>Métrica</th><th class="num">Rival</th><th class="num">Liga</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="card"><h2>Diferencia de oro media</h2><div id="gold" style="height:260px"></div>
+    <h3>Banea</h3><div id="bans-by"></div><h3>Le banean</h3><div id="bans-vs"></div></div>
+  <div class="card"><h2>Picks por rol</h2><table id="picks"><thead><tr><th>Rol</th><th>Campeón (n, victorias)</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Jugadores (plantilla actual)</h2>
+  <table id="players"><thead><tr><th>Rol</th><th>Jugador</th><th class="num">n</th><th class="num">KDA</th><th class="num">KP</th>
+  <th class="num">% daño</th><th class="num">Oro @15</th><th class="num">Pct. liga</th><th>Campeones</th></tr></thead><tbody></tbody></table>
+  <p class="muted">Solo partidas oficiales: describe qué hace el rival, no por qué (sin scrims ni VOD). Lee cada porcentaje junto a su n.</p></div>
+{% endblock %}
+{% block script %}
+<script>
+const T = DATA.teams, ROLE = DATA.role_labels;
+const sel = document.getElementById('f-team');
+T.forEach((t, i) => sel.add(new Option(t.team, i)));
+const pf = (v, k) => v === null || v === undefined ? '–' : k === 'pct' ? fmt(v * 100, 0) + '%' : k === 'int' ? (v > 0 ? '+' : '') + fmt(v, 0) : fmt(v, k === 'f2' ? 2 : 1);
+function render() {
+  const t = T[sel.value];
+  document.getElementById('meta').textContent = `${t.league} · ${t.n} partidas (${t.wins}-${t.n - t.wins}) · ${t.start} → ${t.until} · parches ${t.patches[0] || '?'}–${t.patches[t.patches.length - 1] || '?'}`;
+  document.getElementById('ins').innerHTML = t.insights.map(s => `<li>${esc(s)}</li>`).join('');
+  document.querySelector('#kpi tbody').innerHTML = t.kpis.map(k => {
+    const d = (k.team ?? 0) - (k.league ?? 0), rel = k.kind === 'pct' ? d : 0;
+    const w = Math.min(100, Math.abs(rel) * 200);
+    return `<tr><td>${esc(k.label)}</td><td class="num">${pf(k.team, k.kind)}</td><td class="num">${pf(k.league, k.kind)}</td>
+      <td style="width:70px">${k.kind === 'pct' ? `<div class="bartrack" style="height:8px;position:relative"><div class="bar" style="position:absolute;height:8px;${rel >= 0 ? 'left:50%' : 'right:50%'};width:${w / 2}%;background:${rel >= 0 ? css('--series-1') : css('--series-2')}"></div></div>` : ''}</td></tr>`; }).join('');
+  const mins = ['10', '15', '20', '25'], vals = mins.map(m => t.gold[m]);
+  Plotly.react('gold', [{type: 'bar', x: mins.map(m => m + "'"), y: vals, marker: {color: vals.map(v => v >= 0 ? css('--series-1') : css('--series-2'))},
+    hovertemplate: 'Minuto %{x}: %{y:+.0f} de oro<extra></extra>'}], {...baseLayout(), yaxis: {...baseLayout().yaxis, zeroline: true, zerolinecolor: css('--text-secondary')}}, cfg);
+  const chips = a => a.map(b => `<span class="pill">${esc(b.champion)} · ${b.n}</span>`).join(' ') || '–';
+  document.getElementById('bans-by').innerHTML = chips(t.bans_by);
+  document.getElementById('bans-vs').innerHTML = chips(t.bans_vs);
+  document.querySelector('#picks tbody').innerHTML = Object.entries(t.picks).map(([pos, a]) =>
+    `<tr><td>${ROLE[pos]}</td><td>${a.map(p => `${esc(p.champion)} (${p.n}, ${p.w}V)`).join(', ') || '–'}</td></tr>`).join('');
+  document.querySelector('#players tbody').innerHTML = t.players.map(p => `<tr><td>${ROLE[p.position]}</td><td>${esc(p.player)}</td>
+    <td class="num">${p.n}</td><td class="num">${fmt(p.kda, 1)}</td><td class="num">${pf(p.kp, 'pct')}</td><td class="num">${pf(p.dmg_share, 'pct')}</td>
+    <td class="num">${pf(p.gd15, 'int')}</td><td class="num">${fmt(p.gd15_pct, 0)}</td><td>${esc(p.champs)}</td></tr>`).join('');
+}
+sel.onchange = render; render();
+</script>
+{% endblock %}

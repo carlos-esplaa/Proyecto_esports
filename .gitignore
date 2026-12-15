@@ -1,49 +1,31 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
 *.egg-info/
-dist/
 build/
-*.egg
+dist/
+.pytest_cache/
+.ruff_cache/
 
-# Virtual environments
-venv/
+# Entornos
 .venv/
-env/
-
-# Environment variables
+venv/
 .env
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Datos: los brutos no se suben (licencias de Oracle's Elixir / Riot / Leaguepedia)
+data/raw/
+data/*.db
+data/*.db-journal
+data/processed/
 
-# Database
-*.db
-*.sqlite3
-
-# ML models (large files)
-app/ml/models/*.pkl
-app/ml/models/*.pt
-app/ml/models/*.joblib
-!app/ml/models/.gitkeep
+# Modelos entrenados (se regeneran)
+models/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# OS
+# SO / IDE
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
-logs/
-
-# Coverage
-htmlcov/
-.coverage
-.pytest_cache/
+.vscode/
+.idea/

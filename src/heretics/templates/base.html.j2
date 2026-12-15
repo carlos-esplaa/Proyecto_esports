@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f7f9; --surface-1: #ffffff; --border: #e3e6ea;
+  --text-primary: #191919; --text-secondary: #666666;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --neutral: #9c9c9c; --grid: #e6e6e6;
+  --accent-bg: #eef3fb; --warn-bg: #fff4ec; --warn-ink: #9a4313;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --neutral: #7a7a7a; --grid: #2e2e2e;
+    --accent-bg: #1c2a3d; --warn-bg: #3a2414; --warn-ink: #f4b28a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--surface-0);
+  color: var(--text-primary); min-height: 100vh; padding: 20px 28px 32px; }
+header h1 { font-size: 22px; margin: 0 0 2px; }
+header .sub { color: var(--text-secondary); margin: 0 0 10px; }
+.demo { background: var(--warn-bg); color: var(--warn-ink); padding: 8px 12px; border-radius: 8px; margin: 6px 0 14px;
+  font-size: 13px; }
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin: 8px 0 16px; }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 3px; }
+.filters select, .filters input { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); min-width: 140px; }
+.grid { display: grid; gap: 16px; }
+.cols-2 { grid-template-columns: minmax(320px, 1fr) minmax(380px, 1.3fr); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .cols-2, .cols-3 { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.card h2 { font-size: 15px; margin: 0 0 8px; }
+.card h3 { font-size: 13px; margin: 12px 0 6px; color: var(--text-secondary); font-weight: 600; }
+.kpis { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 4px; }
+.kpi { background: var(--accent-bg); border-radius: 8px; padding: 8px 12px; min-width: 110px; }
+.kpi .v { font-size: 20px; font-weight: 700; }
+.kpi .l { font-size: 11px; color: var(--text-secondary); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 600; border-bottom: 1px solid var(--border);
+  padding: 5px 6px; position: sticky; top: 0; background: var(--surface-1); cursor: pointer; }
+td { padding: 5px 6px; border-bottom: 1px solid var(--border); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.sel td { background: var(--accent-bg); }
+tbody tr:hover td { background: var(--accent-bg); cursor: pointer; }
+.scroll { max-height: 620px; overflow: auto; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--border);
+  color: var(--text-secondary); }
+.muted { color: var(--text-secondary); font-size: 12px; }
+footer { margin-top: 18px; color: var(--text-secondary); font-size: 12px; }
+.bar { height: 8px; border-radius: 4px; background: var(--series-1); }
+.bartrack { background: var(--grid); border-radius: 4px; width: 100%; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <h1>{{ title }}</h1>
+  <p class="sub">{{ subtitle }}</p>
+  {% if demo %}<div class="demo"><b>Datos sintéticos de demostración.</b> Jugadores, equipos y cifras salen del generador
+  del repositorio para comprobar que el pipeline funciona. Para datos reales: <code>python run_all.py --mode real</code>.</div>{% endif %}
+</header>
+{% block content %}{% endblock %}
+<footer>{{ footer }}</footer>
+</div>
+<script>
+const DATA = {{ data_json | safe }};
+const css = n => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const baseLayout = () => ({
+  paper_bgcolor: css('--surface-1'), plot_bgcolor: css('--surface-1'),
+  font: {family: 'system-ui, Segoe UI, sans-serif', size: 12, color: css('--text-primary')},
+  margin: {l: 48, r: 16, t: 10, b: 40},
+  xaxis: {gridcolor: css('--grid'), zerolinecolor: css('--grid'), color: css('--text-secondary')},
+  yaxis: {gridcolor: css('--grid'), zerolinecolor: css('--grid'), color: css('--text-secondary')},
+  hoverlabel: {bgcolor: css('--surface-1'), bordercolor: css('--border'), font: {color: css('--text-primary')}},
+});
+const cfg = {displayModeBar: false, responsive: true};
+const fmt = (v, d=1) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : Number(v).toLocaleString('es-ES', {maximumFractionDigits: d, minimumFractionDigits: d});
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+</script>
+{% block script %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,100 @@
+# Configuración común a los cuatro proyectos.
+# Cualquier valor se puede sobrescribir con variables de entorno (ver .env.example).
+
+mode: demo            # demo | real  (HERETICS_MODE)
+seed: 42              # semilla global: misma semilla => mismos resultados
+
+# ---------------------------------------------------------------------------
+# Ligas. Los códigos son los de la columna `league` de Oracle's Elixir.
+# ---------------------------------------------------------------------------
+leagues:
+  top: [LEC]                       # liga objetivo
+  erl:                             # ligas regionales europeas (ERL) y Challengers
+    - LFL
+    - LVP SL
+    - PRM
+    - NLC
+    - UL
+    - TCL
+    - EBL
+    - HLL
+    - LPLOL
+    - GLL
+    - ES
+    - LIT
+    - RL
+    - AL
+    - ROL
+    - LFL2
+    - EM                           # EMEA Masters (cruces entre ERL)
+    - EUM                          # EU Masters (nombre antiguo)
+  cross_league: [EM, EUM]          # torneos con equipos de varias ERL
+  draft_extra: [LCK, LPL, LTA N, LTA S, LCS, PCS, VCS, CBLOL]  # volumen extra para draft
+
+# ---------------------------------------------------------------------------
+# Datos reales (modo real)
+# ---------------------------------------------------------------------------
+real_data:
+  years: [2024, 2025, 2026]
+  # Carpeta pública de Oracle's Elixir en Google Drive (oracleselixir.com/tools/downloads)
+  gdrive_folder_id: 1gLSw0RLjBbtaNy0dgnGQDAZOHIgCe-HH
+  include_draft_extra: true        # carga también ligas mayores no europeas (solo para draft)
+
+# ---------------------------------------------------------------------------
+# Datos de demostración (modo demo): generador sintético con el esquema de OE
+# ---------------------------------------------------------------------------
+demo:
+  years: [2024, 2025, 2026]
+  ranked_matches: 6000             # partidas "ranked" con timeline minuto a minuto
+
+# ---------------------------------------------------------------------------
+# Proyecto 1: scouting
+# ---------------------------------------------------------------------------
+scouting:
+  min_games: 15                    # mínimo para entrar en el ranking
+  reliable_games: 30               # a partir de aquí la fiabilidad es "alta"
+  shrinkage_k: 10                  # n/(n+k): encoge hacia la media a jugadores con pocas partidas
+  min_group_games: 30              # tamaño mínimo de grupo liga-parche para normalizar por parche
+  top_n_per_role: 5
+  shortlist_size: 10
+  # Métricas de calidad por rol y su peso en el score (signo negativo = menos es mejor)
+  weights:
+    top: {csdiffat15: 1.0, golddiffat15: 1.0, xpdiffat15: 0.5, dpm: 0.75, damageshare: 0.5, kp: 0.5, deaths: -0.5}
+    jng: {kp: 1.0, golddiffat15: 0.75, xpdiffat15: 0.75, vspm: 0.5, dpm: 0.5, deaths: -0.5}
+    mid: {csdiffat15: 1.0, golddiffat15: 1.0, dpm: 1.0, damageshare: 0.75, kp: 0.5, deaths: -0.5}
+    bot: {csdiffat15: 1.0, golddiffat15: 1.0, dpm: 1.0, damageshare: 1.0, kp: 0.25, deaths: -0.75}
+    sup: {kp: 1.0, vspm: 1.0, wcpm: 0.5, golddiffat15: 0.5, deaths: -0.5}
+  # Variables de estilo (no de calidad) para el clustering
+  style_features: [damageshare, earnedgoldshare, dtpm_share, kp, vspm, early_involvement, deaths, cspm]
+
+# ---------------------------------------------------------------------------
+# Proyecto 2: informe de rival
+# ---------------------------------------------------------------------------
+rival:
+  focus_team: null                 # tu equipo (se excluye de "todos los rivales"); real: Team Heretics
+  last_patches: 6                  # ventana de parches del informe
+  min_games_warning: 5             # por debajo, el informe avisa de que no hay muestra
+  roster_overlap: 4                # partidas con >= 4 de los 5 titulares actuales
+  backtest_weeks: 6
+
+# ---------------------------------------------------------------------------
+# Proyecto 3: draft
+# ---------------------------------------------------------------------------
+draft:
+  window_patches: 6                # ventana de entrenamiento (walk-forward)
+  test_patches: 8                  # cuántos parches finales se evalúan
+  prior_strength: 20               # partidas "ficticias" al 50% para suavizar winrates
+  min_pair_games: 8
+  min_champ_games: 10
+
+# ---------------------------------------------------------------------------
+# Proyecto 4: probabilidad de victoria
+# ---------------------------------------------------------------------------
+winprob:
+  test_from: null                  # fecha de corte train/test (null = último 25% por fecha)
+  showcase_games: []               # gameids de partidas famosas; vacío = selección automática
+  riot:
+    platform: euw1
+    region: europe
+    queue: 420                     # ranked solo/duo
+    max_matches: 2000              # por tanda; la caché evita repetir descargas

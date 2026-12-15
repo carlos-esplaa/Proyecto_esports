@@ -1,0 +1,57 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<div class="card" style="margin-bottom:16px"><h2>Hallazgos accionables</h2><ol id="find" style="margin:4px 0 0 18px;padding:0"></ol></div>
+<div class="filters">
+  <label>Ventana <select id="f-view"></select></label>
+  <label>Rol <select id="f-role"><option value="">Todos</option></select></label>
+  <label>Mín. picks <input id="f-min" type="number" value="10" min="1" style="min-width:80px"></label>
+</div>
+<div class="grid cols-2">
+  <div class="card"><h2>Winrate bruto vs ajustado por nivel</h2><div id="scatter" style="height:460px"></div>
+    <p class="muted">Por encima de la diagonal: ganan más de lo que su winrate bruto sugiere dado quién los juega (infravalorados).
+    Por debajo: su winrate se explica por el nivel de los equipos que los eligen. Tamaño = picks.</p></div>
+  <div class="card"><h2>Campeones <span class="muted" id="cnt"></span></h2><div class="scroll"><table id="tbl"><thead><tr>
+    <th data-k="champion">Campeón</th><th data-k="main_position">Rol</th><th data-k="picks" class="num">Picks</th>
+    <th data-k="presence" class="num">Presencia</th><th data-k="winrate" class="num">WR bruto [IC95]</th><th data-k="adj_wr" class="num">WR ajustado</th>
+  </tr></thead><tbody></tbody></table></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Vista por equipo (últimos parches)</h2>
+  <div class="filters"><label>Equipo <select id="f-team"></select></label></div>
+  <table id="ttbl"><thead><tr><th>Campeón</th><th>Rol</th><th class="num">Picks</th><th class="num">WR bruto</th><th class="num">WR ajustado</th></tr></thead><tbody></tbody></table></div>
+{% endblock %}
+{% block script %}
+<script>
+const V = DATA.views, ROLE = DATA.role_labels;
+document.getElementById('find').innerHTML = DATA.findings.map(f => `<li>${esc(f).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</li>`).join('');
+const vs = document.getElementById('f-view'), rs = document.getElementById('f-role'), ts = document.getElementById('f-team');
+Object.keys(V).forEach(k => vs.add(new Option(k, k)));
+Object.entries(ROLE).forEach(([k, v]) => rs.add(new Option(v, k)));
+Object.keys(DATA.teams).sort().forEach(k => ts.add(new Option(k, k)));
+let sk = 'presence', sd = -1;
+const pc = v => v === null || v === undefined ? '–' : fmt(v * 100, 0) + '%';
+function render() {
+  const mn = +document.getElementById('f-min').value || 1, r = rs.value;
+  const rows = V[vs.value].filter(c => c.picks >= mn && (!r || c.main_position === r)).sort((a, b) => ((a[sk] ?? -1) > (b[sk] ?? -1) ? 1 : -1) * sd);
+  document.getElementById('cnt').textContent = `(${rows.length})`;
+  document.querySelector('#tbl tbody').innerHTML = rows.map(c => `<tr><td>${esc(c.champion)}</td><td>${esc(ROLE[c.main_position] || '')}</td>
+    <td class="num">${c.picks}</td><td class="num">${pc(c.presence)}</td><td class="num">${pc(c.winrate)} <span class="muted">[${pc(c.wr_lo)}–${pc(c.wr_hi)}]</span></td>
+    <td class="num">${pc(c.adj_wr)}</td></tr>`).join('');
+  const xs = rows.map(c => c.winrate), ys = rows.map(c => c.adj_wr);
+  const lo = Math.min(...xs, ...ys, 0.4) - 0.02, hi = Math.max(...xs, ...ys, 0.6) + 0.02;
+  Plotly.react('scatter', [
+    {x: [lo, hi], y: [lo, hi], mode: 'lines', line: {color: css('--neutral'), dash: 'dash', width: 1}, hoverinfo: 'skip', showlegend: false},
+    {x: xs, y: ys, mode: 'markers', text: rows.map(c => c.champion), customdata: rows.map(c => [c.picks, c.elo_pickers]),
+     marker: {size: rows.map(c => 6 + Math.sqrt(c.picks) * 2), color: css('--series-1'), opacity: 0.75, line: {color: css('--surface-1'), width: 2}},
+     hovertemplate: '<b>%{text}</b><br>WR bruto %{x:.0%} · ajustado %{y:.0%}<br>%{customdata[0]} picks · Elo medio %{customdata[1]:.0f}<extra></extra>', showlegend: false}],
+    {...baseLayout(), xaxis: {...baseLayout().xaxis, title: 'Winrate bruto', tickformat: '.0%'},
+     yaxis: {...baseLayout().yaxis, title: 'Winrate ajustado', tickformat: '.0%'}}, cfg);
+}
+function renderTeam() {
+  document.querySelector('#ttbl tbody').innerHTML = (DATA.teams[ts.value] || []).map(c => `<tr><td>${esc(c.champion)}</td>
+    <td>${esc(ROLE[c.main_position] || '')}</td><td class="num">${c.picks}</td><td class="num">${pc(c.winrate)}</td><td class="num">${pc(c.adj_wr)}</td></tr>`).join('');
+}
+document.querySelectorAll('#tbl th').forEach(th => th.onclick = () => { sd = sk === th.dataset.k ? -sd : -1; sk = th.dataset.k; render(); });
+[vs, rs, document.getElementById('f-min')].forEach(e => e.addEventListener('input', render));
+ts.onchange = renderTeam; render(); renderTeam();
+</script>
+{% endblock %}

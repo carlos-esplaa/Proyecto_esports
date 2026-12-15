@@ -1,0 +1,16 @@
+# Opcional: PostgreSQL local. Por defecto el proyecto usa SQLite y no necesita esto.
+# Uso: docker compose up -d  y en .env:
+#   DATABASE_URL=postgresql+psycopg://heretics:heretics@localhost:5432/heretics
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: heretics
+      POSTGRES_PASSWORD: heretics
+      POSTGRES_DB: heretics
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

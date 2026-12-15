@@ -1,0 +1,86 @@
+{% extends "base.html.j2" %}
+{% block content %}
+<div class="filters">
+  <label>Rol <select id="f-role"><option value="">Todos</option></select></label>
+  <label>Liga <select id="f-league"><option value="">Todas</option></select></label>
+  <label>Fiabilidad <select id="f-rel"><option value="media">Media o alta</option><option value="alta">Solo alta</option></select></label>
+  <label>Buscar <input id="f-q" placeholder="jugador o equipo"></label>
+  <label><span>&nbsp;</span><span><input type="checkbox" id="f-short"> Solo lista corta</span></label>
+</div>
+<div class="grid cols-2">
+  <div class="card">
+    <h2>Ranking de ERL <span class="muted" id="count"></span></h2>
+    <div class="scroll"><table id="tbl"><thead><tr>
+      <th data-k="name">Jugador</th><th data-k="team">Equipo</th><th data-k="league">Liga</th><th data-k="position">Rol</th>
+      <th data-k="games" class="num">n</th><th data-k="score_pct" class="num">Score (pct.)</th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="muted">Score = media ponderada de métricas por rol, normalizadas por liga y parche, encogidas hacia la media
+      con pocas partidas y ajustadas por el nivel de la liga. Percentil dentro del rol.</p>
+  </div>
+  <div class="card" id="cardbox">
+    <h2 id="p-name"></h2>
+    <div class="muted" id="p-sub"></div>
+    <div class="kpis" id="p-kpis"></div>
+    <div class="grid cols-2" style="grid-template-columns: 1fr 1fr; gap: 8px;">
+      <div><h3>Percentiles en su rol (ERL)</h3><div id="radar" style="height:320px"></div></div>
+      <div><h3>Métricas por partida</h3><table id="p-metrics"><thead><tr><th>Métrica</th><th class="num">Jugador</th>
+        <th class="num">Mediana ERL</th><th class="num">Mediana LEC</th></tr></thead><tbody></tbody></table>
+        <h3>Perfil parecido en LEC</h3><div id="p-similar"></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+const P = DATA.players, ROLE = DATA.role_labels, LAB = DATA.labels;
+let sortKey = 'score_pct', sortDir = -1, current = null;
+const roleSel = document.getElementById('f-role'), lgSel = document.getElementById('f-league');
+Object.entries(ROLE).forEach(([k, v]) => roleSel.add(new Option(v, k)));
+[...new Set(P.map(p => p.league))].sort().forEach(l => lgSel.add(new Option(l, l)));
+function filtered() {
+  const r = roleSel.value, l = lgSel.value, rel = document.getElementById('f-rel').value,
+        q = document.getElementById('f-q').value.toLowerCase(), sh = document.getElementById('f-short').checked;
+  return P.filter(p => (!r || p.position === r) && (!l || p.league === l) && (rel === 'media' || p.reliability === 'alta')
+    && (!q || (p.name + ' ' + p.team).toLowerCase().includes(q)) && (!sh || p.shortlist))
+    .sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
+}
+function renderTable() {
+  const rows = filtered(), tb = document.querySelector('#tbl tbody');
+  document.getElementById('count').textContent = `(${rows.length})`;
+  tb.innerHTML = rows.map(p => `<tr data-id="${esc(p.id)}" class="${current && current.id === p.id ? 'sel' : ''}">
+    <td>${p.shortlist ? '★ ' : ''}${esc(p.name)}</td><td>${esc(p.team)}</td><td>${esc(p.league)}</td><td>${esc(ROLE[p.position])}</td>
+    <td class="num">${p.games}</td><td class="num"><div style="display:flex;gap:6px;align-items:center;justify-content:flex-end">
+    <div class="bartrack" style="width:60px"><div class="bar" style="width:${p.score_pct}%"></div></div>${fmt(p.score_pct,0)}</div></td></tr>`).join('');
+  tb.querySelectorAll('tr').forEach(tr => tr.onclick = () => select(tr.dataset.id));
+  if (!current && rows.length) select(rows[0].id);
+}
+function select(id) {
+  current = P.find(p => p.id === id); renderTable();
+  const p = current, mets = DATA.metrics_by_role[p.position];
+  document.getElementById('p-name').textContent = p.name;
+  document.getElementById('p-sub').textContent = `${p.team} · ${p.league} · ${ROLE[p.position]} · temporada ${p.year}`;
+  document.getElementById('p-kpis').innerHTML = [
+    [fmt(p.score_pct, 0), 'Score (percentil)'], [p.games, 'Partidas'], [p.reliability, 'Fiabilidad'],
+    [fmt(p.winrate * 100, 0) + '%', 'Winrate equipo'], [p.style || '–', 'Estilo']]
+    .map(([v, l]) => `<div class="kpi"><div class="v" style="${l==='Estilo'?'font-size:13px':''}">${esc(v)}</div><div class="l">${l}</div></div>`).join('');
+  const theta = mets.map(m => LAB[m]), r = mets.map(m => p.pct[m]);
+  Plotly.react('radar', [{type: 'scatterpolar', r: r.concat([r[0]]), theta: theta.concat([theta[0]]), fill: 'toself',
+    line: {color: css('--series-1'), width: 2}, fillcolor: 'rgba(37,125,224,0.18)', name: p.name,
+    hovertemplate: '%{theta}: percentil %{r:.0f}<extra></extra>'},
+    {type: 'scatterpolar', r: theta.map(() => 50).concat([50]), theta: theta.concat([theta[0]]), mode: 'lines',
+     line: {color: css('--neutral'), width: 1, dash: 'dot'}, name: 'Mediana ERL', hoverinfo: 'skip'}],
+    {...baseLayout(), margin: {l: 40, r: 40, t: 20, b: 20}, showlegend: true, legend: {orientation: 'h', y: -0.08},
+     polar: {bgcolor: css('--surface-1'), radialaxis: {range: [0, 100], gridcolor: css('--grid'), tickfont: {size: 9}},
+             angularaxis: {gridcolor: css('--grid'), tickfont: {size: 10}}}}, cfg);
+  const med = DATA.medians[p.position];
+  document.querySelector('#p-metrics tbody').innerHTML = DATA.all_metrics.map(m => `<tr><td>${LAB[m]}${mets.includes(m) ? '' : ' <span class="pill">estilo</span>'}</td>
+    <td class="num">${fmt(p.raw[m], 2)}</td><td class="num">${fmt(med.erl[m], 2)}</td><td class="num">${fmt(med.lec[m], 2)}</td></tr>`).join('');
+  document.getElementById('p-similar').innerHTML = (p.similar || []).map(s =>
+    `<div>${esc(s.name)} <span class="muted">(${esc(s.team)})</span> <span class="pill">similitud ${fmt(s.sim, 2)}</span></div>`).join('') || '<span class="muted">Sin referentes con muestra suficiente.</span>';
+}
+document.querySelectorAll('#tbl th').forEach(th => th.onclick = () => {
+  const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; renderTable(); });
+['f-role', 'f-league', 'f-rel', 'f-q', 'f-short'].forEach(id => document.getElementById(id).addEventListener('input', () => { current = null; renderTable(); }));
+renderTable();
+</script>
+{% endblock %}

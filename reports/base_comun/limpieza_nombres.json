@@ -1,0 +1,65 @@
+[
+  {
+    "file": "2024_LoL_esports_match_data_from_OraclesElixir.csv",
+    "games": 1149,
+    "player_rows": 11490,
+    "players": {
+      "rows_without_id": 247,
+      "resolved_manual": 0,
+      "resolved_team_year": 247,
+      "resolved_year": 0,
+      "resolved_global": 0,
+      "unresolved": 0
+    },
+    "teams": {
+      "rows_without_id": 0,
+      "resolved_manual": 0,
+      "resolved_team_year": 0,
+      "resolved_year": 0,
+      "resolved_global": 0,
+      "unresolved": 0
+    }
+  },
+  {
+    "file": "2025_LoL_esports_match_data_from_OraclesElixir.csv",
+    "games": 1146,
+    "player_rows": 11460,
+    "players": {
+      "rows_without_id": 261,
+      "resolved_manual": 0,
+      "resolved_team_year": 261,
+      "resolved_year": 0,
+      "resolved_global": 0,
+      "unresolved": 0
+    },
+    "teams": {
+      "rows_without_id": 0,
+      "resolved_manual": 0,
+      "resolved_team_year": 0,
+      "resolved_year": 0,
+      "resolved_global": 0,
+      "unresolved": 0
+    }
+  },
+  {
+    "file": "2026_LoL_esports_match_data_from_OraclesElixir.csv",
+    "games": 1142,
+    "player_rows": 11420,
+    "players": {
+      "rows_without_id": 263,
+      "resolved_manual": 0,
+      "resolved_team_year": 263,
+      "resolved_year": 0,
+      "resolved_global": 0,
+      "unresolved": 0
+    },
+    "teams": {
+      "rows_without_id": 0,
+      "resolved_manual": 0,
+      "resolved_team_year": 0,
+      "resolved_year": 0,
+      "resolved_global": 0,
+      "unresolved": 0
+    }
+  }
+]

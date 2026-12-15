@@ -174,7 +174,7 @@ def write_powerbi(res: dict, out):
     s = res["seasons"]
     keep = ["playerid", "playername", "teamname", "league", "level", "position", "year", "games", "winrate",
             "reliability", "composite", "league_coef", "score", "style"]
-    s[keep].to_csv(out / "player_season.csv", index=False)
+    s[keep].to_csv(out / "player_season.csv", index=False, lineterminator="\n")
     ids = ["playerid", "year", "position", "level"]
     long = s.melt(id_vars=ids, value_vars=[f"raw_{m}" for m in DISPLAY_METRICS],
                   var_name="metric", value_name="value")
@@ -184,12 +184,12 @@ def write_powerbi(res: dict, out):
     zl["metric"] = zl["metric"].str[3:]
     long = long.merge(zl, on=ids + ["metric"])
     long["metric_label"] = long["metric"].map(M.LABELS)
-    long.to_csv(out / "player_season_metrics.csv", index=False)
+    long.to_csv(out / "player_season_metrics.csv", index=False, lineterminator="\n")
     cols = ["playerid", "playername", "teamname", "league", "position", "games", "reliability", "score",
             "score_pct", "style", "shortlist"] + [f"pct_{m}" for m in DISPLAY_METRICS]
-    res["cand"][cols].to_csv(out / "ranking_candidates.csv", index=False)
-    res["sim"].to_csv(out / "similar_lec_players.csv", index=False)
-    res["cases"].to_csv(out / "validation_cases.csv", index=False)
+    res["cand"][cols].to_csv(out / "ranking_candidates.csv", index=False, lineterminator="\n")
+    res["sim"].to_csv(out / "similar_lec_players.csv", index=False, lineterminator="\n")
+    res["cases"].to_csv(out / "validation_cases.csv", index=False, lineterminator="\n")
 
 
 def write_one_pager(res: dict, settings: Settings, out_md, out_pdf):
@@ -226,7 +226,7 @@ def write_one_pager(res: dict, settings: Settings, out_md, out_pdf):
         "cruces internacionales; las métricas mezclan rendimiento individual y del equipo; no hay datos de "
         "comunicación, actitud ni scrims.",
     ]
-    out_md.write_text("\n".join(lines), encoding="utf-8")
+    out_md.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
     # PDF de una página
     from reportlab.lib.pagesizes import A4, landscape
@@ -300,7 +300,7 @@ def write_results(res: dict, settings: Settings, out, short: pd.DataFrame):
         "Ficha interactiva: [dashboard.html](dashboard.html) · Resumen de una página: "
         "[resumen_una_pagina.pdf](resumen_una_pagina.pdf) · Tablas para Power BI: [powerbi/](powerbi/)",
     ]
-    (out / "RESULTADOS.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "RESULTADOS.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def run(settings: Settings | None = None) -> dict:
@@ -314,8 +314,8 @@ def run(settings: Settings | None = None) -> dict:
     write_dashboard(res, settings, out / "dashboard.html")
     write_powerbi(res, out / "powerbi")
     short = write_one_pager(res, settings, out / "resumen_una_pagina.md", out / "resumen_una_pagina.pdf")
-    res["cand"].sort_values(["position", "score"], ascending=[True, False]).to_csv(out / "ranking_erl.csv", index=False)
-    (out / "validacion.json").write_text(json.dumps(res["validation"], indent=2), encoding="utf-8")
+    res["cand"].sort_values(["position", "score"], ascending=[True, False]).to_csv(out / "ranking_erl.csv", index=False, lineterminator="\n")
+    (out / "validacion.json").write_text(json.dumps(res["validation"], indent=2), encoding="utf-8", newline="\n")
     write_results(res, settings, out, short)
     log.info("Scouting: %s candidatos, %s en lista corta, validación n=%s", len(res["cand"]), len(short),
              res["validation"]["n_cases"])

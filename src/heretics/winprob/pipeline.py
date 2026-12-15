@@ -309,13 +309,13 @@ def run(settings: Settings | None = None) -> dict:
     fig_games(te, p_best, ids, names, out / "fig_partidas.png", demo)
 
     # --- Tablas y textos
-    pro_eval.to_csv(out / "evaluacion_competitivo.csv", index=False)
-    gold_tab.to_csv(out / "valor_oro.csv", index=False)
+    pro_eval.to_csv(out / "evaluacion_competitivo.csv", index=False, lineterminator="\n")
+    gold_tab.to_csv(out / "valor_oro.csv", index=False, lineterminator="\n")
     if ranked:
-        ranked["eval"].to_csv(out / "evaluacion_ranked.csv", index=False)
-        ranked["impacts"].to_csv(out / "momentos_clave.csv", index=False)
-        ranked["objectives"].to_csv(out / "valor_objetivos.csv")
-        ranked["transfer"].to_csv(out / "transferencia_ranked_a_pro.csv", index=False)
+        ranked["eval"].to_csv(out / "evaluacion_ranked.csv", index=False, lineterminator="\n")
+        ranked["impacts"].to_csv(out / "momentos_clave.csv", index=False, lineterminator="\n")
+        ranked["objectives"].to_csv(out / "valor_objetivos.csv", lineterminator="\n")
+        ranked["transfer"].to_csv(out / "transferencia_ranked_a_pro.csv", index=False, lineterminator="\n")
 
     def tab_eval(df):
         d = df.copy()
@@ -350,7 +350,7 @@ def run(settings: Settings | None = None) -> dict:
                  f"- En competitivo, a partir de qué instantánea el ganador ya no baja del 80%: {pro_dec_txt}.",
                  f"- {dec_line}" if dec_line else "", f"- {top_event}" if top_event else "",
                  "", lectura, "", "![Valor del oro](fig_valor_oro.png)"]
-    (out / "que_minuto_decide.md").write_text("\n".join(x for x in minute_md if x is not None), encoding="utf-8")
+    (out / "que_minuto_decide.md").write_text("\n".join(x for x in minute_md if x is not None), encoding="utf-8", newline="\n")
 
     lines = ["# Resultados — Probabilidad de victoria", "", demo_banner(demo),
              f"*Generado automáticamente (modo `{settings.mode}`).*", "",
@@ -384,7 +384,7 @@ def run(settings: Settings | None = None) -> dict:
               "- El impacto de un evento se mide en el minuto en que ocurre: incluye lo que pasa a la vez (p. ej. la "
               "pelea que da el barón). No es un efecto causal aislado.",
               "- Precisión no basta: se reporta calibración (ECE y diagrama), porque el 70% tiene que ganar el 70%."]
-    (out / "RESULTADOS.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "RESULTADOS.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     res = {"pro_test_games": te["gameid"].nunique(), "best_pro": best_pro,
            "pro_all": pro_eval[pro_eval["minute"] == "todas"].to_dict(orient="records"), "showcase": ids}
     if ranked:

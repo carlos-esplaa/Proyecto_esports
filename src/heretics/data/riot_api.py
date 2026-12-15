@@ -95,7 +95,7 @@ class RiotClient:
             return json.loads(path.read_text(encoding="utf-8"))
         data = self._get(f"https://{self.region}.api.riotgames.com/lol/match/v5/matches/{match_id}/timeline")
         if path:
-            path.write_text(json.dumps(data), encoding="utf-8")
+            path.write_text(json.dumps(data), encoding="utf-8", newline="\n")
         return data
 
 
@@ -206,5 +206,5 @@ def download_batch(client: RiotClient, out_dir: Path, max_matches: int = 2000, q
             frames.append(df)
     out = out_dir / "frames.csv.gz"
     if frames:
-        pd.concat(frames, ignore_index=True).to_csv(out, index=False, compression={"method": "gzip", "mtime": 0})
+        pd.concat(frames, ignore_index=True).to_csv(out, index=False, compression={"method": "gzip", "mtime": 0}, lineterminator="\n")
     return out

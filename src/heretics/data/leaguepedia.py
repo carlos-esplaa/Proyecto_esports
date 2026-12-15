@@ -49,7 +49,7 @@ def player_info(names: list[str], cache_dir: Path) -> pd.DataFrame:
         })
         for n in batch:
             known[n] = next((r for r in rows if r.get("alias", "").casefold() == n.casefold()), None)
-        cache.write_text(json.dumps(known, ensure_ascii=False, indent=1), encoding="utf-8")
+        cache.write_text(json.dumps(known, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
         time.sleep(1.0)
     out = [{"name": n, **(known.get(n) or {})} for n in names]
     return pd.DataFrame(out)
@@ -67,6 +67,6 @@ def roster_changes(player_ids: list[str], cache_dir: Path) -> pd.DataFrame:
                        "where": f"Player IN ({_quote(batch)})", "order_by": "Date_Sort DESC"})
         for p in batch:
             known[p] = [r for r in rows if r.get("player") == p]
-        cache.write_text(json.dumps(known, ensure_ascii=False, indent=1), encoding="utf-8")
+        cache.write_text(json.dumps(known, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
         time.sleep(1.0)
     return pd.DataFrame([r for p in player_ids for r in known.get(p, [])])

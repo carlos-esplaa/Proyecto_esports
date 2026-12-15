@@ -183,6 +183,6 @@ def schema_ddl(dialect: str = "postgresql") -> str:
     parts = []
     for tbl in metadata.sorted_tables:
         parts.append(str(CreateTable(tbl).compile(dialect=dia)).strip() + ";")
-        for idx in tbl.indexes:
+        for idx in sorted(tbl.indexes, key=lambda i: i.name):  # un set: sin ordenar cambia entre ejecuciones
             parts.append(str(CreateIndex(idx).compile(dialect=dia)).strip() + ";")
     return "\n\n".join(parts) + "\n"

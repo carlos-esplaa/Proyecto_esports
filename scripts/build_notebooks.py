@@ -72,7 +72,7 @@ NOTEBOOKS = {
                  "ax[0].set_title('CSD@15 bruto (mid)'); ax[1].set_title('CSD@15 normalizado'); ax[0].legend(fontsize=7);"),
         ("md", "## Fiabilidad: pocas partidas => el score se encoge hacia la media"),
         ("code", "ax = seasons.plot.scatter(x='games', y='composite', alpha=.3, s=8)\nax.set_xscale('log');"
-                 " ax.axvline(settings['scouting']['min_games'], color='orange', ls='--')"),
+                 " ax.axvline(settings['scouting']['min_games'], color='orange', ls='--');"),
         ("md", "## Ranking actual y lista corta"),
         ("code", "cand.sort_values('score', ascending=False)[['playername','teamname','league','position','games',"
                  "'reliability','score_pct','style']].head(15)"),
@@ -148,8 +148,11 @@ def build() -> list[Path]:
         nb = nbf.v4.new_notebook()
         nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
         nb.cells = [nbf.v4.new_markdown_cell(src) if kind == "md" else nbf.v4.new_code_cell(src) for kind, src in cells]
+        for i, cell in enumerate(nb.cells):  # ids fijos: regenerar no cambia el fichero si no cambia el contenido
+            cell.id = f"{Path(name).stem[:2]}-{i:02d}"
         path = NB / name
-        nbf.write(nb, path)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            nbf.write(nb, fh)
         paths.append(path)
     return paths
 
@@ -159,8 +162,10 @@ def execute(paths: list[Path]) -> None:
 
     for p in paths:
         nb = nbf.read(p, as_version=4)
-        NotebookClient(nb, timeout=600, kernel_name="python3", resources={"metadata": {"path": str(NB)}}).execute()
-        nbf.write(nb, p)
+        NotebookClient(nb, timeout=600, kernel_name="python3", record_timing=False,
+                       resources={"metadata": {"path": str(NB)}}).execute()
+        with open(p, "w", encoding="utf-8", newline="\n") as fh:
+            nbf.write(nb, fh)
         print("ejecutado", p.name)
 
 

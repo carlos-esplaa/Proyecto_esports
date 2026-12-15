@@ -108,9 +108,9 @@ def cmd_leaguepedia(settings, args):
     info = player_info(short["playername"].tolist(), LEAGUEPEDIA_DIR)
     changes = roster_changes([i for i in info.get("id", pd.Series(dtype=str)).dropna()], LEAGUEPEDIA_DIR)
     out = settings.reports_dir("scouting") / "leaguepedia_lista_corta.csv"
-    info.to_csv(out, index=False)
+    info.to_csv(out, index=False, lineterminator="\n")
     if len(changes):
-        changes.to_csv(settings.reports_dir("scouting") / "leaguepedia_fichajes.csv", index=False)
+        changes.to_csv(settings.reports_dir("scouting") / "leaguepedia_fichajes.csv", index=False, lineterminator="\n")
     return {"players": len(info), "found": int(info.get("id", pd.Series(dtype=str)).notna().sum()), "file": str(out)}
 
 
@@ -118,7 +118,7 @@ def cmd_schema(settings, args):
     from . import db
     from .config import DATA_DIR
 
-    (DATA_DIR / "schema.sql").write_text(db.schema_ddl(args.dialect), encoding="utf-8")
+    (DATA_DIR / "schema.sql").write_text(db.schema_ddl(args.dialect), encoding="utf-8", newline="\n")
     return {"schema": str(DATA_DIR / "schema.sql")}
 
 

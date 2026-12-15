@@ -60,7 +60,7 @@ def to_json(obj) -> str:
 def render_html(template: str, out: Path, **ctx) -> Path:
     html = _env.get_template(template).render(**ctx)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    out.write_text(html, encoding="utf-8", newline="\n")
     return out
 
 

@@ -76,9 +76,9 @@ CREATE TABLE fact_game (
 	PRIMARY KEY (gameid)
 );
 
-CREATE INDEX ix_fact_game_league ON fact_game (league);
-
 CREATE INDEX ix_fact_game_date ON fact_game (date);
+
+CREATE INDEX ix_fact_game_league ON fact_game (league);
 
 CREATE INDEX ix_fact_game_source_file ON fact_game (source_file);
 
@@ -152,9 +152,9 @@ CREATE TABLE fact_player_game (
 
 CREATE INDEX ix_fact_player_game_champion ON fact_player_game (champion);
 
-CREATE INDEX ix_fact_player_game_teamid ON fact_player_game (teamid);
-
 CREATE INDEX ix_fact_player_game_playerid ON fact_player_game (playerid);
+
+CREATE INDEX ix_fact_player_game_teamid ON fact_player_game (teamid);
 
 CREATE TABLE fact_team_game (
 	gameid VARCHAR(64) NOT NULL, 

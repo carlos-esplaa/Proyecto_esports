@@ -110,7 +110,7 @@ def case_study(data: M.Data, settings: Settings, league: str, out) -> dict:
            f"{bans.isin(rep_bans).mean():.0%}.", "",
            "Lectura: con pocas partidas por semana un caso aislado no valida nada; la validación seria es el "
            "backtest de todas las semanas (RESULTADOS.md)."]
-    (out / "caso_real.md").write_text("\n".join(md), encoding="utf-8")
+    (out / "caso_real.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
     return {"team": prof["team"], "week": str(last_week), "n_obs": len(obs)}
 
 
@@ -148,14 +148,14 @@ def run(settings: Settings | None = None, team: str | None = None, until=None, s
             pbi.append({"team": p["team"], "league": p["league"], "n_games": p["stats"]["n"], "metric": k["label"],
                         "kind": k["kind"], "team_value": k["team"], "league_value": k["league"]})
     (out / "powerbi").mkdir(exist_ok=True)
-    pd.DataFrame(pbi).to_csv(out / "powerbi" / "rival_kpis.csv", index=False)
+    pd.DataFrame(pbi).to_csv(out / "powerbi" / "rival_kpis.csv", index=False, lineterminator="\n")
     result = {"league": league, "reports": len(profiles), "example": ex["team"]}
     if skip_backtest:
         return result
     bt = B.run_backtest(data, settings, league)
-    bt.to_csv(out / "backtest_detalle.csv", index=False)
+    bt.to_csv(out / "backtest_detalle.csv", index=False, lineterminator="\n")
     summ = B.summarize(bt)
-    summ.to_csv(out / "backtest_resumen.csv", index=False)
+    summ.to_csv(out / "backtest_resumen.csv", index=False, lineterminator="\n")
     fig_backtest(summ, out / "fig_backtest.png", settings.is_demo)
     case = case_study(data, settings, league, out)
     lines = ["# Resultados — Informe de rival automatizado", "", demo_banner(settings.is_demo),
@@ -167,6 +167,6 @@ def run(settings: Settings | None = None, team: str | None = None, until=None, s
              "![Backtest](fig_backtest.png)", "",
              f"## Caso real\n\nInforme de **{case['team']}** generado antes de la semana {case['week']} "
              f"({case['n_obs']} partidas): ver [caso_real.md](caso_real.md)."]
-    (out / "RESULTADOS.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / "RESULTADOS.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
     result.update({"backtest_rows": len(bt), "summary": summ.to_dict(orient="records"), "case": case})
     return result

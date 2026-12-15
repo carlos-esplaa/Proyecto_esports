@@ -287,11 +287,11 @@ def run(settings: Settings | None = None, force: bool = False) -> dict:
     summary = rebuild_derived(settings, engine)
     out = settings.reports_dir("base_comun")
     cov = coverage_report(engine)
-    cov.to_csv(out / "cobertura_ligas.csv", index=False)
+    cov.to_csv(out / "cobertura_ligas.csv", index=False, lineterminator="\n")
     if reports:
         (out / "limpieza_nombres.json").write_text(json.dumps(reports, indent=2, ensure_ascii=False, default=str),
-                                                   encoding="utf-8")
-    (DATA_DIR / "schema.sql").write_text(db.schema_ddl("postgresql"), encoding="utf-8")
+                                                   encoding="utf-8", newline="\n")
+    (DATA_DIR / "schema.sql").write_text(db.schema_ddl("postgresql"), encoding="utf-8", newline="\n")
     summary["files"] = [p.name for p in files]
     summary["loaded"] = len(reports)
     return summary

@@ -198,11 +198,11 @@ def run(settings: Settings | None = None) -> dict:
     if len(syn):
         fig_synergies(syn, out / "fig_sinergias.png", demo)
     fig_model(ev, d, out / "fig_modelo.png", demo)
-    st.to_csv(out / "campeones_meta_actual.csv", index=False)
-    syn.to_csv(out / "sinergias.csv", index=False)
-    arch_summ.to_csv(out / "arquetipos.csv", index=False)
-    arch_mat.to_csv(out / "arquetipos_enfrentamientos.csv", index=False)
-    ev.to_csv(out / "modelo_walk_forward.csv", index=False)
+    st.to_csv(out / "campeones_meta_actual.csv", index=False, lineterminator="\n")
+    syn.to_csv(out / "sinergias.csv", index=False, lineterminator="\n")
+    arch_summ.to_csv(out / "arquetipos.csv", index=False, lineterminator="\n")
+    arch_mat.to_csv(out / "arquetipos_enfrentamientos.csv", index=False, lineterminator="\n")
+    ev.to_csv(out / "modelo_walk_forward.csv", index=False, lineterminator="\n")
 
     cols = {"champion": "Campeón", "main_position": "Rol", "picks": "Picks", "presence": "Presencia",
             "winrate": "WR bruto", "adj_wr": "WR ajustado", "elo_pickers": "Elo medio de quien lo elige"}
@@ -222,7 +222,7 @@ def run(settings: Settings | None = None) -> dict:
                "que los eligen.", "", md_table(pretty(over)), "",
                "## Tres hallazgos accionables", ""] + [f"{i}. {f}" for i, f in enumerate(findings, 1)] + [
                "", f"_Modelo:_ {model_txt}", "", demo_note]
-    (out / "resumen_draft.md").write_text("\n".join(resumen), encoding="utf-8")
+    (out / "resumen_draft.md").write_text("\n".join(resumen), encoding="utf-8", newline="\n")
 
     arch_t = arch_summ.assign(archetype=arch_summ["archetype"].map(A.ARCH_LABEL))
     results = ["# Resultados — Análisis de draft", "", demo_banner(demo),
@@ -251,7 +251,7 @@ def run(settings: Settings | None = None) -> dict:
                "todo (cambios de plantilla, preparación específica, scrims).",
                "- El meta cambia cada parche: el modelo se reentrena por ventanas y envejece rápido.",
                "- Los arquetipos salen de etiquetas manuales por campeón (data/reference/champion_tags.csv)."]
-    (out / "RESULTADOS.md").write_text("\n".join(results), encoding="utf-8")
+    (out / "RESULTADOS.md").write_text("\n".join(results), encoding="utf-8", newline="\n")
 
     # Dashboard: vista por parche y por equipo
     views = {f"Últimos {W} parches ({label})": cur}

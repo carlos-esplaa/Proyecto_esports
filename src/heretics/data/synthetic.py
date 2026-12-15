@@ -902,11 +902,11 @@ def write_demo_dataset(out_dir: Path, seed: int = 42, years: tuple[int, ...] = (
     paths = []
     for year, part in df.groupby("year"):
         path = out_dir / f"{year}_LoL_esports_match_data_from_OraclesElixir.csv"
-        part.to_csv(path, index=False)
+        part.to_csv(path, index=False, lineterminator="\n")
         paths.append(path)
     frames = generate_ranked_frames(ranked_matches, seed=seed)
     fpath = out_dir / "ranked_frames.csv.gz"
-    frames.to_csv(fpath, index=False, compression={"method": "gzip", "mtime": 0})
+    frames.to_csv(fpath, index=False, compression={"method": "gzip", "mtime": 0}, lineterminator="\n")
     paths.append(fpath)
     # "Verdad" de la simulación: sirve para comprobar que los análisis la recuperan (solo demo)
     truth = pd.DataFrame({
@@ -916,7 +916,7 @@ def write_demo_dataset(out_dir: Path, seed: int = 42, years: tuple[int, ...] = (
         "planted": ["overrated" if i in world.overrated else "underrated" if i in world.underrated else ""
                     for i in range(len(world.champs))],
     })
-    truth.to_csv(out_dir / "demo_truth_champions.csv", index=False)
+    truth.to_csv(out_dir / "demo_truth_champions.csv", index=False, lineterminator="\n")
     pd.DataFrame([{"playerid": p.pid, "true_skill_final": round(p.skill, 3), "position": p.pos}
-                  for p in world.players.values()]).to_csv(out_dir / "demo_truth_players.csv", index=False)
+                  for p in world.players.values()]).to_csv(out_dir / "demo_truth_players.csv", index=False, lineterminator="\n")
     return paths

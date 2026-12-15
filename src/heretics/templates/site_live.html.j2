@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f5f7; --surface-1: #ffffff; --surface-2: #eef0f3; --border: #dfe2e6;
+  --text-primary: #191919; --text-secondary: #5f6368; --link: #1f6fc9;
+  --blue: #257de0; --blue-wash: rgba(37,125,224,.12); --red: #ec4647; --red-wash: rgba(236,70,71,.12);
+  --context: #b9bec5; --grid: #e7e7e7; --axis: #c2c2c2; --ring: #ffffff;
+  --good-ink: #006c10; --bad-ink: #b42324; --warn-bg: #fff4ec; --warn-ink: #9a4313;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --surface-2: #242424; --border: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #a3a3a3; --link: #6aa8ef;
+    --blue: #338ced; --blue-wash: rgba(51,140,237,.18); --red: #eb6263; --red-wash: rgba(235,98,99,.18);
+    --context: #5b5f66; --grid: #303030; --axis: #474747; --ring: #191919;
+    --good-ink: #53c556; --bad-ink: #f08080; --warn-bg: #3a2414; --warn-ink: #f4b28a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--page); color: var(--text-primary); }
+a { color: var(--link); }
+button, select, input { font: inherit; color: inherit; }
+.muted { color: var(--text-secondary); }
+.top { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; padding: 10px 18px; background: var(--surface-1); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.top h1 { font-size: 17px; margin: 0; }
+.top .back { text-decoration: none; font-size: 14px; }
+.tabs { display: flex; gap: 4px; margin-left: auto; }
+.tab { border: 1px solid var(--border); background: var(--surface-1); border-radius: 8px; padding: 6px 14px; cursor: pointer; font-weight: 600; }
+.tab[aria-selected="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.banner { margin: 10px 18px 0; border-radius: 8px; padding: 7px 12px; font-size: 13.5px; background: var(--warn-bg); color: var(--warn-ink); }
+main { padding: 14px 18px 40px; max-width: 1500px; margin: 0 auto; }
+.setup { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+.setup label { font-size: 13.5px; color: var(--text-secondary); display: inline-flex; gap: 6px; align-items: center; }
+select, input[type=text], input[type=search], input[type=number] { border: 1px solid var(--border); background: var(--surface-1); border-radius: 7px; padding: 5px 8px; font-size: 14px; }
+input[type=number] { width: 84px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface-1); padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.seg button[aria-pressed="true"].b { background: var(--blue); color: #fff; }
+.seg button[aria-pressed="true"].r { background: var(--red); color: #fff; }
+.btn { border: 1px solid var(--border); background: var(--surface-1); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.btn:hover { border-color: var(--text-secondary); }
+.btn.primary { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); font-weight: 600; }
+.btn:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.chip { border: 1px solid var(--border); background: var(--surface-1); border-radius: 999px; padding: 2px 10px; font-size: 13px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.tag { display: inline-block; font-size: 11.5px; border-radius: 999px; padding: 0 7px; background: var(--surface-2); color: var(--text-secondary); margin-left: 4px; white-space: nowrap; }
+
+/* Draft */
+.board { display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 14px; align-items: start; }
+@media (max-width: 1100px) { .board { grid-template-columns: 1fr 1fr; } .board .center { grid-column: 1 / -1; order: -1; } }
+@media (max-width: 640px) { .board { grid-template-columns: 1fr; } }
+.side { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px; border-top: 4px solid var(--blue); }
+.side.red { border-top-color: var(--red); }
+.side h2 { font-size: 15px; margin: 0 0 2px; display: flex; justify-content: space-between; gap: 6px; }
+.side .elo { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 8px; }
+.bans { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 10px; }
+.slot { position: relative; aspect-ratio: 1; border-radius: 6px; background: var(--surface-2); overflow: hidden; display: grid; place-items: center; font-size: 10px; color: var(--text-secondary); }
+.slot img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.75); }
+.slot.now, .pick.now { box-shadow: 0 0 0 2px var(--text-primary); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 2px transparent; } }
+@media (prefers-reduced-motion: reduce) { .slot.now, .pick.now { animation: none; } }
+.picks { display: grid; gap: 5px; }
+.pick { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: center; background: var(--surface-2); border-radius: 8px; padding: 4px; min-height: 52px; }
+.pick .ph { width: 44px; height: 44px; border-radius: 6px; overflow: hidden; background: var(--surface-1); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--text-secondary); }
+.pick .ph img { width: 100%; height: 100%; object-fit: cover; }
+.pick b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick select { font-size: 12px; padding: 1px 4px; }
+.center { display: grid; gap: 12px; min-width: 0; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.card h3 { margin: 0 0 6px; font-size: 15px; }
+.turn { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.turn .who { font-size: 18px; font-weight: 700; }
+.turn .who i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.wpbar { display: flex; height: 26px; border-radius: 7px; overflow: hidden; font-weight: 700; font-size: 13.5px; margin-top: 8px; }
+.wpbar div { display: flex; align-items: center; padding: 0 9px; color: #fff; white-space: nowrap; transition: width .25s; min-width: 46px; }
+.wpbar .b { background: var(--blue); }
+.wpbar .r { background: var(--red); justify-content: flex-end; }
+.recs { display: grid; gap: 5px; }
+.rec { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--border); background: var(--surface-1); border-radius: 8px; padding: 5px 8px; cursor: pointer; width: 100%; }
+.rec:hover { border-color: var(--text-secondary); background: var(--surface-2); }
+.rec .ph { width: 40px; height: 40px; border-radius: 6px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.rec .ph img { width: 100%; height: 100%; object-fit: cover; }
+.rec .nm b { font-size: 14.5px; }
+.rec .why { font-size: 12.5px; color: var(--text-secondary); line-height: 1.4; }
+.rec .why .up { color: var(--good-ink); }
+.rec .why .dn { color: var(--bad-ink); }
+.rec .tot { font-weight: 700; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rec .tot small { display: block; font-weight: 400; font-size: 11.5px; color: var(--text-secondary); }
+.gridtools { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 8px; }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; max-height: 360px; overflow-y: auto; padding: 2px; }
+.ct { border: 0; background: transparent; padding: 0; cursor: pointer; text-align: center; font-size: 11px; line-height: 1.2; border-radius: 6px; }
+.ct .ph { width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 13px; color: var(--text-secondary); }
+.ct .ph img { width: 100%; height: 100%; object-fit: cover; }
+.ct span { display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct:hover .ph { outline: 2px solid var(--text-secondary); }
+.ct:disabled { cursor: default; opacity: .25; }
+.ct:disabled .ph { outline: none; }
+.lanes { display: grid; gap: 4px; font-size: 13.5px; }
+.lanes div { display: grid; grid-template-columns: 70px 1fr auto 1fr; gap: 8px; align-items: center; }
+.lanes .l { color: var(--text-secondary); }
+.lanes .v { font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; min-width: 70px; }
+.lanes .rt { text-align: right; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.fearless { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.fearless .chip { cursor: pointer; }
+
+/* Partida */
+.live { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .live { grid-template-columns: 1fr; } }
+.clock { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; margin: 2px 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.teamin { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+.teamin > div { border-radius: 8px; padding: 8px 10px; }
+.teamin .b { background: var(--blue-wash); }
+.teamin .r { background: var(--red-wash); }
+.teamin label { display: block; font-size: 12.5px; color: var(--text-secondary); }
+.kills { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.kills b { min-width: 26px; text-align: center; font-size: 18px; }
+.kills button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-1); cursor: pointer; font-size: 16px; }
+.bigp { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+.bigp b { font-size: 40px; line-height: 1; white-space: nowrap; }
+.bigp span { text-align: center; padding: 0 6px; }
+.bigp .b { color: var(--blue); }
+.bigp .r { color: var(--red); }
+.events { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.events .btn { font-size: 13px; padding: 4px 8px; }
+.events .btn.b { border-left: 4px solid var(--blue); }
+.events .btn.r { border-left: 4px solid var(--red); }
+.evlist { font-size: 13px; max-height: 180px; overflow-y: auto; margin-top: 8px; }
+.evlist div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--border); }
+.evlist button { border: 0; background: none; cursor: pointer; color: var(--text-secondary); }
+.note { font-size: 12.5px; color: var(--text-secondary); margin: 8px 0 0; }
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 12px; font-family: inherit; }
+svg .grid { stroke: var(--grid); }
+svg .axis { stroke: var(--axis); }
+svg .mid { stroke: var(--axis); stroke-dasharray: none; }
+svg .pline { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+svg .pdot { fill: var(--blue); stroke: var(--ring); stroke-width: 2; }
+svg .prior { fill: var(--surface-1); stroke: var(--blue); stroke-width: 2; }
+svg .ev.b { fill: var(--blue); }
+svg .ev.r { fill: var(--red); }
+svg text.evl { fill: #fff; font-size: 10px; font-weight: 700; }
+#tip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); box-shadow: 0 6px 22px rgba(0,0,0,.16); border-radius: 8px; padding: 7px 10px; font-size: 13px; max-width: 280px; }
+#tip b { font-size: 14px; }
+details.help { margin-top: 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+details.help summary { cursor: pointer; font-weight: 600; }
+details.help li { margin: 4px 0; }
+.btn.primary kbd { background: transparent; border-color: currentColor; color: inherit; opacity: .75; }
+kbd { border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px; background: var(--surface-2); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html">← Portfolio</a>
+  <h1>Herramienta en directo</h1>
+  <span class="muted" style="font-size:13px">Meta de los parches {{ d.draft.info.patches }} · {{ d.draft.info.games | miles }} partidas</span>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-draft" aria-selected="true">1 · Draft</button>
+    <button class="tab" role="tab" id="tab-game" aria-selected="false">2 · Partida</button>
+  </div>
+</header>
+{% if demo %}<div class="banner"><b>Datos de demostración:</b> equipos y campeones ficticios. Con los datos reales, la herramienta usa el meta actual.</div>{% endif %}
+
+<main>
+  <div class="setup">
+    <label>Azul <select id="team-B"></select></label>
+    <label>Rojo <select id="team-R"></select></label>
+    <span class="muted" style="font-size:13.5px">Somos</span>
+    <span class="seg" id="us"><button class="b" data-v="B">Azul</button><button class="r" data-v="R">Rojo</button></span>
+    <span class="fearless"><span class="muted" style="font-size:13.5px">Fearless (no disponibles):</span><span id="fl-list" class="chips"></span>
+      <input type="search" id="fl-add" list="champ-names" placeholder="Añadir campeón" style="width:150px" aria-label="Añadir campeón no disponible"></span>
+    <datalist id="champ-names"></datalist>
+  </div>
+
+  <section id="view-draft">
+    <div class="board">
+      <div class="side" id="side-B"></div>
+      <div class="center">
+        <div class="card">
+          <div class="turn"><div class="who" id="turn"></div>
+            <div class="actions"><button class="btn" id="skip" title="Turno de ban sin banear">Sin ban</button><button class="btn" id="undo">Deshacer <kbd>Ctrl+Z</kbd></button><button class="btn" id="reset">Nuevo draft</button></div></div>
+          <div class="wpbar" id="wpbar" role="img"></div>
+          <div class="note" id="wpnote"></div>
+        </div>
+        <div class="card">
+          <h3 id="rec-title">Sugerencias</h3>
+          <div class="note" id="rec-sub" style="margin:0 0 8px"></div>
+          <div class="recs" id="recs"></div>
+        </div>
+        <div class="card">
+          <div class="gridtools">
+            <input type="search" id="search" placeholder="Buscar campeón (Enter elige el primero)" style="flex:1;min-width:180px" aria-label="Buscar campeón">
+            <span class="chips" id="grid-roles"></span>
+          </div>
+          <div class="cgrid" id="cgrid"></div>
+        </div>
+        <div class="card" id="lanes-card" hidden>
+          <h3>Enfrentamientos por línea</h3>
+          <div class="lanes" id="lanes"></div>
+          <p class="note">Puntos de probabilidad para el lado azul por el cruce en sí (sin la fuerza general de cada campeón, que ya cuenta en el draft). Entre paréntesis, victorias-derrotas del campeón azul en ese cruce en los últimos {{ d.draft.info.matchup_patches }} parches. En profesional los counters casi no se distinguen del azar, así que el número está muy encogido: el historial ayuda, pero con cautela.</p>
+        </div>
+      </div>
+      <div class="side red" id="side-R"></div>
+    </div>
+  </section>
+
+  <section id="view-game" hidden>
+    <div class="live">
+      <div class="card">
+        <h3>Reloj de la partida</h3>
+        <div class="clock" id="clock">00:00</div>
+        <div class="row">
+          <button class="btn primary" id="clk-toggle">▶ Empezar <kbd>Espacio</kbd></button>
+          <button class="btn" id="clk-m">−1 min</button><button class="btn" id="clk-p">+1 min</button>
+          <label class="muted" style="font-size:13px">Ir a <input type="text" id="clk-set" placeholder="mm:ss" style="width:64px"></label>
+        </div>
+        <div class="teamin">
+          <div class="b"><label for="g-B">Oro azul (miles)</label><input type="number" id="g-B" step="0.1" min="0" placeholder="p. ej. 32.4">
+            <div class="kills"><button id="k-B-m" aria-label="Quitar kill azul">−</button><b id="k-B">0</b><button id="k-B-p" aria-label="Kill azul">+</button><span class="muted" style="font-size:12.5px">kills</span></div></div>
+          <div class="r"><label for="g-R">Oro rojo (miles)</label><input type="number" id="g-R" step="0.1" min="0" placeholder="p. ej. 30.1">
+            <div class="kills"><button id="k-R-m" aria-label="Quitar kill rojo">−</button><b id="k-R">0</b><button id="k-R-p" aria-label="Kill rojo">+</button><span class="muted" style="font-size:12.5px">kills</span></div></div>
+        </div>
+        <div class="muted" id="gdiff" style="font-size:13.5px"></div>
+        <div class="bigp"><b class="b" id="p-B">—</b><span class="muted" style="font-size:13px">probabilidad de victoria</span><b class="r" id="p-R">—</b></div>
+        <div class="wpbar" id="gbar"></div>
+        <div class="note" id="sens"></div>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="rec-now">Registrar este momento <kbd>Enter</kbd></button></div>
+        <h3 style="margin-top:14px">Eventos</h3>
+        <div class="events" id="events"></div>
+        <div class="evlist" id="evlist"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="exp-csv">Descargar CSV</button><button class="btn" id="exp-json">Descargar JSON</button>
+          <button class="btn" id="new-game">Nueva partida</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Probabilidad de victoria del lado azul</h3>
+        <div id="gchart"></div>
+        <p class="note" id="gnote"></p>
+      </div>
+    </div>
+  </section>
+
+  <details class="help">
+    <summary>Cómo funciona y cómo usarla</summary>
+    <ul>
+      <li><b>Draft.</b> Elige los dos equipos y tu lado. Cada clic en un campeón (o en una sugerencia) lo fija en el turno que se ilumina, en el orden de draft profesional (3 bans, 3 picks por lado en la primera fase y 2 + 2 en la segunda). El rol de cada pick se asigna solo y se puede cambiar.</li>
+      <li><b>Sugerencias de pick:</b> suma tres efectos en puntos de probabilidad. <b>Meta</b>: lo que el campeón aporta según el modelo del draft (corregido por el nivel de los equipos). <b>Counter</b>: lo que gana contra el campeón rival de su línea, si ya está elegido, más allá de la fuerza de cada uno. Ojo: con los datos profesionales no se distinguen counters del azar (<a href="directo/RESULTADOS.html">análisis</a>), así que pesa poco y se enseña el historial real (victorias-derrotas). <b>Sinergia</b>: con su pareja (jungla-mid, ADC-soporte, top-jungla). Si la línea rival sigue libre, avisa de quién podría counterearlo.</li>
+      <li><b>Sugerencias de ban:</b> campeones que el rival juega (según su pool reciente) y que más le ayudarían, o que countean lo que ya has elegido.</li>
+      <li><b>Partida.</b> Pon el reloj en marcha al empezar la partida, mete el oro de cada equipo que se ve en la retransmisión y las kills, y pulsa <kbd>Enter</kbd> para registrar el momento. Los eventos quedan marcados en la gráfica para la revisión. Al terminar, descarga el CSV.</li>
+      <li><b>Modelo de la partida:</b> regresión logística con diferencia de oro, de kills y el Elo previo de los equipos, entrenada con {{ d.live.n_games | miles }} partidas profesionales y validada en partidas posteriores al {{ d.live.cut }} (AUC {{ d.live.test.auc | coma(2) }}, error de calibración {{ d.live.test.ece | coma(3) }}). <a href="directo/RESULTADOS.html">Detalle</a>.</li>
+      <li><b>Límites:</b> dragones, barón y torres no entran en el modelo (no hay datos profesionales fechados); su efecto llega a través del oro. Fuera de los minutos 10–25 el modelo extrapola. Los enfrentamientos con pocas partidas son orientativos: mira siempre la <i>n</i>.</li>
+      <li>Todo se calcula en el navegador y se guarda en este equipo (localStorage): funciona sin conexión una vez abierta (las imágenes de campeones necesitan internet).</li>
+    </ul>
+  </details>
+</main>
+<div id="tip" hidden></div>
+<script type="application/json" id="payload">{{ blob | safe }}</script>
+<script>
+{% raw %}
+(() => {
+"use strict";
+const DATA = JSON.parse(document.getElementById("payload").textContent);
+const DR = DATA.draft, LV = DATA.live;
+const POS = DR.positions, POSL = DR.position_labels;
+const CH = new Map(DR.champions.map((c) => [c.c, c]));
+const BY_PRESENCE = [...DR.champions].sort((a, b) => b.pr - a.pr || a.c.localeCompare(b.c));
+const MU = new Map(DR.matchups.map(([p, a, o, n, v, w]) => [`${p}|${a}|${o}`, { n, v, w }]));
+const SY = new Map(DR.synergies.map(([pair, a, b, n, v]) => [`${pair}|${a}|${b}`, [n, v]]));
+const PAIRS = [["jng", "mid"], ["bot", "sup"], ["top", "jng"]];
+const ORDER = [["B", "ban"], ["R", "ban"], ["B", "ban"], ["R", "ban"], ["B", "ban"], ["R", "ban"],
+  ["B", "pick"], ["R", "pick"], ["R", "pick"], ["B", "pick"], ["B", "pick"], ["R", "pick"],
+  ["R", "ban"], ["B", "ban"], ["R", "ban"], ["B", "ban"],
+  ["R", "pick"], ["B", "pick"], ["B", "pick"], ["R", "pick"]];
+const SIDE = { B: "Azul", R: "Rojo" };
+const other = (s) => (s === "B" ? "R" : "B");
+const KEY = "heretics-directo-v1" + (DATA.demo ? "-demo" : "");
+const $ = (s) => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+
+function el(tag, attrs, text, parent) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "class") e.className = v; else e.setAttribute(k, v); }
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function sv(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const pct = (x) => (100 * x).toFixed(0) + " %";
+const pp = (x, d = 1) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d).replace(".", ",");
+const int = (x) => (x < 0 ? "−" : "") + Math.abs(Math.round(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const sigmoid = (z) => 1 / (1 + Math.exp(-z));
+
+// --- Estado (se guarda en el navegador para no perderlo al recargar)
+function fresh() {
+  return { teams: { B: "", R: "" }, us: "B", actions: [], roleOv: { B: {}, R: {} }, fearless: [],
+    game: { entries: [], events: [], base: 0, startedAt: null, gB: "", gR: "", kB: 0, kR: 0 }, tab: "draft" };
+}
+let S;
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "null") || {}); } catch (e) { S = fresh(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento */ } };
+
+// --- Imágenes de campeones (Data Dragon de Riot); sin conexión se muestran iniciales
+const DD = { v: null, ids: new Map() };
+const FIX = { "Wukong": "MonkeyKing", "Nunu & Willump": "Nunu", "Renata Glasc": "Renata", "Kai'Sa": "Kaisa", "Cho'Gath": "Chogath",
+  "Kha'Zix": "Khazix", "Vel'Koz": "Velkoz", "Bel'Veth": "Belveth", "LeBlanc": "Leblanc", "Dr. Mundo": "DrMundo", "K'Sante": "KSante" };
+const ddId = (n) => DD.ids.get(n) || FIX[n] || n.replace(/[^A-Za-z]/g, "");
+function face(name, box) {
+  box.replaceChildren();
+  if (!name) return;
+  const ini = name.replace(/[^A-Za-z ]/g, "").split(" ").map((w) => w[0]).join("").slice(0, 2);
+  if (DD.v) {
+    const img = el("img", { alt: "", loading: "lazy", src: `https://ddragon.leagueoflegends.com/cdn/${DD.v}/img/champion/${ddId(name)}.png` }, null, box);
+    img.addEventListener("error", () => { box.replaceChildren(); box.textContent = ini; });
+  } else box.textContent = ini;
+}
+fetch("https://ddragon.leagueoflegends.com/api/versions.json").then((r) => r.json()).then((v) => {
+  DD.v = v[0];
+  return fetch(`https://ddragon.leagueoflegends.com/cdn/${DD.v}/data/en_US/champion.json`).then((r) => r.json());
+}).then((j) => { for (const c of Object.values(j.data)) DD.ids.set(c.name, c.id); render(); }).catch(() => { /* sin conexión */ });
+
+// =====================================================================
+// Modelo de draft
+// =====================================================================
+const eff = (c) => (CH.get(c) ? CH.get(c).e : 0);
+const elo = (side) => (DR.teams[S.teams[side]] ? DR.teams[S.teams[side]].elo : null);
+function draftLogit(blue, red) {
+  let z = DR.intercept + blue.reduce((s, c) => s + eff(c), 0) - red.reduce((s, c) => s + eff(c), 0);
+  if (elo("B") != null && elo("R") != null) z += DR.elo_coef * (elo("B") - elo("R"));
+  return z;
+}
+const draftProb = (blue, red) => sigmoid(draftLogit(blue, red));
+// Ventaja propia de un enfrentamiento (ya sin la fuerza general de cada campeón y muy encogida) e historial real
+const counter = (r, a, o) => MU.get(`${r}|${a}|${o}`) || null;
+const rec = (k) => `${k.w}-${k.n - k.w}`;
+
+function state() {
+  const bans = { B: [], R: [] }, picks = { B: [], R: [] };
+  S.actions.forEach((c, i) => { const [side, kind] = ORDER[i]; (kind === "ban" ? bans : picks)[side].push(c); });
+  const used = new Set([...S.actions.filter(Boolean), ...S.fearless]);
+  return { bans, picks, step: S.actions.length < ORDER.length ? ORDER[S.actions.length] : null, used };
+}
+function lineup(side, picks) {
+  const list = picks.filter(Boolean), ov = S.roleOv[side] || {};
+  const fixed = {}, taken = new Set();
+  list.forEach((c) => { const r = ov[c]; if (r != null && !taken.has(r)) { fixed[c] = r; taken.add(r); } });
+  const free = list.filter((c) => fixed[c] == null), roles = [0, 1, 2, 3, 4].filter((r) => !taken.has(r));
+  let best = null, bestS = -Infinity;
+  (function perm(i, chosen, used, sc) {
+    if (i === free.length) { if (sc > bestS) { bestS = sc; best = [...chosen]; } return; }
+    for (const r of roles) {
+      if (used.has(r)) continue;
+      used.add(r); chosen.push(r);
+      perm(i + 1, chosen, used, sc + Math.log(((CH.get(free[i]) || { roles: [] }).roles[r] || 0) + 0.02));
+      chosen.pop(); used.delete(r);
+    }
+  })(0, [], new Set(), 0);
+  const line = [null, null, null, null, null];
+  Object.entries(fixed).forEach(([c, r]) => { line[r] = c; });
+  free.forEach((c, i) => { if (best) line[best[i]] = c; });
+  return line;
+}
+function teamCount(side, r, c) {
+  const t = DR.teams[S.teams[side]];
+  if (!t) return 0;
+  const hit = (t.pool[POS[r]] || []).find((x) => x[0] === c);
+  return hit ? hit[1] : 0;
+}
+function teamShare(side, c) {
+  const t = DR.teams[S.teams[side]];
+  if (!t || !t.games) return null;
+  let n = 0;
+  POS.forEach((p) => { const h = (t.pool[p] || []).find((x) => x[0] === c); if (h) n += h[1]; });
+  return n / t.games;
+}
+
+function pickRecs(side, st) {
+  const opp = other(side), my = lineup(side, st.picks[side]), op = lineup(opp, st.picks[opp]);
+  const blue = st.picks.B.filter(Boolean), red = st.picks.R.filter(Boolean);
+  const p0 = draftProb(blue, red), sg = side === "B" ? 1 : -1;
+  const open = [0, 1, 2, 3, 4].filter((r) => !my[r]);
+  const out = [];
+  for (const c of DR.champions) {
+    if (st.used.has(c.c) || c.n < 3) continue;
+    const p1 = side === "B" ? draftProb([...blue, c.c], red) : draftProb(blue, [...red, c.c]);
+    const meta = 100 * sg * (p1 - p0);
+    for (const r of open) {
+      if ((c.roles[r] || 0) < 0.12) continue;
+      const enemy = op[r];
+      const ct = enemy ? counter(r, c.c, enemy) : null;
+      let syn = 0; const synWith = [];
+      for (const [a, b] of PAIRS) {
+        const ia = POS.indexOf(a), ib = POS.indexOf(b);
+        let s = null, mate = null;
+        if (r === ia && my[ib]) { s = SY.get(`${a}-${b}|${c.c}|${my[ib]}`); mate = my[ib]; }
+        if (r === ib && my[ia]) { s = SY.get(`${a}-${b}|${my[ia]}|${c.c}`); mate = my[ia]; }
+        if (s) { syn += 100 * s[1]; synWith.push([mate, s[0], 100 * s[1]]); }
+      }
+      let risk = null;
+      if (!enemy) {
+        for (const o of BY_PRESENCE) {
+          if (o.pr < 0.04) break;
+          if (st.used.has(o.c) || o.c === c.c || (o.roles[r] || 0) < 0.12) continue;
+          const k = counter(r, c.c, o.c);
+          if (k && k.n >= 8 && k.v < -0.02 && (!risk || k.v < risk.v)) risk = { o: o.c, v: k.v, n: k.n, w: k.w };
+        }
+      }
+      const total = meta + (ct ? 100 * ct.v : 0) + syn;
+      out.push({ c: c.c, r, meta, ct, enemy, syn, synWith, risk, total, games: teamCount(side, r, c.c) });
+    }
+  }
+  return out.sort((a, b) => b.total - a.total);
+}
+
+function banRecs(side, st) {
+  const opp = other(side), mine = lineup(side, st.picks[side]);
+  const blue = st.picks.B.filter(Boolean), red = st.picks.R.filter(Boolean);
+  const p0 = draftProb(blue, red), sg = opp === "B" ? 1 : -1;
+  const out = [];
+  for (const c of DR.champions) {
+    if (st.used.has(c.c) || c.n < 3) continue;
+    const meta = c.n / (2 * DR.info.games), share = teamShare(opp, c.c);
+    const likely = share == null ? meta : 0.7 * share + 0.3 * meta;
+    const p1 = opp === "B" ? draftProb([...blue, c.c], red) : draftProb(blue, [...red, c.c]);
+    const gain = 100 * sg * (p1 - p0);
+    let threat = null;
+    mine.forEach((a, r) => {
+      if (!a || (c.roles[r] || 0) < 0.12) return;
+      const k = counter(r, c.c, a);
+      if (k && k.n >= 8 && k.v > 0.02 && (!threat || k.v > threat.v)) threat = { a, v: k.v, n: k.n, w: k.w };
+    });
+    const value = Math.max(gain, 0) + (threat ? 100 * threat.v : 0);
+    out.push({ c: c.c, likely, share, gain, threat, score: likely * (value + 0.5) });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+
+// =====================================================================
+// Pintado del draft
+// =====================================================================
+function sidePanel(side, st) {
+  const box = $("#side-" + side); box.replaceChildren();
+  const h = el("h2", {}, null, box);
+  el("span", {}, `${SIDE[side]}${S.us === side ? " · nosotros" : ""}`, h);
+  el("span", { class: "muted", style: "font-weight:400;font-size:13px" }, S.teams[side] || "sin equipo", h);
+  const t = DR.teams[S.teams[side]];
+  el("div", { class: "elo" }, t ? `Elo ${Math.round(t.elo)} · ${t.league} · ${t.games} partidas en la ventana` : "Elige el equipo arriba para usar su nivel y su pool", box);
+  const bans = el("div", { class: "bans" }, null, box);
+  const now = st.step && st.step[0] === side ? st.step[1] : null;
+  for (let i = 0; i < 5; i++) {
+    const c = st.bans[side][i];
+    const sl = el("div", { class: "slot" + (now === "ban" && i === st.bans[side].length ? " now" : ""), title: c || "" }, null, bans);
+    if (c) face(c, sl); else if (c === null) sl.textContent = "—"; else sl.textContent = "ban";
+  }
+  const line = lineup(side, st.picks[side]);
+  const roleOf = {};
+  line.forEach((c, r) => { if (c) roleOf[c] = r; });
+  const picks = el("div", { class: "picks" }, null, box);
+  for (let i = 0; i < 5; i++) {
+    const c = st.picks[side][i];
+    const row = el("div", { class: "pick" + (now === "pick" && i === st.picks[side].length ? " now" : "") }, null, picks);
+    const ph = el("div", { class: "ph" }, null, row);
+    const info = el("div", {}, null, row);
+    if (!c) { el("span", { class: "muted", style: "font-size:13px" }, `Pick ${i + 1}`, info); continue; }
+    face(c, ph);
+    el("b", {}, c, info);
+    const sel = el("select", { "aria-label": `Rol de ${c}` }, null, info);
+    POSL.forEach((l, r) => { const o = el("option", { value: r }, l, sel); if (roleOf[c] === r) o.selected = true; });
+    sel.addEventListener("change", () => { S.roleOv[side][c] = Number(sel.value); save(); render(); });
+  }
+}
+
+function render() {
+  const st = state();
+  ["B", "R"].forEach((s) => sidePanel(s, st));
+  document.querySelectorAll("#us button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === S.us)));
+  // Turno
+  const turn = $("#turn"); turn.replaceChildren();
+  if (st.step) {
+    const [side, kind] = st.step;
+    el("i", { style: `background:var(--${side === "B" ? "blue" : "red"})` }, null, turn);
+    turn.append(`${kind === "ban" ? "Ban" : "Pick"} de ${SIDE[side].toLowerCase()}${side === S.us ? " (nosotros)" : " (rival)"}`);
+    el("span", { class: "muted", style: "font-size:13px;font-weight:400;margin-left:8px" }, `turno ${S.actions.length + 1} de 20`, turn);
+  } else turn.textContent = "Draft completo";
+  $("#skip").disabled = !st.step || st.step[1] !== "ban";
+  $("#undo").disabled = !S.actions.length;
+  // Probabilidad del draft
+  const blue = st.picks.B.filter(Boolean), red = st.picks.R.filter(Boolean);
+  const p = draftProb(blue, red);
+  const bar = $("#wpbar"); bar.replaceChildren();
+  el("div", { class: "b", style: `width:${100 * p}%` }, `Azul ${pct(p)}`, bar);
+  el("div", { class: "r", style: `width:${100 * (1 - p)}%` }, `${pct(1 - p)} Rojo`, bar);
+  bar.setAttribute("aria-label", `Probabilidad del draft: azul ${pct(p)}, rojo ${pct(1 - p)}`);
+  const pElo = draftProb([], []);
+  $("#wpnote").textContent = (elo("B") != null && elo("R") != null
+    ? `Por nivel (Elo) y lado: azul ${pct(pElo)}. Los campeones lo mueven a ${pct(p)}.`
+    : "Sin equipos elegidos solo cuentan el lado y los campeones.") + " El draft pesa poco frente al nivel de los equipos: es un desempate, no una sentencia.";
+  // Sugerencias
+  const recs = $("#recs"); recs.replaceChildren();
+  if (!st.step) { $("#rec-title").textContent = "Draft completo"; $("#rec-sub").textContent = "Pasa a la pestaña Partida para seguirla en directo."; }
+  else {
+    const [side, kind] = st.step, ours = side === S.us;
+    if (kind === "pick") {
+      $("#rec-title").textContent = ours ? "Mejores picks para nosotros" : `Lo que más le conviene a ${S.teams[side] || "el rival"}`;
+      $("#rec-sub").textContent = "Total = meta + counter + sinergia, en puntos de probabilidad de victoria. Clic para elegir.";
+      pickRecs(side, st).slice(0, 8).forEach((x) => recRow(recs, x.c, POSL[x.r], x.total, "pp", pickWhy(x)));
+    } else {
+      const opp = other(side);
+      $("#rec-title").textContent = ours ? "Bans sugeridos" : `Bans probables de ${S.teams[side] || "el rival"} contra nosotros`;
+      $("#rec-sub").textContent = S.teams[opp] ? `Según el pool reciente de ${S.teams[opp]} y lo que cada campeón le aportaría.` : "Elige el equipo rival para usar su pool; ahora se usa el meta general.";
+      banRecs(side, st).slice(0, 8).forEach((x) => recRow(recs, x.c, "", 100 * x.likely, "%", banWhy(x, opp)));
+    }
+  }
+  lanes(st);
+  grid(st);
+  fearless();
+  save();
+}
+
+function recRow(box, c, role, total, unit, why) {
+  const b = el("button", { type: "button", class: "rec" }, null, box);
+  face(c, el("span", { class: "ph" }, null, b));
+  const nm = el("span", { class: "nm" }, null, b);
+  el("b", {}, c, nm);
+  if (role) el("span", { class: "tag" }, role, nm);
+  const w = el("div", { class: "why" }, null, nm);
+  why.forEach(([t, cls], i) => { if (i) w.append(" · "); el("span", { class: cls || "" }, t, w); });
+  const tot = el("span", { class: "tot" }, unit === "pp" ? pp(total) + " pp" : Math.round(total) + " %", b);
+  el("small", {}, unit === "pp" ? "total" : "prob. de pick", tot);
+  b.addEventListener("click", () => lock(c));
+}
+function pickWhy(x) {
+  const w = [[`meta ${pp(x.meta)}`, x.meta >= 0 ? "up" : "dn"]];
+  if (x.ct) w.push([`vs ${x.enemy} ${pp(100 * x.ct.v)} (${rec(x.ct)})`, x.ct.v >= 0 ? "up" : "dn"]);
+  else if (x.enemy) w.push([`vs ${x.enemy}: sin datos`]);
+  x.synWith.forEach(([m, n, v]) => w.push([`con ${m} ${pp(v)} (n=${n})`, v >= 0 ? "up" : "dn"]));
+  if (x.risk) w.push([`cuidado con ${x.risk.o} (${pp(100 * x.risk.v)}, ${x.risk.w}-${x.risk.n - x.risk.w})`, "dn"]);
+  if (x.games) w.push([`lo jugó ${x.games} ${x.games === 1 ? "vez" : "veces"}`]);
+  return w;
+}
+function banWhy(x, opp) {
+  const w = [];
+  if (x.share != null) w.push([`${S.teams[opp]}: ${Math.round(100 * x.share)} % de sus partidas`]);
+  else w.push([`presencia en el meta ${Math.round(100 * (CH.get(x.c) || { pr: 0 }).pr)} %`]);
+  w.push([`le aporta ${pp(x.gain)} pp`, x.gain > 0 ? "dn" : ""]);
+  if (x.threat) w.push([`gana a tu ${x.threat.a} (${pp(100 * x.threat.v)}, ${x.threat.w}-${x.threat.n - x.threat.w})`, "dn"]);
+  return w;
+}
+
+function lanes(st) {
+  const lb = lineup("B", st.picks.B), lr = lineup("R", st.picks.R);
+  const box = $("#lanes"); box.replaceChildren();
+  let any = false;
+  POS.forEach((p, r) => {
+    if (!lb[r] || !lr[r]) return;
+    any = true;
+    const row = el("div", {}, null, box);
+    el("span", { class: "l" }, POSL[r], row);
+    el("span", {}, lb[r], row);
+    const k = counter(r, lb[r], lr[r]);
+    el("span", { class: "v" }, k ? `${pp(100 * k.v)} (${rec(k)})` : "sin datos", row);
+    el("span", { class: "rt" }, lr[r], row);
+  });
+  $("#lanes-card").hidden = !any;
+}
+
+let gridRole = -1;
+function grid(st) {
+  const box = $("#cgrid"); box.replaceChildren();
+  const q = $("#search").value.trim().toLowerCase();
+  const list = BY_PRESENCE.filter((c) => (gridRole < 0 || (c.roles[gridRole] || 0) >= 0.12) && (!q || c.c.toLowerCase().includes(q)));
+  for (const c of list) {
+    const b = el("button", { type: "button", class: "ct", title: `${c.c} · presencia ${Math.round(100 * c.pr)} %` }, null, box);
+    face(c.c, el("span", { class: "ph" }, null, b));
+    el("span", {}, c.c, b);
+    if (st.used.has(c.c) || !st.step) b.disabled = true;
+    b.addEventListener("click", () => lock(c.c));
+  }
+}
+
+function lock(c) {
+  const st = state();
+  if (!st.step || (c && st.used.has(c))) return;
+  S.actions.push(c);
+  $("#search").value = "";
+  render();
+}
+function fearless() {
+  const box = $("#fl-list"); box.replaceChildren();
+  S.fearless.forEach((c) => {
+    const b = el("button", { type: "button", class: "chip", title: "Quitar" }, c + " ×", box);
+    b.addEventListener("click", () => { S.fearless = S.fearless.filter((x) => x !== c); render(); });
+  });
+}
+
+// =====================================================================
+// Partida en directo
+// =====================================================================
+function liveProb(minute, gold, kills) {
+  const eb = elo("B"), er = elo("R");
+  const eloLogit = Math.log(10) * (((eb != null && er != null) ? (eb + LV.blue_bonus - er) : LV.blue_bonus) / 400);
+  const m = minute / LV.minute_div, x = [gold, kills, eloLogit];
+  const z = [...x, ...x.map((v) => v * m), m];
+  let s = LV.intercept;
+  z.forEach((v, i) => { s += LV.coef[i] * (v - LV.mean[i]) / LV.scale[i]; });
+  return sigmoid(s);
+}
+const G = S.game;
+const clockMin = () => (G.base + (G.startedAt ? (Date.now() - G.startedAt) / 1000 : 0)) / 60;
+const mmss = (min) => { const t = Math.max(0, Math.round(min * 60)); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); };
+function goldDiff() {
+  const b = parseFloat(G.gB), r = parseFloat(G.gR);
+  return Number.isFinite(b) && Number.isFinite(r) ? Math.round((b - r) * 1000) : null;
+}
+function priorProb() {
+  const st = state();
+  return draftProb(st.picks.B.filter(Boolean), st.picks.R.filter(Boolean));
+}
+function tickClock() {
+  $("#clock").textContent = mmss(clockMin());
+  $("#clk-toggle").replaceChildren(G.startedAt ? "⏸ Pausar " : "▶ Empezar ", Object.assign(document.createElement("kbd"), { textContent: "Espacio" }));
+}
+setInterval(tickClock, 500);
+
+function renderGame() {
+  $("#g-B").value = G.gB; $("#g-R").value = G.gR;
+  $("#k-B").textContent = G.kB; $("#k-R").textContent = G.kR;
+  const gd = goldDiff(), min = clockMin(), kd = G.kB - G.kR;
+  $("#gdiff").textContent = gd == null ? "Mete el oro de los dos equipos (en miles, como en la retransmisión)."
+    : `Diferencia: ${gd === 0 ? "igualados" : int(Math.abs(gd)) + " de oro para " + (gd > 0 ? "azul" : "rojo")} · kills ${G.kB}-${G.kR}`;
+  const p = gd == null ? priorProb() : liveProb(min, gd, kd);
+  $("#p-B").textContent = pct(p); $("#p-R").textContent = pct(1 - p);
+  const bar = $("#gbar"); bar.replaceChildren();
+  el("div", { class: "b", style: `width:${100 * p}%` }, "Azul", bar);
+  el("div", { class: "r", style: `width:${100 * (1 - p)}%` }, "Rojo", bar);
+  if (gd != null) {
+    const g1 = liveProb(min, gd + 1000, kd) - p, k1 = liveProb(min, gd, kd + 1) - p;
+    $("#sens").textContent = `Ahora mismo, 1.000 de oro más para azul valen ${pp(100 * g1)} pp y una kill más, ${pp(100 * k1)} pp.` +
+      (min < 10 || min > 25 ? " Fuera de los minutos 10–25 el modelo extrapola: tómalo como orientativo." : "");
+  } else $("#sens").textContent = "Antes de meter el oro se muestra la probabilidad del draft.";
+  evList();
+  chart();
+  save();
+}
+function record() {
+  const gd = goldDiff();
+  if (gd == null) { $("#g-B").focus(); return; }
+  const min = clockMin();
+  G.entries = G.entries.filter((e) => Math.abs(e.t - min) > 0.05);
+  G.entries.push({ t: +min.toFixed(2), gold: gd, kills: G.kB - G.kR, kB: G.kB, kR: G.kR, p: +liveProb(min, gd, G.kB - G.kR).toFixed(4) });
+  G.entries.sort((a, b) => a.t - b.t);
+  renderGame();
+}
+const EVENTS = [["Dragón", "D"], ["Larvas", "L"], ["Heraldo", "H"], ["Torre", "T"], ["Barón", "B"], ["Inhibidor", "I"], ["Pelea ganada", "P"]];
+function evButtons() {
+  const box = $("#events"); box.replaceChildren();
+  EVENTS.forEach(([name, k]) => ["B", "R"].forEach((side) => {
+    const b = el("button", { type: "button", class: "btn " + side.toLowerCase() }, `${name} ${side === "B" ? "azul" : "rojo"}`, box);
+    b.addEventListener("click", () => { G.events.push({ t: +clockMin().toFixed(2), side, type: name, k }); G.events.sort((a, b2) => a.t - b2.t); renderGame(); });
+  }));
+}
+function evList() {
+  const box = $("#evlist"); box.replaceChildren();
+  G.events.forEach((e, i) => {
+    const r = el("div", {}, null, box);
+    el("span", {}, `${mmss(e.t)} · ${e.type} ${e.side === "B" ? "azul" : "rojo"}`, r);
+    const x = el("button", { type: "button", "aria-label": "Borrar evento" }, "×", r);
+    x.addEventListener("click", () => { G.events.splice(i, 1); renderGame(); });
+  });
+}
+const tip = $("#tip");
+function showTip(e, lines) {
+  tip.replaceChildren(); lines.forEach(([b, t]) => { const d = el("div", {}, null, tip); el("b", {}, b, d); if (t) d.append(" " + t); });
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = Math.min(e.clientY + 14, innerHeight - h - 8) + "px";
+}
+function chart() {
+  const box = $("#gchart"); box.replaceChildren();
+  const W = Math.max(300, Math.round(box.getBoundingClientRect().width || 640)), H = Math.round(Math.min(420, Math.max(260, W * 0.5)));
+  const L = 44, R = 12, T = 28, B = 32;
+  const tmax = Math.max(30, Math.ceil(Math.max(clockMin(), ...G.entries.map((e) => e.t), ...G.events.map((e) => e.t), 0) / 5) * 5 + 5);
+  const x = (t) => L + t / tmax * (W - L - R), y = (p) => T + (1 - p) * (H - T - B);
+  const s = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": "Probabilidad de victoria del lado azul a lo largo de la partida" }, box);
+  for (const p of [0, 0.25, 0.5, 0.75, 1]) {
+    sv("line", { x1: L, x2: W - R, y1: y(p), y2: y(p), class: p === 0.5 ? "mid" : "grid" }, s);
+    sv("text", { x: L - 6, y: y(p) + 4, "text-anchor": "end" }, s, pct(p));
+  }
+  for (let t = 0; t <= tmax; t += 5) {
+    sv("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, class: "grid" }, s);
+    sv("text", { x: x(t), y: H - B + 16, "text-anchor": "middle" }, s, t + "'");
+  }
+  sv("rect", { x: x(10), y: T, width: x(25) - x(10), height: H - T - B, style: "fill:var(--surface-2);opacity:.5" }, s);
+  sv("text", { x: x(17.5), y: T + 14, "text-anchor": "middle" }, s, "minutos 10–25: rango con datos");
+  const pts = [{ t: 0, p: priorProb(), prior: true }, ...G.entries];
+  sv("path", { class: "pline", d: pts.map((e, i) => `${i ? "L" : "M"}${x(e.t).toFixed(1)},${y(e.p).toFixed(1)}`).join("") }, s);
+  pts.forEach((e) => {
+    const c = sv("circle", { cx: x(e.t), cy: y(e.p), r: 5, class: e.prior ? "prior" : "pdot" }, s);
+    const hit = sv("circle", { cx: x(e.t), cy: y(e.p), r: 12, fill: "transparent" }, s);
+    hit.addEventListener("pointermove", (ev) => showTip(ev, e.prior ? [[pct(e.p), "azul según el draft y el nivel"]]
+      : [[pct(e.p), `azul en el ${mmss(e.t)}`], [int(e.gold), "de oro (azul − rojo)"], [`${e.kB}-${e.kR}`, "kills"]]));
+    hit.addEventListener("pointerleave", () => { tip.hidden = true; });
+    void c;
+  });
+  G.events.forEach((e) => {
+    const g = sv("g", {}, s);
+    sv("circle", { cx: x(e.t), cy: e.side === "B" ? 10 : 22, r: 7, class: "ev " + e.side.toLowerCase() }, g);
+    sv("text", { x: x(e.t), y: (e.side === "B" ? 10 : 22) + 3.5, "text-anchor": "middle", class: "evl" }, g, e.k);
+    g.addEventListener("pointermove", (ev) => showTip(ev, [[e.type, `${e.side === "B" ? "azul" : "rojo"} · ${mmss(e.t)}`]]));
+    g.addEventListener("pointerleave", () => { tip.hidden = true; });
+  });
+  const now = clockMin();
+  if (now > 0) sv("line", { x1: x(now), x2: x(now), y1: T, y2: H - B, style: "stroke:var(--text-secondary);stroke-width:1" }, s);
+  $("#gnote").textContent = G.entries.length ? `${G.entries.length} momentos registrados. El punto hueco es la probabilidad antes de empezar (draft y nivel).`
+    : "Registra momentos con Enter para dibujar la curva. El punto hueco es la probabilidad antes de empezar (draft y nivel).";
+}
+function download(name, text, type) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function exportName(ext) {
+  const t = (S.teams.B || "azul") + "_vs_" + (S.teams.R || "rojo");
+  return t.replace(/[^A-Za-z0-9_]+/g, "_") + "_" + new Date().toISOString().slice(0, 10) + "." + ext;
+}
+
+// =====================================================================
+// Controles
+// =====================================================================
+function teamSelect(side) {
+  const sel = $("#team-" + side);
+  el("option", { value: "" }, "— sin equipo —", sel);
+  let group = null, lg = null;
+  Object.entries(DR.teams).forEach(([name, t]) => {
+    if (t.league !== lg) { lg = t.league; group = el("optgroup", { label: lg }, null, sel); }
+    el("option", { value: name }, name, group);
+  });
+  sel.value = S.teams[side] || "";
+  sel.addEventListener("change", () => { S.teams[side] = sel.value; render(); renderGame(); });
+}
+teamSelect("B"); teamSelect("R");
+document.querySelectorAll("#us button").forEach((b) => b.addEventListener("click", () => { S.us = b.dataset.v; render(); }));
+const dl = $("#champ-names");
+[...DR.champions].sort((a, b) => a.c.localeCompare(b.c)).forEach((c) => el("option", { value: c.c }, null, dl));
+$("#fl-add").addEventListener("change", (e) => {
+  const v = e.target.value.trim(), c = DR.champions.find((x) => x.c.toLowerCase() === v.toLowerCase());
+  if (c && !S.fearless.includes(c.c)) S.fearless.push(c.c);
+  e.target.value = ""; render();
+});
+const roleChips = $("#grid-roles");
+[["Todos", -1], ...POSL.map((l, i) => [l, i])].forEach(([l, i]) => {
+  const b = el("button", { type: "button", class: "chip", "aria-pressed": String(i === gridRole) }, l, roleChips);
+  b.addEventListener("click", () => { gridRole = i; roleChips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); grid(state()); });
+});
+$("#search").addEventListener("input", () => grid(state()));
+$("#search").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const first = $("#cgrid .ct:not(:disabled)");
+  if (first) first.click();
+});
+$("#undo").addEventListener("click", () => { S.actions.pop(); render(); });
+$("#skip").addEventListener("click", () => lock(null));
+$("#reset").addEventListener("click", () => {
+  if (S.actions.length && !confirm("¿Empezar un draft nuevo? Se borra el actual.")) return;
+  S.actions = []; S.roleOv = { B: {}, R: {} }; render();
+});
+function tab(name) {
+  S.tab = name;
+  $("#tab-draft").setAttribute("aria-selected", String(name === "draft"));
+  $("#tab-game").setAttribute("aria-selected", String(name === "game"));
+  $("#view-draft").hidden = name !== "draft"; $("#view-game").hidden = name !== "game";
+  if (name === "game") renderGame();
+  save();
+}
+$("#tab-draft").addEventListener("click", () => tab("draft"));
+$("#tab-game").addEventListener("click", () => tab("game"));
+
+$("#clk-toggle").addEventListener("click", () => {
+  if (G.startedAt) { G.base += (Date.now() - G.startedAt) / 1000; G.startedAt = null; } else G.startedAt = Date.now();
+  tickClock(); save();
+});
+const shift = (sec) => { G.base = Math.max(0, G.base + sec); tickClock(); renderGame(); };
+$("#clk-m").addEventListener("click", () => shift(-60));
+$("#clk-p").addEventListener("click", () => shift(60));
+$("#clk-set").addEventListener("change", (e) => {
+  const m = e.target.value.trim().match(/^(\d{1,2})(?::(\d{1,2}))?$/);
+  if (m) { G.base = Number(m[1]) * 60 + Number(m[2] || 0); if (G.startedAt) G.startedAt = Date.now(); }
+  e.target.value = ""; tickClock(); renderGame();
+});
+["B", "R"].forEach((s) => {
+  $("#g-" + s).addEventListener("input", (e) => { G["g" + s] = e.target.value; renderGame(); });
+  $(`#k-${s}-p`).addEventListener("click", () => { G["k" + s]++; renderGame(); });
+  $(`#k-${s}-m`).addEventListener("click", () => { G["k" + s] = Math.max(0, G["k" + s] - 1); renderGame(); });
+});
+$("#rec-now").addEventListener("click", record);
+$("#exp-csv").addEventListener("click", () => {
+  const rows = [["tipo", "minuto", "oro_azul_menos_rojo", "kills_azul", "kills_rojo", "prob_azul", "evento", "lado"]];
+  G.entries.forEach((e) => rows.push(["momento", e.t, e.gold, e.kB, e.kR, e.p, "", ""]));
+  G.events.forEach((e) => rows.push(["evento", e.t, "", "", "", "", e.type, e.side === "B" ? "azul" : "rojo"]));
+  download(exportName("csv"), rows.map((r) => r.join(",")).join("\n"), "text/csv");
+});
+$("#exp-json").addEventListener("click", () => {
+  const st = state();
+  download(exportName("json"), JSON.stringify({ equipos: S.teams, nosotros: S.us, draft: { bans: st.bans, picks: { B: lineup("B", st.picks.B), R: lineup("R", st.picks.R) } },
+    prob_draft: priorProb(), momentos: G.entries, eventos: G.events }, null, 2), "application/json");
+});
+$("#new-game").addEventListener("click", () => {
+  if (!confirm("¿Nueva partida? Se borran el reloj, los momentos y los eventos. Los picks de esta partida pasan a la lista Fearless.")) return;
+  const st = state();
+  [...st.picks.B, ...st.picks.R].filter(Boolean).forEach((c) => { if (!S.fearless.includes(c)) S.fearless.push(c); });
+  Object.assign(G, fresh().game);
+  S.actions = []; S.roleOv = { B: {}, R: {} };
+  render(); renderGame(); tab("draft");
+});
+document.addEventListener("keydown", (e) => {
+  const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && S.tab === "draft" && !typing) { e.preventDefault(); $("#undo").click(); }
+  if (S.tab !== "game") return;
+  if (e.key === "Enter" && (!typing || document.activeElement.type === "number")) { e.preventDefault(); record(); }
+  if (e.key === " " && !typing) { e.preventDefault(); $("#clk-toggle").click(); }
+});
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (S.tab === "game") chart(); }, 150); });
+setInterval(() => { if (S.tab === "game" && G.startedAt) chart(); }, 15000);
+
+evButtons();
+render();
+tab(S.tab || "draft");
+tickClock();
+})();
+{% endraw %}
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@ from .config import POSITION_LABELS, ROOT, Settings
 
 SITE_DIR = ROOT / "site"
 REPO_URL = "https://github.com/carlos-esplaa/Proyecto_esports"
-PROJECTS = ["base_comun", "scouting", "rival", "draft", "winprob"]
+PROJECTS = ["base_comun", "scouting", "rival", "draft", "winprob", "directo"]
 
 
 def _miles(x) -> str:
@@ -318,13 +318,22 @@ def build(settings: Settings, out: Path = SITE_DIR, stamp: str | None = None) ->
         md.with_suffix(".html").write_text(html, encoding="utf-8", newline="\n")
         md.unlink()
 
+    live_json = src / "directo" / "datos_directo.json"
+    live = live_json.exists()
+    if live:
+        raw = live_json.read_text(encoding="utf-8")
+        html = _env.get_template("site_live.html.j2").render(
+            title="Herramienta en directo · draft y probabilidad de victoria", d=json.loads(raw),
+            blob=raw.replace("</", "<\\/"), demo=settings.is_demo)
+        (out / "directo.html").write_text(html, encoding="utf-8", newline="\n")
+
     data = payload(settings)
     # </script> dentro del JSON cerraría la etiqueta: se escapa la barra
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     stamp = stamp or datetime.now(timezone.utc).strftime("%d/%m/%Y")
     html = _env.get_template("site_index.html.j2").render(
         title="Portfolio de análisis de LoL competitivo", p=data, blob=blob, demo=settings.is_demo,
-        data=_data_info(settings), built=stamp, repo=REPO_URL)
+        data=_data_info(settings), built=stamp, repo=REPO_URL, live=live)
     (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return out

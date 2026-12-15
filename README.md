@@ -31,6 +31,11 @@ Ejecutado con Oracle's Elixir 2020–2026 (**40.380 partidas de 33 ligas, hasta 
   informe solo supera a la media de la liga en 2 de 5 predicciones (los bans que recibe, 22,2 % de aciertos
   frente a 21,7 %, y si va por delante al 15), y por márgenes mínimos. Sirve para preparar el plan de juego
   contra el estilo del rival; para anticipar su draft hay que cruzarlo con el meta de la semana.
+- **Counters de línea: en profesional no se distinguen del ruido.** Quitando la fuerza general de cada campeón,
+  los resultados de los enfrentamientos por línea no varían más de lo que explica el azar (806 cruces con 8 o
+  más partidas en 25 parches). La herramienta en directo los encoge mucho y enseña el historial real. Su modelo de
+  probabilidad (oro + kills + Elo previo, lo que se ve en la retransmisión) llega a un AUC de 0,861 en partidas
+  posteriores, algo mejor que el del proyecto 4 (0,856) sin necesitar XP ni CS.
 
 Los resultados reales se guardan en `reports_real/` (no versionado); la web los publica cuando el workflow
 consigue descargar los datos.
@@ -43,6 +48,13 @@ Un workflow de GitHub Actions la regenera dos veces por semana con los datos de 
 (si la descarga falla, mantiene los últimos datos que consiguió). **Power BI:** [powerbi/Heretics.pbip](powerbi/README.md),
 con ficha de jugador, informe de rival, draft y probabilidad de victoria.
 
+**Herramienta en directo:** [directo.html](https://carlos-esplaa.github.io/Proyecto_esports/directo.html), para usar
+durante un partido o un scrim. En el draft sigue el orden profesional (con Fearless), sugiere bans y picks según
+lo que suele jugar el rival y el meta, avisa de picks arriesgados de enseñar pronto y actualiza la probabilidad
+de victoria con cada campeón. Durante la partida, con el reloj, el oro y las kills que se ven en la
+retransmisión, da la probabilidad en cada momento y la dibuja con los objetivos anotados; se exporta a CSV o JSON
+para el análisis posterior. Guarda el estado en el navegador por si se recarga la página.
+
 ## Los proyectos
 
 | # | Proyecto | Pregunta del staff | Entregables | Detalle |
@@ -51,6 +63,7 @@ con ficha de jugador, informe de rival, draft y probabilidad de victoria.
 | 2 | **Informe de rival automatizado** | ¿Qué necesita saber un entrenador sobre el próximo rival en una página, y puede generarse solo cada semana? | [PDF por rival](reports/rival/informe_ejemplo.pdf), [dashboard](reports/rival/dashboard.html), backtest semana a semana, DAG de Airflow | [docs/2_informe_rival.md](docs/2_informe_rival.md) |
 | 3 | **Análisis de draft** | ¿Qué picks y combinaciones funcionan de verdad, y cuáles parecen buenos solo porque los juegan los mejores equipos? | [Picks infravalorados y sobrevalorados](reports/draft/resumen_draft.md), sinergias, modelo de recomendación evaluado en parches no vistos, [dashboard](reports/draft/dashboard.html) | [docs/3_draft.md](docs/3_draft.md) |
 | 4 | **Probabilidad de victoria en vivo** | ¿Cuánto vale una ventaja de oro, un dragón o una torre según el minuto, y cuándo se decide una partida? | Modelos calibrados (competitivo y ranked), [qué minuto decide una partida](reports/winprob/que_minuto_decide.md), curvas de partidas | [docs/4_probabilidad_victoria.md](docs/4_probabilidad_victoria.md) |
+| 5 | **Herramienta en directo** | ¿Qué banear y pickear ahora contra este rival, y cómo va la partida? | [Asistente de draft y probabilidad en vivo](https://carlos-esplaa.github.io/Proyecto_esports/directo.html), [modelos y counters](reports/directo/RESULTADOS.md) | [reports/directo/RESULTADOS.md](reports/directo/RESULTADOS.md) |
 | 0 | **Base común** | Ingesta relanzable de Oracle's Elixir a un esquema en estrella, limpieza de nombres y Elo | [Esquema SQL](data/schema.sql), [cobertura](reports/base_comun/cobertura_ligas.csv) | [docs/0_base_comun.md](docs/0_base_comun.md) |
 
 Los cuatro siguen los mismos criterios: parten de una pregunta que haría un entrenador o un analista,
@@ -82,6 +95,7 @@ real se escriben en `reports_real/`, que no se versiona, para no mezclarlos con 
 | `python -m heretics leaguepedia` | Completa la lista corta del scouting con fichas de Leaguepedia (país, edad, fichajes) |
 | `python -m pytest -q` | Tests (incluida una ejecución completa con datos demo) |
 | `python scripts/build_notebooks.py --execute` | Regenera y ejecuta los notebooks de exploración |
+| `python -m heretics live` | Prepara los datos de la herramienta en directo (draft, counters, modelo de probabilidad) |
 | `python -m heretics site` | Construye la web estática (`site/`) a partir de los resultados del modo activo |
 | `python scripts/build_powerbi.py` | Regenera el proyecto de Power BI (`powerbi/Heretics.pbip`) |
 

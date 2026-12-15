@@ -24,7 +24,8 @@ def test_run_all_demo_small(tmp_path):
     for f in ["scouting/RESULTADOS.md", "scouting/dashboard.html", "scouting/resumen_una_pagina.pdf",
               "rival/informe_ejemplo.pdf", "rival/RESULTADOS.md", "rival/caso_real.md",
               "draft/RESULTADOS.md", "draft/resumen_draft.md", "draft/dashboard.html",
-              "winprob/RESULTADOS.md", "winprob/fig_calibracion.png", "winprob/que_minuto_decide.md"]:
+              "winprob/RESULTADOS.md", "winprob/fig_calibracion.png", "winprob/que_minuto_decide.md",
+              "winprob/curva_oro.csv", "directo/datos_directo.json", "directo/RESULTADOS.md"]:
         assert (rep / f).exists(), f
 
     # Web estática a partir de esas salidas
@@ -36,3 +37,6 @@ def test_run_all_demo_small(tmp_path):
         assert f'id="{key}"' in index
     assert not list((tmp_path / "site").rglob("*.md"))
     assert (tmp_path / "site" / "draft" / "RESULTADOS.html").exists()
+    live = (tmp_path / "site" / "directo.html").read_text(encoding="utf-8")
+    assert 'id="payload"' in live and "</script>" not in live.split('id="payload">', 1)[1].split("</script>", 1)[0]
+    assert 'href="directo.html"' in index

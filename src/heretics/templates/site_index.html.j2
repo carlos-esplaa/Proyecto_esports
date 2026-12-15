@@ -244,6 +244,7 @@ footer { margin-top: 40px; padding: 20px 0 40px; color: var(--text-secondary); f
     {% if p.rival %}<a class="l" href="#rival">2 · Rival</a>{% endif %}
     {% if p.draft %}<a class="l" href="#draft">3 · Draft</a>{% endif %}
     {% if p.winprob %}<a class="l" href="#winprob">4 · Probabilidad</a>{% endif %}
+    {% if live %}<a class="l" href="directo.html" style="color:var(--link);font-weight:600">En directo ▸</a>{% endif %}
     <a class="l" href="#glosario">Glosario</a>
     <a class="l" href="{{ repo }}">Código ↗</a>
   </div>
@@ -290,6 +291,21 @@ footer { margin-top: 40px; padding: 20px 0 40px; color: var(--text-secondary); f
     <li><b>Reproducible.</b> Un solo comando regenera todo, con los mismos resultados cada vez.</li>
   </ul>
 </section>
+
+{% if live %}
+<section class="wrap" style="padding-top:28px">
+  <div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border-left:4px solid var(--series-1)">
+    <div>
+      <div class="num" style="font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--link);text-transform:uppercase">Herramienta para usar durante la partida</div>
+      <h3 style="font-size:20px;margin:4px 0 6px">Draft en directo y probabilidad de victoria minuto a minuto</h3>
+      <p class="muted" style="margin:0">Durante el draft sugiere picks (meta, counters y sinergias), bans según el pool del rival y la probabilidad de cada combinación.
+        Durante la partida, con el oro y las kills de la retransmisión, calcula la probabilidad de victoria, marca los eventos y exporta la partida para la revisión.
+        Los cuatro proyectos de abajo son para el análisis antes y después de la partida.</p>
+    </div>
+    <a class="btn" href="directo.html" style="display:inline-block;text-decoration:none;background:var(--series-1);color:#fff;border-radius:8px;padding:10px 18px;font-weight:600;white-space:nowrap">Abrir la herramienta ▸</a>
+  </div>
+</section>
+{% endif %}
 
 {% if p.scouting %}{% set sc = p.scouting %}
 <section class="proj wrap" id="scouting">

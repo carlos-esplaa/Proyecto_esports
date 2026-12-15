@@ -54,12 +54,17 @@ def cmd_winprob(settings, args):
     return pipeline.run(settings)
 
 
+def cmd_live(settings, args):
+    from . import live
+    return live.run(settings)
+
+
 def cmd_all(settings, args):
     """Base común y después cada proyecto; si uno falla se sigue con los demás y se informa al final."""
     log.info("=== base_comun ===")
     out = {"base_comun": cmd_ingest(settings, args)}
     for name, fn in (("scouting", cmd_scouting), ("rival", cmd_rival), ("draft", cmd_draft),
-                     ("winprob", cmd_winprob)):
+                     ("winprob", cmd_winprob), ("directo", cmd_live)):
         t = time.time()
         log.info("=== %s ===", name)
         try:
@@ -168,6 +173,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--elo-diff", type=float, default=0.0, help="Elo propio menos Elo rival")
     s.set_defaults(fn=cmd_draft_recommend)
     sub.add_parser("winprob", help="proyecto 4").set_defaults(fn=cmd_winprob)
+    sub.add_parser("live", help="datos de la herramienta en directo (draft y probabilidad)").set_defaults(fn=cmd_live)
     s = sub.add_parser("riot-download", help="descarga timelines de ranked (API de Riot)")
     s.add_argument("--max-matches", type=int)
     s.set_defaults(fn=cmd_riot_download)

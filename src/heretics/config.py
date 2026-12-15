@@ -63,10 +63,10 @@ class Settings:
 
     @property
     def reports_root(self) -> Path:
-        """reports/ guarda los resultados demo (versionados); el modo real escribe en reports_real/ (ignorado por git)."""
+        """reports/ guarda los resultados reales (versionados); el modo demo escribe en reports_demo/ (ignorado por git)."""
         if self.raw.get("reports_dir"):
             return ROOT / self.raw["reports_dir"]
-        return REPORTS_DIR if self.is_demo else ROOT / "reports_real"
+        return ROOT / "reports_demo" if self.is_demo else REPORTS_DIR
 
     def reports_dir(self, project: str) -> Path:
         path = self.reports_root / project
@@ -81,7 +81,7 @@ def _load(mode_override: str | None, config_file: str | None) -> Settings:
     path = Path(config_file or os.getenv("HERETICS_CONFIG") or CONFIG_FILE)
     with open(path, encoding="utf-8") as fh:
         raw = yaml.safe_load(fh)
-    mode = (mode_override or os.getenv("HERETICS_MODE") or raw.get("mode") or "demo").lower()
+    mode = (mode_override or os.getenv("HERETICS_MODE") or raw.get("mode") or "real").lower()
     if mode not in {"demo", "real"}:
         raise ValueError(f"Modo desconocido: {mode!r} (usa demo o real)")
     db_default = f"sqlite:///{(DATA_DIR / f'heretics_{mode}.db').as_posix()}"

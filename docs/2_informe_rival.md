@@ -44,9 +44,11 @@ compara con lo que pasó esa semana:
 | Duración | Error absoluto medio en minutos |
 
 Resultados en [reports/rival/RESULTADOS.md](../reports/rival/RESULTADOS.md) y un caso concreto, informe
-previo frente a lo que pasó, en [caso_real.md](../reports/rival/caso_real.md). Con los datos de demostración
-(221 equipo-semanas) el informe mejora a la media de la liga en picks y en «por delante a los 15», y **no**
-mejora en bans ni en duración: el informe lo dice para que nadie se fíe de esas secciones más de la cuenta.
+previo frente a lo que pasó, en [caso_real.md](../reports/rival/caso_real.md). Con los datos reales
+(182 equipo-semanas de LEC) el informe solo mejora a la media de la liga en los bans que recibe el rival (22,2 %
+de aciertos frente a 21,7 %) y en «por delante a los 15» (Brier 0,247 frente a 0,250), por márgenes mínimos; en
+picks, primer dragón y duración **no** la mejora. El informe lo dice para que nadie se fíe de esas secciones más
+de la cuenta: describe bien el estilo del rival, pero para anticipar su draft hay que cruzarlo con el meta.
 
 ## Limitaciones
 

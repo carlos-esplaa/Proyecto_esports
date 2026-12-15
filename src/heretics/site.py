@@ -3,7 +3,7 @@
     python -m heretics site            # usa los resultados del modo activo
     python -m heretics --mode real site
 
-Copia reports/ (o reports_real/) a site/, convierte cada .md en .html y genera index.html. La portada lleva
+Copia reports/ (o reports_demo/ en modo demo) a site/, convierte cada .md en .html y genera index.html. La portada lleva
 incrustados los datos que producen los proyectos (ranking de scouting, KPIs de rival, campeones, curva de
 probabilidad) y los dibuja con JavaScript sin dependencias: si cambian los datos, cambia la portada.
 """
@@ -276,6 +276,14 @@ def _headlines(p: dict) -> list[dict]:
 
 
 def _data_info(settings: Settings) -> dict:
+    """Cobertura de los datos: sale de base_comun/cobertura_ligas.csv para que la web se pueda construir sin la base."""
+    cov = settings.reports_root / "base_comun" / "cobertura_ligas.csv"
+    if cov.exists():
+        c = pd.read_csv(cov)
+        if len(c):
+            first, last = pd.to_datetime(c["first_date"]).min(), pd.to_datetime(c["last_date"]).max()
+            return {"first": first.strftime("%d/%m/%Y"), "last": last.strftime("%d/%m/%Y"),
+                    "games": f"{int(c['games'].sum()):,}".replace(",", "."), "leagues": int(c["league"].nunique())}
     try:
         info = db.read_sql("SELECT MIN(date) AS first, MAX(date) AS last, COUNT(*) AS games FROM fact_game")
         r = info.iloc[0]

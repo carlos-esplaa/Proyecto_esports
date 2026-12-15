@@ -19,10 +19,10 @@ parámetros*) tiene dos valores:
 
 | Valor | Datos |
 |---|---|
-| `https://raw.githubusercontent.com/carlos-esplaa/Proyecto_esports/main/reports` (por defecto) | Demo, los del repositorio. Siempre disponibles. |
-| `https://carlos-esplaa.github.io/Proyecto_esports` | Los de la web del portfolio: reales en cuanto el workflow semanal consigue los CSV de Oracle's Elixir. |
+| `https://raw.githubusercontent.com/carlos-esplaa/Proyecto_esports/main/reports` (por defecto) | Reales, los del repositorio (Oracle's Elixir 2020–2026). Siempre disponibles. |
+| `https://carlos-esplaa.github.io/Proyecto_esports` | Los de la web del portfolio: los mismos, o más recientes si el workflow semanal consigue descargar datos nuevos. |
 
-Para trabajar con resultados locales, sube `reports/` (o `reports_real/`) a cualquier servidor estático, o
+Para trabajar con resultados locales, sube `reports/` (o `reports_demo/`) a cualquier servidor estático, o
 cambia `LeerCsv` en *Transformar datos* por `File.Contents`.
 
 ## Páginas
@@ -32,7 +32,7 @@ cambia `LeerCsv` en *Transformar datos* por `File.Contents`.
 | 1 · Scouting ERL | Ranking de candidatos; al seleccionar uno, su perfil por métrica (percentil frente a su rol en ERL) y los jugadores de LEC más parecidos | `Candidatos`, `CandidatoMetricas`, `Similares` |
 | 2 · Informe de rival | Cada indicador del rival frente a la media de su liga | `RivalKPIs` |
 | 3 · Draft | Efecto del nivel de quien elige cada campeón (sobrevalorados en naranja), meta actual y sinergias | `Campeones`, `Sinergias` |
-| 4 · Probabilidad de victoria | Lo que vale una ventaja de oro según el minuto y los eventos que más cambian la probabilidad | `ValorOro`, `MomentosClave` |
+| 4 · Probabilidad de victoria | Lo que vale una ventaja de oro según el minuto y los eventos que más cambian la probabilidad | `ValorOro`, `MomentosClave` (vacía hasta que haya timelines de ranked de la API de Riot) |
 
 Relaciones: `CandidatoMetricas` y `Similares` → `Candidatos` por `ID jugador` (filtro de una dirección, desde
 el ranking).

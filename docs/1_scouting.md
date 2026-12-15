@@ -42,9 +42,7 @@ su rendimiento en LEC:
   en LEC?
 
 Resultados de la última ejecución, tabla de casos y figura en
-[reports/scouting/RESULTADOS.md](../reports/scouting/RESULTADOS.md). Con los datos de demostración: 24 casos,
-ρ = 0,42 [0,01; 0,78], por encima del KDA (0,31) y similar al winrate del equipo (0,48), con intervalos que se
-solapan. Por eso el resumen presenta la lista como **indicativa**, no como una predicción.
+[reports/scouting/RESULTADOS.md](../reports/scouting/RESULTADOS.md).
 
 **Con los datos reales (Oracle's Elixir 2020–2026):** 81 saltos ERL → LEC, ρ = **0,46 [0,26; 0,62]**, frente
 a 0,07 del KDA y 0,07 del winrate del equipo, cuyos intervalos incluyen el cero. De la mitad alta del score,

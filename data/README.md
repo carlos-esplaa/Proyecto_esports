@@ -9,16 +9,16 @@ descargan con los scripts de `src/heretics/data/`. Lo que sí se versiona:
 | `reference/champion_tags.csv` | Rol habitual, clase y etiquetas de composición de cada campeón (elaboración propia) |
 | `reference/player_aliases.csv`, `reference/team_aliases.csv` | Equivalencias manuales de nombres (`alias,id,note`) para casos que la limpieza automática no resuelve |
 
-## Modo demo (por defecto)
+## Modo demo (datos sintéticos, para tests)
 
-`python run_all.py` genera en `data/raw/demo/` CSV con el esquema exacto de Oracle's Elixir y timelines de
+`python run_all.py --mode demo` genera en `data/raw/demo/` CSV con el esquema exacto de Oracle's Elixir y timelines de
 ranked con el formato de la API de Riot, a partir de una semilla fija (42). Jugadores, equipos y resultados son
 inventados; los campeones y las ligas son reales para que los análisis tengan sentido. El generador incluye a
 propósito los problemas de los datos reales (nombres sucios, filas sin identificador, rebrandings) y «planta»
 efectos conocidos (campeones sobrevalorados, jugadores que mejoran al subir) para comprobar que los análisis
 los detectan.
 
-## Oracle's Elixir (modo real)
+## Oracle's Elixir (modo real, por defecto)
 
 - Web: [oracleselixir.com](https://oracleselixir.com/tools/downloads). Autor: Tim Sevenhuysen.
 - Un CSV por año, publicado en una carpeta pública de Google Drive (su identificador está en
@@ -26,19 +26,20 @@ los detectan.
 - Uso: datos gratuitos para análisis no comerciales citando la fuente. Este repositorio los cita en cada
   informe y no los redistribuye.
 
-`python run_all.py --mode real` intenta descargarlos solo. Google Drive a veces responde «Quota exceeded» o
+`python run_all.py` intenta descargarlos solo. Google Drive a veces responde «Quota exceeded» o
 pide confirmación para ficheros grandes; en ese caso el programa se detiene con este aviso y basta con:
 
 1. Abrir la carpeta de descargas desde la web de Oracle's Elixir.
 2. Descargar los años configurados en `real_data.years` (por defecto 2024, 2025 y 2026).
 3. Dejarlos, sin renombrar, en `data/raw/oracles_elixir/`
    (p. ej. `data/raw/oracles_elixir/2025_LoL_esports_match_data_from_OraclesElixir.csv`).
-4. Volver a lanzar `python run_all.py --mode real`. La ingesta solo carga los ficheros nuevos o modificados.
+4. Volver a lanzar `python run_all.py`. La ingesta solo carga los ficheros nuevos o modificados.
 
-Los resultados del modo real se escriben en `reports_real/` (fuera de git). La temporada en curso se vuelve a
+Los resultados del modo real se escriben en `reports/` y se versionan (son tablas agregadas, figuras e informes, no
+los CSV de Oracle's Elixir); los del modo demo, en `reports_demo/` (fuera de git). La temporada en curso se vuelve a
 descargar si el CSV local tiene más de `real_data.refresh_days` días. En GitHub Actions
-([pages.yml](../.github/workflows/pages.yml)) los CSV se guardan en la caché entre ejecuciones, así que basta con
-que una descarga salga bien para que la web tenga datos reales.
+([pages.yml](../.github/workflows/pages.yml)) los CSV se guardan en la caché entre ejecuciones, y, si la descarga
+falla, la web se construye con los resultados reales de `reports/`.
 
 ## API de Riot Games (versión 2 de probabilidad de victoria)
 

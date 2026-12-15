@@ -1,8 +1,7 @@
 # Resultados — Análisis de draft
 
-> ⚠️ **Datos sintéticos de demostración.** Estas cifras salen del generador del repositorio y sirven para comprobar que el pipeline funciona de principio a fin; no describen jugadores ni equipos reales. Para resultados reales: `python run_all.py --mode real`.
 
-*Generado automáticamente (modo `demo`). Ventana: últimos 6 parches (16.13–16.18), 248 partidas.*
+*Generado automáticamente (modo `real`). Ventana: últimos 6 parches (16.16–16.23), 1429 partidas.*
 
 Resumen para el staff: [resumen_draft.md](resumen_draft.md) · Dashboard: [dashboard.html](dashboard.html)
 
@@ -12,10 +11,16 @@ Resumen para el staff: [resumen_draft.md](resumen_draft.md) · Dashboard: [dashb
 
 | pair | champ_a | champ_b | n | winrate | adj_wr | synergy |
 |---|---|---|---|---|---|---|
-| bot-sup | Kalista | Zilean | 17 | 0.882 | 0.596 | 0.020 |
-| bot-sup | Zeri | Zilean | 8 | 0.750 | 0.531 | 0.002 |
-| bot-sup | Kalista | Malphite | 13 | 0.769 | 0.553 | -0.046 |
-| top-jng | Trundle | Ivern | 8 | 0.750 | 0.538 | -0.107 |
+| bot-sup | Corki | Rell | 21 | 0.524 | 0.503 | 0.133 |
+| bot-sup | Ziggs | Nautilus | 11 | 0.636 | 0.536 | 0.128 |
+| top-jng | Gnar | Naafiri | 14 | 0.786 | 0.610 | 0.126 |
+| jng-mid | Xin Zhao | Anivia | 9 | 0.667 | 0.563 | 0.122 |
+| top-jng | K'Sante | Nocturne | 12 | 0.667 | 0.607 | 0.116 |
+| jng-mid | Xin Zhao | Azir | 9 | 0.444 | 0.503 | 0.111 |
+| jng-mid | Pantheon | Orianna | 14 | 0.714 | 0.620 | 0.110 |
+| jng-mid | Jarvan IV | Syndra | 37 | 0.622 | 0.570 | 0.110 |
+| jng-mid | Jarvan IV | Orianna | 28 | 0.679 | 0.594 | 0.108 |
+| top-jng | Renekton | Xin Zhao | 10 | 0.600 | 0.533 | 0.097 |
 
 ![Sinergias](fig_sinergias.png)
 
@@ -23,51 +28,51 @@ Resumen para el staff: [resumen_draft.md](resumen_draft.md) · Dashboard: [dashb
 
 | archetype | n | winrate | adj_wr | share |
 |---|---|---|---|---|
-| Engage | 335 | 0.504 | 0.509 | 0.675 |
-| Pick-off | 66 | 0.394 | 0.420 | 0.133 |
-| Early game | 34 | 0.676 | 0.599 | 0.069 |
-| Poke | 24 | 0.333 | 0.431 | 0.048 |
-| Escalado | 18 | 0.500 | 0.482 | 0.036 |
-| Split push | 13 | 0.692 | 0.541 | 0.026 |
-| Proteger al carry | 4 | 1.000 | 0.581 | 0.008 |
-| Mixta | 2 | 0.000 | 0.440 | 0.004 |
+| Engage | 2212 | 0.504 | 0.506 | 0.774 |
+| Pick-off | 334 | 0.524 | 0.507 | 0.117 |
+| Early game | 110 | 0.427 | 0.447 | 0.038 |
+| Poke | 108 | 0.444 | 0.458 | 0.038 |
+| Escalado | 74 | 0.459 | 0.448 | 0.026 |
+| Mixta | 12 | 0.583 | 0.506 | 0.004 |
+| Split push | 7 | 0.571 | 0.529 | 0.002 |
+| Proteger al carry | 1 | 0.000 | 0.491 | 0.000 |
 
 ## Modelo de recomendación (walk-forward)
 
 | model | log_loss | brier | auc | partidas |
 |---|---|---|---|---|
-| Solo Elo + lado | 0.5883 | 0.2035 | 0.7336 | 451 |
-| Campeones + Elo + lado | 0.5890 | 0.2028 | 0.7381 | 451 |
-| Solo campeones + lado | 0.6394 | 0.2232 | 0.6961 | 451 |
-| Solo lado (referencia) | 0.6935 | 0.2502 | 0.5000 | 451 |
+| Campeones + Elo + lado | 0.6298 | 0.2203 | 0.6876 | 2350 |
+| Solo Elo + lado | 0.6305 | 0.2204 | 0.6895 | 2350 |
+| Solo campeones + lado | 0.6836 | 0.2452 | 0.5617 | 2350 |
+| Solo lado (referencia) | 0.6878 | 0.2473 | 0.5000 | 2350 |
 
-Añadir los campeones al Elo apenas cambia la predicción en parches no vistos (log loss 0.5890 vs 0.5883): el draft aporta como mucho una señal pequeña; el nivel del equipo explica casi todo lo predecible.
+Añadir los campeones al Elo apenas cambia la predicción en parches no vistos (log loss 0.6298 vs 0.6305): el draft aporta como mucho una señal pequeña; el nivel del equipo explica casi todo lo predecible.
 
 ![Modelo](fig_modelo.png)
 
-### Ejemplo: última partida de LEC (Atlas Phoenix vs Atlas Tide), ocultando el mid azul
+### Ejemplo: última partida de LEC (G2 Esports vs Movistar KOI), ocultando el mid azul
 
-Pick real: **Zilean**. Sugerencias del modelo:
+Pick real: **LeBlanc**. Sugerencias del modelo:
 
 | Campeón | P(victoria) | Δ pp | Presencia |
 |---|---|---|---|
-| Vex | 0.648 | 1.133 | 0.214 |
-| Mel | 0.644 | 0.777 | 0.060 |
-| Ziggs | 0.643 | 0.702 | 0.214 |
-| Seraphine | 0.641 | 0.478 | 0.157 |
-| Corki | 0.641 | 0.458 | 0.044 |
+| Sylas | 0.719 | 1.407 | 0.150 |
+| Tristana | 0.718 | 1.284 | 0.117 |
+| Akali | 0.717 | 1.163 | 0.444 |
+| LeBlanc | 0.716 | 1.137 | 0.130 |
+| Yone | 0.712 | 0.711 | 0.115 |
 
-Bans sugeridos contra Atlas Tide (efecto del campeón × lo que lo juegan):
+Bans sugeridos contra Movistar KOI (efecto del campeón × lo que lo juegan):
 
 | Campeón | % de sus picks | Efecto (logit) | Amenaza |
 |---|---|---|---|
-| Kalista | 0.080 | 0.044 | 0.004 |
-| Trundle | 0.060 | 0.053 | 0.003 |
-| Malphite | 0.100 | 0.026 | 0.003 |
-| Ziggs | 0.050 | 0.030 | 0.002 |
-| Ivern | 0.020 | 0.042 | 0.001 |
+| Qiyana | 0.029 | 0.124 | 0.004 |
+| Ahri | 0.038 | 0.076 | 0.003 |
+| Rakan | 0.019 | 0.093 | 0.002 |
+| Yunara | 0.019 | 0.093 | 0.002 |
+| Seraphine | 0.029 | 0.060 | 0.002 |
 
-**Comprobación contra la verdad simulada (solo demo):** el generador «plantó» 8 campeones sobrevalorados y 8 infravalorados. De los 5 señalados como sobrevalorados, 3 son plantados; de los 5 infravalorados, 0 lo son. (No todos los plantados tienen partidas suficientes en la ventana actual.)
+
 
 ## Limitaciones
 

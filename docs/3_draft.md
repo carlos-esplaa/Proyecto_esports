@@ -37,11 +37,12 @@ otras ligas grandes (más partidas por parche). Ventana móvil de los últimos 6
   parches no vistos (log loss, Brier, AUC).
 - En modo demo, el generador «planta» campeones sobrevalorados e infravalorados y se comprueba cuántos detecta.
 
-Resultados en [reports/draft/RESULTADOS.md](../reports/draft/RESULTADOS.md). Con los datos de demostración el
-draft **no mejora** al Elo en parches no vistos (log loss 0,5890 frente a 0,5883), y el pipeline lo escribe así
-en el resumen. Es la conclusión honesta más habitual también con datos reales: el draft importa, pero con unas
+Resultados en [reports/draft/RESULTADOS.md](../reports/draft/RESULTADOS.md). Con los datos reales
+(Oracle's Elixir 2020–2026) añadir los campeones al Elo **apenas cambia** la predicción en parches no vistos
+(log loss 0,6298 frente a 0,6305), y el pipeline lo escribe así en el resumen: el draft importa, pero con unas
 decenas de partidas por campeón y parche su señal queda por debajo del ruido, y el análisis útil es el de
-«ajustado frente a bruto», no la predicción.
+«ajustado frente a bruto», no la predicción. Tampoco se distinguen del ruido los counters de línea
+([reports/directo/RESULTADOS.md](../reports/directo/RESULTADOS.md)).
 
 ## Entregables
 

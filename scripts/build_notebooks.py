@@ -24,7 +24,7 @@ warnings.filterwarnings("ignore")
 import pandas as pd, numpy as np, matplotlib.pyplot as plt
 %matplotlib inline
 from heretics.config import get_settings
-settings = get_settings()            # modo de config/settings.yaml o HERETICS_MODE (demo por defecto)
+settings = get_settings()            # modo de config/settings.yaml o HERETICS_MODE (real por defecto; demo = datos sintéticos)
 from heretics import db
 print("Modo:", settings.mode)"""
 

@@ -34,10 +34,10 @@ con el valor de una ventaja según el minuto y los momentos que más cambian la 
 
 Todas las cifras de [reports/winprob/RESULTADOS.md](../reports/winprob/RESULTADOS.md) son sobre partidas
 posteriores a las de entrenamiento: tablas por minuto, diagrama de calibración y AUC por minuto. Con los datos
-de demostración la logística y el boosting quedan prácticamente empatados (Brier 0,128 frente a 0,129), así que
-se usa la logística, que además se puede explicar. El modelo entrenado con ranked discrimina igual en pro pero
-está peor calibrado (ECE 0,062 frente a 0,030): sirve para ordenar situaciones, no para dar probabilidades en
-una partida profesional sin recalibrar.
+reales (17.925 partidas de entrenamiento, 5.976 posteriores de evaluación) la logística y el boosting quedan
+prácticamente empatados (Brier 0,154 frente a 0,155; AUC 0,856 frente a 0,855), así que se usa la logística, que
+además se puede explicar; su error de calibración es 0,012. La parte de ranked (momentos clave y transferencia
+a pro) necesita timelines de la API de Riot y no está en los resultados publicados.
 
 ![Curvas de partidas](../reports/winprob/fig_partidas.png)
 

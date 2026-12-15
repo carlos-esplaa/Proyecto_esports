@@ -4,13 +4,13 @@
 
 ![Probabilidad de victoria a lo largo de partidas de la liga](reports/winprob/fig_partidas.png)
 
-> ⚠️ **Sobre las cifras de este repositorio.** Al clonarlo, todo funciona sin descargar nada gracias a un
-> **dataset de demostración sintético** con el mismo esquema exacto que Oracle's Elixir (jugadores y equipos
-> ficticios). Las figuras y tablas que ves en `reports/` salen de él y llevan la marca *DATOS SINTÉTICOS*.
-> Con los datos reales basta con `python run_all.py --mode real` ([cómo conseguirlos](data/README.md)): el
-> código es el mismo y se ha probado de extremo a extremo con CSV reales de Oracle's Elixir.
+> **Sobre las cifras.** Todo lo que ves en `reports/`, en la web y en el Power BI sale de los **datos reales de
+> Oracle's Elixir**: 40.380 partidas profesionales de 33 ligas, de enero de 2020 a diciembre de 2026. Los CSV en
+> bruto no se suben al repositorio (pesan unos 600 MB y son de Oracle's Elixir); para reproducirlo todo,
+> [descárgalos](data/README.md) y ejecuta `python run_all.py`. Sin ellos, `python run_all.py --mode demo` corre los
+> mismos proyectos con un dataset sintético del mismo esquema (es el que usan los tests) y escribe en `reports_demo/`.
 
-## Qué sale con los datos reales
+## Qué sale
 
 Ejecutado con Oracle's Elixir 2020–2026 (**40.380 partidas de 33 ligas, hasta el 06/12/2026**):
 
@@ -37,15 +37,14 @@ Ejecutado con Oracle's Elixir 2020–2026 (**40.380 partidas de 33 ligas, hasta 
   probabilidad (oro + kills + Elo previo, lo que se ve en la retransmisión) llega a un AUC de 0,861 en partidas
   posteriores, algo mejor que el del proyecto 4 (0,856) sin necesitar XP ni CS.
 
-Los resultados reales se guardan en `reports_real/` (no versionado); la web los publica cuando el workflow
-consigue descargar los datos.
+Los resultados completos están en `reports/` (cada carpeta tiene un `RESULTADOS.md` autogenerado).
 
 **Web del portfolio:** [carlos-esplaa.github.io/Proyecto_esports](https://carlos-esplaa.github.io/Proyecto_esports). Es interactiva y está pensada
 para quien no es analista: cada proyecto se explica en tres pasos (datos, método, comprobación), con un buscador
 de jugadores y su ficha, la comparación de cualquier equipo de LEC con la liga, el mapa de campeones con
 winrate aparente frente a corregido, una calculadora de probabilidad de victoria y un glosario.
 Un workflow de GitHub Actions la regenera dos veces por semana con los datos de Oracle's Elixir más recientes
-(si la descarga falla, mantiene los últimos datos que consiguió). **Power BI:** [powerbi/Heretics.pbip](powerbi/README.md),
+(si la descarga falla, publica los resultados reales guardados en `reports/`). **Power BI:** [powerbi/Heretics.pbip](powerbi/README.md),
 con ficha de jugador, informe de rival, draft y probabilidad de victoria.
 
 **Herramienta en directo:** [directo.html](https://carlos-esplaa.github.io/Proyecto_esports/directo.html), para usar
@@ -62,7 +61,7 @@ para el análisis posterior. Guarda el estado en el navegador por si se recarga 
 | 1 | **Scouting de ERL** | ¿Qué jugadores de ligas regionales europeas rinden como los que triunfan en LEC, y a cuáles seguir? | Ranking por rol, perfiles de estilo, validación con saltos reales a LEC, [ficha de jugador](reports/scouting/dashboard.html), [resumen de una página](reports/scouting/resumen_una_pagina.pdf), tablas para Power BI | [docs/1_scouting.md](docs/1_scouting.md) |
 | 2 | **Informe de rival automatizado** | ¿Qué necesita saber un entrenador sobre el próximo rival en una página, y puede generarse solo cada semana? | [PDF por rival](reports/rival/informe_ejemplo.pdf), [dashboard](reports/rival/dashboard.html), backtest semana a semana, DAG de Airflow | [docs/2_informe_rival.md](docs/2_informe_rival.md) |
 | 3 | **Análisis de draft** | ¿Qué picks y combinaciones funcionan de verdad, y cuáles parecen buenos solo porque los juegan los mejores equipos? | [Picks infravalorados y sobrevalorados](reports/draft/resumen_draft.md), sinergias, modelo de recomendación evaluado en parches no vistos, [dashboard](reports/draft/dashboard.html) | [docs/3_draft.md](docs/3_draft.md) |
-| 4 | **Probabilidad de victoria en vivo** | ¿Cuánto vale una ventaja de oro, un dragón o una torre según el minuto, y cuándo se decide una partida? | Modelos calibrados (competitivo y ranked), [qué minuto decide una partida](reports/winprob/que_minuto_decide.md), curvas de partidas | [docs/4_probabilidad_victoria.md](docs/4_probabilidad_victoria.md) |
+| 4 | **Probabilidad de victoria en vivo** | ¿Cuánto vale una ventaja de oro, un dragón o una torre según el minuto, y cuándo se decide una partida? | Modelo calibrado de partidas profesionales, [qué minuto decide una partida](reports/winprob/que_minuto_decide.md), curvas de partidas | [docs/4_probabilidad_victoria.md](docs/4_probabilidad_victoria.md) |
 | 5 | **Herramienta en directo** | ¿Qué banear y pickear ahora contra este rival, y cómo va la partida? | [Asistente de draft y probabilidad en vivo](https://carlos-esplaa.github.io/Proyecto_esports/directo.html), [modelos y counters](reports/directo/RESULTADOS.md) | [reports/directo/RESULTADOS.md](reports/directo/RESULTADOS.md) |
 | 0 | **Base común** | Ingesta relanzable de Oracle's Elixir a un esquema en estrella, limpieza de nombres y Elo | [Esquema SQL](data/schema.sql), [cobertura](reports/base_comun/cobertura_ligas.csv) | [docs/0_base_comun.md](docs/0_base_comun.md) |
 
@@ -72,7 +71,8 @@ staff podría aplicar y son **reproducibles** (dos ejecuciones desde cero produc
 
 ## Cómo ejecutarlo
 
-Requisitos: Python 3.10 o superior. Unos 2 minutos en un portátil.
+Requisitos: Python 3.10 o superior y los CSV de Oracle's Elixir en `data/raw/oracles_elixir/`
+([cómo conseguirlos](data/README.md); se intentan descargar solos si Google Drive lo permite).
 
 ```bash
 git clone https://github.com/carlos-esplaa/Proyecto_esports.git
@@ -80,15 +80,15 @@ cd Proyecto_esports
 python -m venv .venv
 .venv\Scripts\activate            # Windows   (Linux/Mac: source .venv/bin/activate)
 pip install -r requirements.txt
-python run_all.py                 # genera los datos demo, los carga en SQL y corre los 4 proyectos
+python run_all.py                 # carga los CSV reales en SQL y corre todos los proyectos
 ```
 
 Los resultados quedan en `reports/<proyecto>/` (cada carpeta tiene un `RESULTADOS.md` autogenerado). En modo
-real se escriben en `reports_real/`, que no se versiona, para no mezclarlos con los de demostración.
+demo se escriben en `reports_demo/`, que no se versiona, para no mezclarlos nunca con los reales.
 
 | Comando | Qué hace |
 |---|---|
-| `python run_all.py --mode real` | Lo mismo con los CSV reales de Oracle's Elixir (se descargan solos si Google Drive lo permite) |
+| `python run_all.py --mode demo` | Todo con el dataset sintético, sin descargar nada (resultados en `reports_demo/`) |
 | `python -m heretics rival --team "Nombre" --until 2026-07-01` | Informe de un rival con datos hasta una fecha (`pip install -e .` habilita también `heretics ...`) |
 | `python -m heretics draft-recommend --side Blue --ally "top=Aatrox,jng=Vi" --enemy "mid=Ahri" --role mid` | Sugiere picks para un draft parcial |
 | `python -m heretics riot-download --max-matches 500` | Descarga timelines de ranked con la API de Riot (necesita `RIOT_API_KEY` en `.env`) |
@@ -99,7 +99,7 @@ real se escriben en `reports_real/`, que no se versiona, para no mezclarlos con 
 | `python -m heretics site` | Construye la web estática (`site/`) a partir de los resultados del modo activo |
 | `python scripts/build_powerbi.py` | Regenera el proyecto de Power BI (`powerbi/Heretics.pbip`) |
 
-Base de datos: SQLite por defecto (`data/heretics_demo.db`). Para PostgreSQL: `docker compose up -d` y
+Base de datos: SQLite por defecto (`data/heretics_real.db`; en modo demo, `data/heretics_demo.db`). Para PostgreSQL: `docker compose up -d` y
 `DATABASE_URL=postgresql+psycopg://heretics:heretics@localhost:5432/heretics` en `.env`
 (`pip install "psycopg[binary]"`). La automatización semanal está en [dags/heretics_weekly.py](dags/heretics_weekly.py)
 (Airflow, o cron / Programador de tareas, explicado en el propio fichero); en la nube la hace
@@ -118,7 +118,7 @@ src/heretics/             código reutilizable
   templates/              dashboards HTML y web del portfolio
   site.py                 web estática para GitHub Pages
 notebooks/                exploración paso a paso (usa el mismo código que el pipeline)
-reports/                  salidas demo: figuras, PDFs, dashboards, CSV para Power BI, RESULTADOS.md
+reports/                  salidas con datos reales: figuras, PDFs, dashboards, CSV para Power BI, RESULTADOS.md
 powerbi/                  proyecto de Power BI (PBIP), generado por scripts/build_powerbi.py
 docs/                     una página por proyecto: pregunta, datos, método, validación, limitaciones
 dags/                     DAG de Airflow para la actualización semanal (alternativa local al workflow)

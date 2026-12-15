@@ -1,7 +1,7 @@
 # Configuración común a los cuatro proyectos.
 # Cualquier valor se puede sobrescribir con variables de entorno (ver .env.example).
 
-mode: demo            # demo | real  (HERETICS_MODE)
+mode: real            # real | demo  (HERETICS_MODE; demo = datos sintéticos para tests y pruebas sin CSV)
 seed: 42              # semilla global: misma semilla => mismos resultados
 
 # ---------------------------------------------------------------------------

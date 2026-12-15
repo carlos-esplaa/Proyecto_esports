@@ -1,31 +1,44 @@
 # Resultados — Scouting de ERL
 
-> ⚠️ **Datos sintéticos de demostración.** Estas cifras salen del generador del repositorio y sirven para comprobar que el pipeline funciona de principio a fin; no describen jugadores ni equipos reales. Para resultados reales: `python run_all.py --mode real`.
 
-*Generado automáticamente por `python run_all.py` (modo `demo`).*
+*Generado automáticamente por `python run_all.py` (modo `real`).*
 
 ## Cobertura
 
-- Temporada analizada: **2026**; candidatos de ERL con ≥ 15 partidas: **200** (fiabilidad alta: 200, media: 0).
-- Referentes de LEC con muestra suficiente: **50**.
+- Temporada analizada: **2026**; candidatos de ERL con ≥ 15 partidas: **676** (fiabilidad alta: 416, media: 260).
+- Referentes de LEC con muestra suficiente: **58**.
 
 ## Ajuste por nivel de liga (cruces en EMEA Masters)
 
 | Liga | Fuerza (logit) | Partidas cruzadas | Coeficiente |
 |---|---|---|---|
-| LFL | -0.17 | 72 | 0.92 |
-| LVP SL | -0.47 | 72 | 0.77 |
-| NLC | -0.73 | 72 | 0.65 |
-| PRM | 0.00 | 72 | 1.00 |
+| AL | -1.15 | 211 | 0.48 |
+| EBL | -2.19 | 198 | 0.20 |
+| ESLOL | -2.47 | 74 | 0.15 |
+| GLL | -1.59 | 88 | 0.34 |
+| HLL | -1.99 | 184 | 0.24 |
+| HM | -2.12 | 224 | 0.21 |
+| LES | -0.66 | 312 | 0.68 |
+| LFL | -0.13 | 651 | 0.94 |
+| LIT | -1.79 | 208 | 0.29 |
+| LPLOL | -2.39 | 198 | 0.17 |
+| LVP SL | -1.15 | 88 | 0.48 |
+| NLC | -1.19 | 283 | 0.47 |
+| PGN | -1.35 | 29 | 0.41 |
+| PRM | -0.67 | 554 | 0.68 |
+| RL | -1.75 | 200 | 0.30 |
+| ROL | -2.06 | 122 | 0.23 |
+| TCL | -0.93 | 307 | 0.56 |
+| UL | -1.06 | 158 | 0.52 |
 
 ## Validación histórica
 
-- Casos ERL → LEC: **24**
-- Correlación de Spearman (score en ERL vs rendimiento en LEC): **0.42 [0.01, 0.78]**
-- Atajo 1, KDA en ERL: 0.31 [-0.14, 0.67]
-- Atajo 2, winrate del equipo en ERL: 0.48 [0.10, 0.78]
-- De los que estaban en la mitad alta del score, rindieron por encima de la mediana de LEC: **75%** (mitad baja: 17%)
-- AUC del score para distinguir a quien ascendió del resto de ERL ese año: 0.66
+- Casos ERL → LEC: **81**
+- Correlación de Spearman (score en ERL vs rendimiento en LEC): **0.46 [0.26, 0.62]**
+- Atajo 1, KDA en ERL: 0.07 [-0.16, 0.29]
+- Atajo 2, winrate del equipo en ERL: 0.07 [-0.15, 0.29]
+- De los que estaban en la mitad alta del score, rindieron por encima de la mediana de LEC: **54%** (mitad baja: 20%)
+- AUC del score para distinguir a quien ascendió del resto de ERL ese año: 0.73
 
 ![Validación](fig_validacion.png)
 
@@ -33,16 +46,16 @@
 
 | Jugador | Rol | Equipo | Liga | n | Score pct. |
 |---|---|---|---|---|---|
-| Zortor | bot | Scarlet Sharks | PRM | 36 | 100 |
-| Fivin | bot | Silver Rams | LVP SL | 39 | 98 |
-| Tavkelbo | jng | Solar Rams | LFL | 50 | 100 |
-| Zorzorbo | jng | Obsidian Ravens | PRM | 41 | 98 |
-| Renqu | mid | Thunder Wolves | NLC | 39 | 100 |
-| Nirvin | mid | Silver Lynx | LVP SL | 41 | 98 |
-| Kelquvex | sup | Frost Hornets Academy | LFL | 38 | 100 |
-| Renteltor | sup | Obsidian Ravens | PRM | 41 | 98 |
-| Pekash | top | Frost Panthers | LFL | 38 | 100 |
-| Zennir | top | Ember Ravens | LFL | 43 | 98 |
+| Looki | bot | Karmine Corp Blue | LFL | 38 | 100 |
+| Deadly | bot | Skillcamp | LFL | 39 | 99 |
+| Zicssi | jng | Solary | LFL | 55 | 100 |
+| Thayger | jng | Galions | LFL | 71 | 99 |
+| Sayn | mid | FN Esports | AL | 76 | 100 |
+| Mercy9 | mid | Team Heretics Academy | LES | 58 | 99 |
+| Piero | sup | Solary | LFL | 54 | 100 |
+| Batuuu | sup | Team Heretics Academy | LES | 58 | 99 |
+| Irrelevant | top | Berlin International Gaming | PRM | 81 | 100 |
+| Kozi | top | UCAM Esports | LES | 62 | 99 |
 
 ![Ranking](fig_ranking.png)
 

@@ -324,6 +324,9 @@ def run(settings: Settings | None = None) -> dict:
         ranked["impacts"].to_csv(out / "momentos_clave.csv", index=False, lineterminator="\n")
         ranked["objectives"].to_csv(out / "valor_objetivos.csv", lineterminator="\n")
         ranked["transfer"].to_csv(out / "transferencia_ranked_a_pro.csv", index=False, lineterminator="\n")
+    else:  # sin timelines de ranked: tabla vacía con cabecera para que Power BI actualice sin error
+        pd.DataFrame(columns=["evento", "fase", "n", "delta_pp", "mediana_pp"]).to_csv(
+            out / "momentos_clave.csv", index=False, lineterminator="\n")
 
     def tab_eval(df):
         d = df.copy()

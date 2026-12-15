@@ -71,9 +71,8 @@ jobs:
             python run_all.py --mode real || echo "::warning::Algún proyecto ha fallado con datos reales (ver log); se publica el resto"
             python -m heretics --mode real site
           else
-            echo "::warning::Sin datos reales (descarga bloqueada y sin caché): se publica la versión demo"
-            python run_all.py
-            python -m heretics --mode demo site
+            echo "::notice::Sin datos nuevos (la descarga está bloqueada y no hay caché): se publica la web con los resultados reales del repositorio"
+            python -m heretics --mode real site
           fi
 
       - uses: actions/upload-pages-artifact@v3

@@ -30,7 +30,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Salidas del modo real y web generada (se publican con GitHub Pages)
+# Salidas del modo demo (datos sintéticos, solo para tests) y web generada (se publica con GitHub Pages)
+reports_demo/
 reports_real/
 site/
 

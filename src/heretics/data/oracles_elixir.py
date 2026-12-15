@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import re
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -62,10 +63,22 @@ def download_year(year: int, file_id: str, out_dir: Path, timeout: int = 600) ->
     return dest
 
 
-def download(years: list[int], folder_id: str, out_dir: Path, force: bool = False) -> list[Path]:
-    """Descarga los años que falten. Devuelve los ficheros disponibles (descargados o ya presentes)."""
+def download(years: list[int], folder_id: str, out_dir: Path, force: bool = False,
+             refresh_days: float | None = None) -> list[Path]:
+    """Descarga los años que falten. Devuelve los ficheros disponibles (descargados o ya presentes).
+
+    Con refresh_days, el último año (temporada en curso, que Oracle's Elixir actualiza a diario) se vuelve a
+    descargar si el fichero local tiene más de esos días. Si la descarga falla se sigue con el que ya había.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
     have = {int(m.group(1)): p for p in out_dir.glob("*.csv") if (m := FILE_RE.search(p.name))}
     missing = [y for y in years if force or y not in have]
+    current = max(years) if years else None
+    if refresh_days is not None and current in have and current not in missing:
+        age_days = (time.time() - have[current].stat().st_mtime) / 86400
+        if age_days > refresh_days:
+            log.info("Actualizando %s (el fichero local tiene %.0f días)", current, age_days)
+            missing.append(current)
     errors = []
     if missing:
         try:

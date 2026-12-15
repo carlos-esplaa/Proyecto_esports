@@ -26,3 +26,13 @@ def test_run_all_demo_small(tmp_path):
               "draft/RESULTADOS.md", "draft/resumen_draft.md", "draft/dashboard.html",
               "winprob/RESULTADOS.md", "winprob/fig_calibracion.png", "winprob/que_minuto_decide.md"]:
         assert (rep / f).exists(), f
+
+    # Web estática a partir de esas salidas
+    r = subprocess.run([sys.executable, "-m", "heretics", "--mode", "demo", "site", "--out", str(tmp_path / "site")],
+                       cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", timeout=300)
+    assert r.returncode == 0, r.stderr[-3000:]
+    index = (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
+    for key in ("scouting", "rival", "draft", "winprob"):
+        assert f'id="{key}"' in index
+    assert not list((tmp_path / "site").rglob("*.md"))
+    assert (tmp_path / "site" / "draft" / "RESULTADOS.html").exists()

@@ -1,0 +1,22 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Candidatos", "CandidatoMetricas", "Similares", "RivalKPIs", "Campeones", "Sinergias", "ValorOro", "MomentosClave"]
+
+ref table Candidatos
+ref table CandidatoMetricas
+ref table Similares
+ref table RivalKPIs
+ref table Campeones
+ref table Sinergias
+ref table ValorOro
+ref table MomentosClave

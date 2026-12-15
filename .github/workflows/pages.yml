@@ -1,0 +1,89 @@
+# Actualización automática y web del portfolio (GitHub Pages)
+#
+# Dos veces por semana descarga los CSV de Oracle's Elixir (la temporada en curso se vuelve a bajar para tener
+# las partidas nuevas), ejecuta los cuatro proyectos con datos reales y publica la web.
+# Si Google Drive bloquea la descarga ("Quota exceeded") se usan los CSV de la ejecución anterior, guardados en
+# la caché de Actions; si todavía no hay ninguno, se publica la versión demo y se reintenta en la siguiente.
+#
+# Requisito (una sola vez): Settings → Pages → Source: "GitHub Actions".
+
+name: Web y actualización semanal
+
+on:
+  schedule:
+    - cron: "0 6 * * 1,4"        # lunes y jueves a las 06:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "config/**", "requirements.txt", ".github/workflows/pages.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Recuperar los CSV de la ejecución anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw/oracles_elixir
+          key: oe-${{ github.run_id }}
+          restore-keys: oe-
+
+      - name: Descargar y cargar datos reales
+        id: real
+        continue-on-error: true
+        run: python -m heretics --mode real ingest
+
+      - name: Guardar los CSV para la próxima ejecución
+        if: always() && hashFiles('data/raw/oracles_elixir/*.csv') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw/oracles_elixir
+          key: oe-${{ github.run_id }}
+
+      - name: Ejecutar los proyectos y construir la web
+        env:
+          REAL_OK: ${{ steps.real.outcome == 'success' }}
+        run: |
+          if [ "$REAL_OK" = "true" ]; then
+            echo "Datos reales disponibles"
+            python run_all.py --mode real || echo "::warning::Algún proyecto ha fallado con datos reales (ver log); se publica el resto"
+            python -m heretics --mode real site
+          else
+            echo "::warning::Sin datos reales (descarga bloqueada y sin caché): se publica la versión demo"
+            python run_all.py
+            python -m heretics --mode demo site
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

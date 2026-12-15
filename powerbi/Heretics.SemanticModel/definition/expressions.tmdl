@@ -1,0 +1,17 @@
+expression UrlDatos = "https://raw.githubusercontent.com/carlos-esplaa/Proyecto_esports/main/reports" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text, List = {"https://carlos-esplaa.github.io/Proyecto_esports", "https://raw.githubusercontent.com/carlos-esplaa/Proyecto_esports/main/reports"}, DefaultValue = "https://raw.githubusercontent.com/carlos-esplaa/Proyecto_esports/main/reports"]
+	lineageTag: d0263eb0-41bd-5631-943f-976ed7174abc
+
+	annotation PBI_ResultType = Text
+
+expression LeerCsv = ```
+		(ruta as text) as table =>
+		let
+		    Contenido = Csv.Document(Web.Contents(UrlDatos & "/" & ruta), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Cabeceras = Table.PromoteHeaders(Contenido, [PromoteAllScalars = true]),
+		    SinVacios = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue, Table.ColumnNames(Cabeceras))
+		in
+		    SinVacios
+		```
+	lineageTag: af624f37-824f-5516-a5a7-64a9d752d4b9
+
+	annotation PBI_ResultType = Function

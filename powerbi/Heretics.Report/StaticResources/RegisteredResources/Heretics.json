@@ -1,0 +1,36 @@
+{
+  "name": "Heretics",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#00B894",
+    "#9C9C9C",
+    "#6B4FD8",
+    "#D9A400",
+    "#E0457B",
+    "#2E8B57"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#0F2A4A",
+  "good": "#00B894",
+  "neutral": "#D9A400",
+  "bad": "#E0457B",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#666666"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 22,
+      "color": "#191919"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#191919"
+    }
+  }
+}

@@ -39,6 +39,7 @@ real_data:
   # Carpeta pública de Oracle's Elixir en Google Drive (oracleselixir.com/tools/downloads)
   gdrive_folder_id: 1gLSw0RLjBbtaNy0dgnGQDAZOHIgCe-HH
   include_draft_extra: true        # carga también ligas mayores no europeas (solo para draft)
+  refresh_days: 3                  # vuelve a descargar la temporada en curso si el CSV local es más antiguo
 
 # ---------------------------------------------------------------------------
 # Datos de demostración (modo demo): generador sintético con el esquema de OE

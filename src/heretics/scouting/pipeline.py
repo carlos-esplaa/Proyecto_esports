@@ -38,6 +38,9 @@ def build(settings: Settings) -> dict:
     cases = promotion_cases(seasons, min_games)
     val = validate(cases, seasons, min_games, settings.seed)
 
+    if not (seasons["level"] == "erl").any():
+        raise RuntimeError("No hay partidas de ligas ERL en los datos cargados (revisa leagues.erl en "
+                           "config/settings.yaml y los años de real_data.years).")
     year = int(seasons.loc[seasons["level"] == "erl", "year"].max())
     in_lec = set(seasons.loc[(seasons["level"] == "top") & (seasons["year"] == year), "playerid"])
     cand = seasons[(seasons["level"] == "erl") & (seasons["year"] == year) & (seasons["games"] >= min_games)

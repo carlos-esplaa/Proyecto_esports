@@ -1,0 +1,53 @@
+table MomentosClave
+	lineageTag: f69a9f44-1d1a-5423-9907-90df83647c0d
+
+	measure 'Cambio de probabilidad (pp)' = CALCULATE ( AVERAGE ( MomentosClave[Cambio medio (pp)] ), KEEPFILTERS ( MomentosClave[Fase] = "todas" ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 9c779c65-d44e-5c8f-8d6a-2f558d26fe7f
+
+	column Evento
+		dataType: string
+		lineageTag: 66e26c5a-52c0-5e4e-931a-b333b7d1ab6e
+		summarizeBy: none
+		sourceColumn: Evento
+
+		annotation SummarizationSetBy = User
+
+	column Fase
+		dataType: string
+		lineageTag: e2382f16-2d27-565c-815a-5bbb432ce017
+		summarizeBy: none
+		sourceColumn: Fase
+
+		annotation SummarizationSetBy = User
+
+	column 'Nº eventos'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2bd1c329-2098-5109-a743-64daab21765b
+		summarizeBy: none
+		sourceColumn: Nº eventos
+
+		annotation SummarizationSetBy = User
+
+	column 'Cambio medio (pp)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: e8d8362f-24bd-51e3-8e8c-55c7b6affa6b
+		summarizeBy: none
+		sourceColumn: Cambio medio (pp)
+
+		annotation SummarizationSetBy = User
+
+	partition MomentosClave = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("winprob/momentos_clave.csv"),
+				    Columnas = Table.SelectColumns(Origen, {"evento", "fase", "n", "delta_pp"}),
+				    Nombres = Table.RenameColumns(Columnas, {{"evento", "Evento"}, {"fase", "Fase"}, {"n", "Nº eventos"}, {"delta_pp", "Cambio medio (pp)"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"Evento", type text}, {"Fase", type text}, {"Nº eventos", Int64.Type}, {"Cambio medio (pp)", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Heretics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "354cf07e-3d26-516f-b024-8b92b5944e8c"
+  }
+}

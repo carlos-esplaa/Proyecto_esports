@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Heretics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "945a0f91-ecc6-5768-9d77-07ef1dd3372e"
+  }
+}

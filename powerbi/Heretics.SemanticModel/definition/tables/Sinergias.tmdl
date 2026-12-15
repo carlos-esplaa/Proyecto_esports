@@ -1,0 +1,70 @@
+table Sinergias
+	lineageTag: 6699a77e-bf56-5573-8f35-fa7f64d0df62
+
+	measure 'Sinergia (pp)' = 100 * AVERAGE ( Sinergias[Sinergia] )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 961050da-719b-531b-85fe-72d0171037b3
+
+	column Pareja
+		dataType: string
+		lineageTag: 739a3e77-9524-54da-bd66-ac27928cecae
+		summarizeBy: none
+		sourceColumn: Pareja
+
+		annotation SummarizationSetBy = User
+
+	column 'Campeón A'
+		dataType: string
+		lineageTag: fd82df95-835c-5449-8a4d-f1223e8fdfab
+		summarizeBy: none
+		sourceColumn: Campeón A
+
+		annotation SummarizationSetBy = User
+
+	column 'Campeón B'
+		dataType: string
+		lineageTag: cd032712-bcaf-5d63-b3df-44bad1a58c0f
+		summarizeBy: none
+		sourceColumn: Campeón B
+
+		annotation SummarizationSetBy = User
+
+	column 'Partidas juntos'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6c249c77-09c8-5e6e-aad2-76f16fe3fe8d
+		summarizeBy: none
+		sourceColumn: Partidas juntos
+
+		annotation SummarizationSetBy = User
+
+	column 'WR pareja'
+		dataType: double
+		formatString: 0%
+		lineageTag: 896ab997-4844-53ae-b6e1-8e6c8ed90bb7
+		summarizeBy: none
+		sourceColumn: WR pareja
+
+		annotation SummarizationSetBy = User
+
+	column Sinergia
+		dataType: double
+		formatString: 0.000
+		lineageTag: d789208f-dbe4-5c59-8084-44aa1ea9bc9a
+		summarizeBy: none
+		sourceColumn: Sinergia
+
+		annotation SummarizationSetBy = User
+
+	partition Sinergias = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("draft/sinergias.csv"),
+				    Columnas = Table.SelectColumns(Origen, {"pair", "champ_a", "champ_b", "n", "winrate", "synergy"}),
+				    Nombres = Table.RenameColumns(Columnas, {{"pair", "Pareja"}, {"champ_a", "Campeón A"}, {"champ_b", "Campeón B"}, {"n", "Partidas juntos"}, {"winrate", "WR pareja"}, {"synergy", "Sinergia"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"Pareja", type text}, {"Campeón A", type text}, {"Campeón B", type text}, {"Partidas juntos", Int64.Type}, {"WR pareja", type number}, {"Sinergia", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

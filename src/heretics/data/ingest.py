@@ -56,7 +56,8 @@ def ensure_source_files(settings: Settings, force: bool = False) -> list[Path]:
                                ranked_matches=int(settings["demo"]["ranked_matches"]))
         return expected
     years = list(settings["real_data"]["years"])
-    files = download(years, settings["real_data"]["gdrive_folder_id"], OE_DIR, force=force)
+    files = download(years, settings["real_data"]["gdrive_folder_id"], OE_DIR, force=force,
+                     refresh_days=settings["real_data"].get("refresh_days"))
     if not files:
         raise FileNotFoundError(
             "No hay CSV de Oracle's Elixir en data/raw/oracles_elixir/. Descárgalos de "

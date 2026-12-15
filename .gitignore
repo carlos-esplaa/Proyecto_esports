@@ -29,3 +29,11 @@ models/
 Thumbs.db
 .vscode/
 .idea/
+
+# Salidas del modo real y web generada (se publican con GitHub Pages)
+reports_real/
+site/
+
+# Power BI Desktop: ajustes locales y caché de datos
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

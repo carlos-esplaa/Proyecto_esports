@@ -1,0 +1,7 @@
+relationship 9224620d-0aa7-5090-a1e3-898acbd82bb1
+	fromColumn: CandidatoMetricas.'ID jugador'
+	toColumn: Candidatos.'ID jugador'
+
+relationship 0b49c2ac-8fb1-517f-8f94-b11dbc794c8d
+	fromColumn: Similares.'ID jugador'
+	toColumn: Candidatos.'ID jugador'

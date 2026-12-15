@@ -7,3 +7,5 @@
 *.db binary
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+# Power BI Desktop escribe estos ficheros con CRLF: se mantienen así
+powerbi/** text eol=crlf

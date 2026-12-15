@@ -10,6 +10,11 @@
 > Con los datos reales basta con `python run_all.py --mode real` ([cómo conseguirlos](data/README.md)): el
 > código es el mismo y se ha probado de extremo a extremo con CSV reales de Oracle's Elixir.
 
+**Web del portfolio:** [carlos-esplaa.github.io/Proyecto_esports](https://carlos-esplaa.github.io/Proyecto_esports).
+Un workflow de GitHub Actions la regenera dos veces por semana con los datos de Oracle's Elixir más recientes
+(si la descarga falla, mantiene los últimos datos que consiguió). **Power BI:** [powerbi/Heretics.pbip](powerbi/README.md),
+con ficha de jugador, informe de rival, draft y probabilidad de victoria.
+
 ## Los proyectos
 
 | # | Proyecto | Pregunta del staff | Entregables | Detalle |
@@ -37,7 +42,8 @@ pip install -r requirements.txt
 python run_all.py                 # genera los datos demo, los carga en SQL y corre los 4 proyectos
 ```
 
-Los resultados quedan en `reports/<proyecto>/` (cada carpeta tiene un `RESULTADOS.md` autogenerado).
+Los resultados quedan en `reports/<proyecto>/` (cada carpeta tiene un `RESULTADOS.md` autogenerado). En modo
+real se escriben en `reports_real/`, que no se versiona, para no mezclarlos con los de demostración.
 
 | Comando | Qué hace |
 |---|---|
@@ -48,11 +54,14 @@ Los resultados quedan en `reports/<proyecto>/` (cada carpeta tiene un `RESULTADO
 | `python -m heretics leaguepedia` | Completa la lista corta del scouting con fichas de Leaguepedia (país, edad, fichajes) |
 | `python -m pytest -q` | Tests (incluida una ejecución completa con datos demo) |
 | `python scripts/build_notebooks.py --execute` | Regenera y ejecuta los notebooks de exploración |
+| `python -m heretics site` | Construye la web estática (`site/`) a partir de los resultados del modo activo |
+| `python scripts/build_powerbi.py` | Regenera el proyecto de Power BI (`powerbi/Heretics.pbip`) |
 
 Base de datos: SQLite por defecto (`data/heretics_demo.db`). Para PostgreSQL: `docker compose up -d` y
 `DATABASE_URL=postgresql+psycopg://heretics:heretics@localhost:5432/heretics` en `.env`
 (`pip install "psycopg[binary]"`). La automatización semanal está en [dags/heretics_weekly.py](dags/heretics_weekly.py)
-(Airflow, o cron / Programador de tareas, explicado en el propio fichero).
+(Airflow, o cron / Programador de tareas, explicado en el propio fichero); en la nube la hace
+[.github/workflows/pages.yml](.github/workflows/pages.yml).
 
 ## Estructura
 
@@ -64,11 +73,13 @@ src/heretics/             código reutilizable
   data/                   descarga OE, generador demo, limpieza, ingesta, API de Riot, Leaguepedia
   common/                 Elo, estadística (Wilson, suavizado, bootstrap), gráficos, informes
   scouting/ rival/ draft/ winprob/   un módulo por proyecto (métricas, modelos, salidas)
-  templates/              dashboards HTML
+  templates/              dashboards HTML y web del portfolio
+  site.py                 web estática para GitHub Pages
 notebooks/                exploración paso a paso (usa el mismo código que el pipeline)
-reports/                  salidas: figuras, PDFs, dashboards, CSV para Power BI, RESULTADOS.md
+reports/                  salidas demo: figuras, PDFs, dashboards, CSV para Power BI, RESULTADOS.md
+powerbi/                  proyecto de Power BI (PBIP), generado por scripts/build_powerbi.py
 docs/                     una página por proyecto: pregunta, datos, método, validación, limitaciones
-dags/                     DAG de Airflow para la actualización semanal
+dags/                     DAG de Airflow para la actualización semanal (alternativa local al workflow)
 tests/                    tests unitarios y de extremo a extremo
 ```
 

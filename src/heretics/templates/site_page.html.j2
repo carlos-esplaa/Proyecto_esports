@@ -1,0 +1,13 @@
+{% extends "site_base.html.j2" %}
+{% block style %}
+article { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 8px 26px 18px; }
+article h1 { font-size: 24px; margin: 16px 0 10px; }
+article h2 { font-size: 19px; margin: 26px 0 8px; }
+article h3 { font-size: 16px; margin: 20px 0 6px; }
+{% endblock %}
+{% block content %}
+<div class="top"><a href="{{ home }}">← Portfolio de análisis de LoL competitivo</a><a href="{{ repo }}">Código</a></div>
+<article>
+{{ body | safe }}
+</article>
+{% endblock %}

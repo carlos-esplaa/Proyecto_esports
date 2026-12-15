@@ -1,0 +1,57 @@
+table ValorOro
+	lineageTag: c0cb4855-2ee5-525f-b1c7-80ebfdbe41d8
+
+	measure 'Probabilidad media' = AVERAGE ( ValorOro[Probabilidad de victoria] )
+		formatString: 0%
+		lineageTag: 4eecda94-6e23-5b49-b19d-cca5678c9a66
+
+	column Minuto
+		dataType: int64
+		formatString: 0
+		lineageTag: e217ddc3-b126-5f44-be2f-4042335c7d4a
+		summarizeBy: none
+		sourceColumn: Minuto
+
+		annotation SummarizationSetBy = User
+
+	column 'Ventaja de oro'
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: d8e51068-047e-5eae-91c2-c015e6eb76ef
+		summarizeBy: none
+		sourceColumn: Ventaja de oro
+
+		annotation SummarizationSetBy = User
+
+	column 'Probabilidad de victoria'
+		dataType: double
+		formatString: 0%
+		lineageTag: 7aeb38b4-dd75-5d2f-945b-d523e46716a7
+		summarizeBy: none
+		sourceColumn: Probabilidad de victoria
+
+		annotation SummarizationSetBy = User
+
+	column Ventaja
+		dataType: string
+		lineageTag: 391c44eb-e515-5f41-9707-a80e1ceb5ace
+		summarizeBy: none
+		sourceColumn: Ventaja
+		sortByColumn: 'Ventaja de oro'
+
+		annotation SummarizationSetBy = User
+
+	partition ValorOro = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("winprob/valor_oro.csv"),
+				    Columnas = Table.SelectColumns(Origen, {"minuto", "ventaja_oro", "p_victoria"}),
+				    Nombres = Table.RenameColumns(Columnas, {{"minuto", "Minuto"}, {"ventaja_oro", "Ventaja de oro"}, {"p_victoria", "Probabilidad de victoria"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"Minuto", Int64.Type}, {"Ventaja de oro", Int64.Type}, {"Probabilidad de victoria", type number}}, "en-US"),
+				    Etiqueta = Table.AddColumn(Tipos, "Ventaja", each "+" & Number.ToText([Ventaja de oro], "#,0", "es-ES") & " de oro", type text)
+				in
+				    Etiqueta
+
+	annotation PBI_ResultType = Table

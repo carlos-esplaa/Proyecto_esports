@@ -36,7 +36,9 @@ def promotion_cases(seasons: pd.DataFrame, min_erl_games: int, min_lec_games: in
             "pre_wr_pct": pre["pre_wr_pct"], "lec_year": int(y), "lec_team": post["teamname"],
             "lec_games": int(post["games"]), "lec_composite": post["composite"], "lec_pct": post["lec_pct"],
         })
-    return pd.DataFrame(rows)
+    cols = ["playerid", "playername", "position", "erl_year", "erl_league", "erl_games", "pre_score", "pre_pct",
+            "pre_kda_pct", "pre_wr_pct", "lec_year", "lec_team", "lec_games", "lec_composite", "lec_pct"]
+    return pd.DataFrame(rows, columns=cols)  # con columnas aunque no haya casos (p. ej. una sola temporada)
 
 
 def validate(cases: pd.DataFrame, seasons: pd.DataFrame, min_erl_games: int, seed: int = 42) -> dict:

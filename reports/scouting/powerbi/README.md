@@ -1,5 +1,8 @@
 # Ficha de jugador en Power BI
 
+> El informe ya está montado en [powerbi/Heretics.pbip](../../../powerbi/README.md). Esta guía explica las
+> tablas por si quieres construir tu propia versión.
+
 Estas tablas se regeneran con `python -m heretics scouting`. Para montar el dashboard:
 *Obtener datos → Texto/CSV* con cada fichero (o *Carpeta* apuntando a esta carpeta).
 

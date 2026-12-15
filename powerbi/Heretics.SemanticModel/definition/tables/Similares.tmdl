@@ -1,0 +1,62 @@
+table Similares
+	lineageTag: 45d18a4c-158b-5c3e-b007-1716ed136a8c
+
+	measure 'Similitud media' = AVERAGE ( Similares[Similitud] )
+		formatString: 0.00
+		lineageTag: caaefd9d-9568-5083-9c22-ed4af5813ee0
+
+	column 'ID jugador'
+		dataType: string
+		isHidden
+		lineageTag: f42651ed-a22e-5f87-a787-fa88b3934a52
+		summarizeBy: none
+		sourceColumn: ID jugador
+
+		annotation SummarizationSetBy = User
+
+	column Puesto
+		dataType: int64
+		formatString: 0
+		lineageTag: 912d5920-bd27-5e6b-acfd-691ca7423c84
+		summarizeBy: none
+		sourceColumn: Puesto
+
+		annotation SummarizationSetBy = User
+
+	column 'Jugador LEC'
+		dataType: string
+		lineageTag: a5f4dd33-661f-591c-b7c9-7457ca2b5889
+		summarizeBy: none
+		sourceColumn: Jugador LEC
+
+		annotation SummarizationSetBy = User
+
+	column 'Equipo LEC'
+		dataType: string
+		lineageTag: 9a1759eb-3bad-5327-900e-a4a4d908d945
+		summarizeBy: none
+		sourceColumn: Equipo LEC
+
+		annotation SummarizationSetBy = User
+
+	column Similitud
+		dataType: double
+		formatString: 0.00
+		lineageTag: a1fea9bc-0a87-5752-9197-f53bf67a5686
+		summarizeBy: none
+		sourceColumn: Similitud
+
+		annotation SummarizationSetBy = User
+
+	partition Similares = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("scouting/powerbi/similar_lec_players.csv"),
+				    Columnas = Table.SelectColumns(Origen, {"playerid", "rank", "ref_playername", "ref_teamname", "similarity"}),
+				    Nombres = Table.RenameColumns(Columnas, {{"playerid", "ID jugador"}, {"rank", "Puesto"}, {"ref_playername", "Jugador LEC"}, {"ref_teamname", "Equipo LEC"}, {"similarity", "Similitud"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"ID jugador", type text}, {"Jugador LEC", type text}, {"Equipo LEC", type text}, {"Puesto", Int64.Type}, {"Similitud", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

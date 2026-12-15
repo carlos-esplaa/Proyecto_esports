@@ -1,0 +1,59 @@
+{% extends "site_base.html.j2" %}
+{% block style %}
+h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; }
+.lead { font-size: 17px; color: var(--text-secondary); max-width: 860px; margin: 0 0 18px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.toc a { text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-1); font-size: 13.5px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
+  margin: 0 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 860px) { .card { grid-template-columns: 1fr; } }
+.card h2 { font-size: 20px; margin: 0 0 4px; }
+.card .num { color: var(--text-secondary); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.card .q { color: var(--text-secondary); margin: 0 0 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.kpi { background: var(--accent-bg); border-radius: 8px; padding: 9px 12px; }
+.kpi .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: 12px; color: var(--text-secondary); line-height: 1.35; }
+.hl { font-size: 14px; margin: 0 0 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; margin: 0; padding: 0; list-style: none; }
+details { margin-top: 10px; font-size: 13.5px; }
+details ul { columns: 2; margin: 6px 0 0; padding-left: 18px; }
+{% endblock %}
+{% block content %}
+<div class="top"><span>Análisis de datos para un staff de League of Legends</span><a href="{{ repo }}">Código en GitHub</a></div>
+<h1>Portfolio de análisis de LoL competitivo</h1>
+<p class="lead">Cuatro análisis sobre una misma base SQL de partidas profesionales: a quién seguir en las ERL, qué hará el
+próximo rival, qué picks funcionan de verdad y en qué minuto se decide una partida. Cada uno se valida contra lo que pasó
+después, y esta web se regenera sola cada semana.</p>
+{% if demo %}
+<div class="banner demo"><b>Datos sintéticos de demostración.</b> Esta versión se ha generado sin datos reales (jugadores y
+equipos ficticios con el esquema de Oracle's Elixir). En cuanto los datos reales estén disponibles, la actualización
+automática los sustituye.</div>
+{% else %}
+<div class="banner real"><b>Datos reales de Oracle's Elixir</b>{% if data.games %}: {{ "{:,}".format(data.games).replace(",", ".") }}
+partidas de {{ data.leagues }} ligas, del {{ data.first }} al {{ data.last }}{% endif %}. Actualizado el {{ built }}.</div>
+{% endif %}
+<nav class="toc">{% for c in cards %}<a href="#{{ c.key }}">{{ c.n }} · {{ c.title }}</a>{% endfor %}</nav>
+
+{% for c in cards %}
+<section class="card" id="{{ c.key }}">
+  <div>
+    <div class="num">PROYECTO {{ c.n }}</div>
+    <h2>{{ c.title }}</h2>
+    <p class="q">{{ c.question }}</p>
+    <div class="kpis">
+      {% for k in c.kpis %}<div class="kpi"><div class="v">{{ k.v }}</div><div class="l">{{ k.l }}</div></div>{% endfor %}
+    </div>
+    {% if c.highlight %}<p class="hl">{{ c.highlight }}</p>{% endif %}
+    <ul class="links">{% for label, href in c.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+    {% if c.files %}<details><summary>Informes de todos los rivales ({{ c.files | length }})</summary>
+      <ul>{% for label, href in c.files %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul></details>{% endif %}
+  </div>
+  <div><a href="{{ c.img }}"><img src="{{ c.img }}" alt="{{ c.title }}" loading="lazy"></a></div>
+</section>
+{% endfor %}
+
+<p style="font-size:14px">Base común: <a href="base_comun/cobertura_ligas.csv">cobertura por liga y año</a> ·
+<a href="{{ repo }}/blob/main/data/schema.sql">esquema SQL</a> ·
+<a href="{{ repo }}/blob/main/docs/0_base_comun.md">ingesta y limpieza de nombres</a>.</p>
+{% endblock %}

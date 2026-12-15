@@ -16,6 +16,7 @@ import logging
 import sys
 import time
 import warnings
+from pathlib import Path
 
 from .config import LEAGUEPEDIA_DIR, RIOT_DIR, get_settings, set_mode
 
@@ -54,14 +55,21 @@ def cmd_winprob(settings, args):
 
 
 def cmd_all(settings, args):
-    out = {}
-    for name, fn in (("base_comun", cmd_ingest), ("scouting", cmd_scouting), ("rival", cmd_rival),
-                     ("draft", cmd_draft), ("winprob", cmd_winprob)):
+    """Base común y después cada proyecto; si uno falla se sigue con los demás y se informa al final."""
+    log.info("=== base_comun ===")
+    out = {"base_comun": cmd_ingest(settings, args)}
+    for name, fn in (("scouting", cmd_scouting), ("rival", cmd_rival), ("draft", cmd_draft),
+                     ("winprob", cmd_winprob)):
         t = time.time()
         log.info("=== %s ===", name)
-        out[name] = fn(settings, args)
-        log.info("%s listo en %.0f s", name, time.time() - t)
-    return {k: (v if k == "base_comun" else "ok") for k, v in out.items()}
+        try:
+            fn(settings, args)
+            out[name] = "ok"
+            log.info("%s listo en %.0f s", name, time.time() - t)
+        except Exception as exc:  # noqa: BLE001 - un proyecto roto no debe impedir los demás
+            log.exception("%s ha fallado", name)
+            out[name] = f"error: {exc}"
+    return out
 
 
 def cmd_draft_recommend(settings, args):
@@ -122,6 +130,12 @@ def cmd_schema(settings, args):
     return {"schema": str(DATA_DIR / "schema.sql")}
 
 
+def cmd_site(settings, args):
+    from . import site
+
+    return site.run(settings, Path(args.out) if args.out else site.SITE_DIR)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="heretics", description="Portfolio de análisis de LoL competitivo")
     p.add_argument("--mode", choices=["demo", "real"], help="demo (datos sintéticos) o real (Oracle's Elixir)")
@@ -161,6 +175,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("schema", help="escribe data/schema.sql")
     s.add_argument("--dialect", default="postgresql", choices=["postgresql", "mysql", "sqlite"])
     s.set_defaults(fn=cmd_schema)
+    s = sub.add_parser("site", help="web estática con todas las salidas (site/, para GitHub Pages)")
+    s.add_argument("--out", help="carpeta de salida (por defecto site/)")
+    s.set_defaults(fn=cmd_site)
     return p
 
 
@@ -179,4 +196,6 @@ def main(argv: list[str] | None = None) -> int:
     log.info("Modo: %s · base de datos: %s", settings.mode, settings.database_url.split("@")[-1])
     result = args.fn(settings, args)
     print(json.dumps(result, indent=2, ensure_ascii=False, default=str))
-    return 0
+    failed = [k for k, v in result.items() if isinstance(v, str) and v.startswith("error")] \
+        if isinstance(result, dict) else []
+    return 1 if failed else 0

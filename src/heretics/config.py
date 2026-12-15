@@ -61,9 +61,15 @@ class Settings:
     def is_demo(self) -> bool:
         return self.mode == "demo"
 
+    @property
+    def reports_root(self) -> Path:
+        """reports/ guarda los resultados demo (versionados); el modo real escribe en reports_real/ (ignorado por git)."""
+        if self.raw.get("reports_dir"):
+            return ROOT / self.raw["reports_dir"]
+        return REPORTS_DIR if self.is_demo else ROOT / "reports_real"
+
     def reports_dir(self, project: str) -> Path:
-        base = ROOT / self.raw["reports_dir"] if self.raw.get("reports_dir") else REPORTS_DIR
-        path = base / project
+        path = self.reports_root / project
         path.mkdir(parents=True, exist_ok=True)
         return path
 

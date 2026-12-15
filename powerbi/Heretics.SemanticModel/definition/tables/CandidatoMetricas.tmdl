@@ -1,0 +1,57 @@
+table CandidatoMetricas
+	lineageTag: 3f8ba941-ee49-50a5-9075-aebf56ee7475
+
+	measure 'Percentil medio' = AVERAGE ( CandidatoMetricas[Percentil] )
+		formatString: 0
+		lineageTag: 47a58bdc-320b-5d12-882d-847ad3f0dbe1
+
+	column 'ID jugador'
+		dataType: string
+		isHidden
+		lineageTag: 665037e7-f7cf-5eed-8e49-52f6510f7943
+		summarizeBy: none
+		sourceColumn: ID jugador
+
+		annotation SummarizationSetBy = User
+
+	column clave
+		dataType: string
+		isHidden
+		lineageTag: a13ef8c6-8d9b-56a8-8c8c-b3003861e68a
+		summarizeBy: none
+		sourceColumn: clave
+
+		annotation SummarizationSetBy = User
+
+	column 'Métrica'
+		dataType: string
+		lineageTag: a2d8204b-4a22-520f-8c20-e275e4035fe4
+		summarizeBy: none
+		sourceColumn: Métrica
+
+		annotation SummarizationSetBy = User
+
+	column Percentil
+		dataType: double
+		formatString: 0
+		lineageTag: f82b2347-45c9-5a11-b9bf-c699465c0f88
+		summarizeBy: none
+		sourceColumn: Percentil
+
+		annotation SummarizationSetBy = User
+
+	partition CandidatoMetricas = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("scouting/powerbi/ranking_candidates.csv"),
+				    Columnas = List.Select(Table.ColumnNames(Origen), each Text.StartsWith(_, "pct_")),
+				    Largo = Table.UnpivotOtherColumns(Table.SelectColumns(Origen, {"playerid"} & Columnas), {"playerid"}, "clave", "Percentil"),
+				    Clave = Table.TransformColumns(Largo, {{"clave", each Text.AfterDelimiter(_, "pct_"), type text}}),
+				    Etiqueta = Table.AddColumn(Clave, "Métrica", each Record.FieldOrDefault([csdiffat15 = "Dif. CS @15", golddiffat15 = "Dif. oro @15", xpdiffat15 = "Dif. XP @15", dpm = "Daño/min", damageshare = "% daño del equipo", kp = "Participación en kills", deaths = "Muertes (menos es mejor)", vspm = "Visión/min", wcpm = "Guardianes limpiados/min", earnedgoldshare = "% oro del equipo", dtpm_share = "% daño recibido", early_involvement = "K+A antes del 15", cspm = "CS/min", kda = "KDA"], [clave], [clave]), type text),
+				    Nombres = Table.RenameColumns(Etiqueta, {{"playerid", "ID jugador"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"ID jugador", type text}, {"Percentil", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table

@@ -35,6 +35,11 @@ pide confirmación para ficheros grandes; en ese caso el programa se detiene con
    (p. ej. `data/raw/oracles_elixir/2025_LoL_esports_match_data_from_OraclesElixir.csv`).
 4. Volver a lanzar `python run_all.py --mode real`. La ingesta solo carga los ficheros nuevos o modificados.
 
+Los resultados del modo real se escriben en `reports_real/` (fuera de git). La temporada en curso se vuelve a
+descargar si el CSV local tiene más de `real_data.refresh_days` días. En GitHub Actions
+([pages.yml](../.github/workflows/pages.yml)) los CSV se guardan en la caché entre ejecuciones, así que basta con
+que una descarga salga bien para que la web tenga datos reales.
+
 ## API de Riot Games (versión 2 de probabilidad de victoria)
 
 - Portal: [developer.riotgames.com](https://developer.riotgames.com). Hace falta una clave (la de desarrollo

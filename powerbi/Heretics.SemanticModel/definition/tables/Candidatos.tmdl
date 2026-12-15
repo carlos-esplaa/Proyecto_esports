@@ -1,0 +1,129 @@
+table Candidatos
+	lineageTag: b2dcfff3-8750-5640-87f9-8cc633b78816
+
+	measure 'Jugador seleccionado' = SELECTEDVALUE ( Candidatos[Jugador], "Selecciona un jugador en el ranking" )
+		lineageTag: 4817a6ab-9250-53c9-b29a-fb2e07695bcd
+
+	measure 'Estilo seleccionado' = SELECTEDVALUE ( Candidatos[Estilo], " " )
+		lineageTag: b9a8297e-376c-5ee8-87f5-e5122ba961ae
+
+	measure 'Nº partidas' = IF ( HASONEVALUE ( Candidatos[ID jugador] ), SUM ( Candidatos[Partidas] ) )
+		formatString: #,0
+		lineageTag: 78e1a8cf-3201-53e1-a467-1850847cede1
+
+	measure 'Percentil del jugador' = IF ( HASONEVALUE ( Candidatos[ID jugador] ), AVERAGE ( Candidatos[Percentil score] ) )
+		formatString: 0
+		lineageTag: f514b935-22c1-50c3-aff1-a6c94389afbc
+
+	measure 'Fiabilidad del dato' = SELECTEDVALUE ( Candidatos[Fiabilidad], "–" )
+		lineageTag: ca20b3c4-0f25-562f-bfc3-37006ba1c6c1
+
+	measure 'Nº candidatos' = COUNTROWS ( Candidatos )
+		formatString: #,0
+		lineageTag: cbe55e25-2c87-5c9b-8861-2f5d5bda04e9
+
+	column 'ID jugador'
+		dataType: string
+		isHidden
+		lineageTag: 79bbae20-f291-5757-bddc-e9c16cef7e3f
+		summarizeBy: none
+		sourceColumn: ID jugador
+
+		annotation SummarizationSetBy = User
+
+	column Jugador
+		dataType: string
+		lineageTag: 0b4c9c76-aef6-55aa-af81-009ab8ecd7ba
+		summarizeBy: none
+		sourceColumn: Jugador
+
+		annotation SummarizationSetBy = User
+
+	column Equipo
+		dataType: string
+		lineageTag: 2306e21a-ba86-598c-9933-aab78dc1e81d
+		summarizeBy: none
+		sourceColumn: Equipo
+
+		annotation SummarizationSetBy = User
+
+	column Liga
+		dataType: string
+		lineageTag: faa1bca4-051f-56ad-8b98-95500e66ea10
+		summarizeBy: none
+		sourceColumn: Liga
+
+		annotation SummarizationSetBy = User
+
+	column Rol
+		dataType: string
+		lineageTag: ee43edb4-1b76-5281-8dc0-64532d9885e8
+		summarizeBy: none
+		sourceColumn: Rol
+
+		annotation SummarizationSetBy = User
+
+	column Partidas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 232e2705-bd18-5b63-a830-109a4fbfc559
+		summarizeBy: none
+		sourceColumn: Partidas
+
+		annotation SummarizationSetBy = User
+
+	column Fiabilidad
+		dataType: string
+		lineageTag: b76ab399-76d0-57d6-a6bb-a6857a9dab97
+		summarizeBy: none
+		sourceColumn: Fiabilidad
+
+		annotation SummarizationSetBy = User
+
+	column Score
+		dataType: double
+		formatString: 0.00
+		lineageTag: 103682e2-e3b4-5f60-8ecd-a432bf89e357
+		summarizeBy: none
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = User
+
+	column 'Percentil score'
+		dataType: double
+		formatString: 0
+		lineageTag: 4b1358bb-9770-5e0b-acf1-a622a3658c8e
+		summarizeBy: none
+		sourceColumn: Percentil score
+
+		annotation SummarizationSetBy = User
+
+	column Estilo
+		dataType: string
+		lineageTag: 67e667b8-d070-5ce6-a837-3a0b3bc84812
+		summarizeBy: none
+		sourceColumn: Estilo
+
+		annotation SummarizationSetBy = User
+
+	column 'Lista corta'
+		dataType: boolean
+		lineageTag: 3b50595b-ad18-51f7-ba08-85dad4172777
+		summarizeBy: none
+		sourceColumn: Lista corta
+
+		annotation SummarizationSetBy = User
+
+	partition Candidatos = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("scouting/powerbi/ranking_candidates.csv"),
+				    Columnas = Table.SelectColumns(Origen, {"playerid", "playername", "teamname", "league", "position", "games", "reliability", "score", "score_pct", "style", "shortlist"}),
+				    Nombres = Table.RenameColumns(Columnas, {{"playerid", "ID jugador"}, {"playername", "Jugador"}, {"teamname", "Equipo"}, {"league", "Liga"}, {"position", "Rol"}, {"games", "Partidas"}, {"reliability", "Fiabilidad"}, {"score", "Score"}, {"score_pct", "Percentil score"}, {"style", "Estilo"}, {"shortlist", "Lista corta"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"ID jugador", type text}, {"Jugador", type text}, {"Equipo", type text}, {"Liga", type text}, {"Rol", type text}, {"Fiabilidad", type text}, {"Estilo", type text}, {"Partidas", Int64.Type}, {"Score", type number}, {"Percentil score", type number}, {"Lista corta", type logical}}, "en-US"),
+				    Roles = Table.TransformColumns(Tipos, {{"Rol", each Record.FieldOrDefault([top = "Top", jng = "Jungla", mid = "Mid", bot = "ADC", sup = "Soporte"], _, _), type text}})
+				in
+				    Roles
+
+	annotation PBI_ResultType = Table

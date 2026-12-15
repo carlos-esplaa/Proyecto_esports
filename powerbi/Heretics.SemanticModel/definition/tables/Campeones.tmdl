@@ -1,0 +1,137 @@
+table Campeones
+	lineageTag: 68cbe260-f038-5a92-89c1-1b5497f7fb8f
+
+	measure 'Partidas en la ventana' = MAX ( Campeones[Partidas en ventana] )
+		formatString: #,0
+		lineageTag: 2625c567-ed52-51f7-ae76-56298383634b
+
+	measure 'Campeones con muestra' = CALCULATE ( COUNTROWS ( Campeones ), Campeones[Muestra suficiente] = TRUE () )
+		formatString: #,0
+		lineageTag: 63a9888a-b870-5423-a7fc-42032fb60a80
+
+	measure 'Efecto del nivel (pp)' = 100 * CALCULATE ( AVERAGE ( Campeones[Efecto del nivel] ), KEEPFILTERS ( Campeones[Muestra suficiente] = TRUE () ) )
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 58fe509c-dd09-531a-a594-c46f7db9ca58
+
+	measure 'Color efecto del nivel' = IF ( [Efecto del nivel (pp)] >= 0, "#F47230", "#257DE0" )
+		displayFolder: Formato condicional
+		lineageTag: 08fbc439-721b-596d-92ba-d89c8ab19887
+
+	column 'Campeón'
+		dataType: string
+		lineageTag: 633dd569-1c08-51fa-a464-057409be3dd6
+		summarizeBy: none
+		sourceColumn: Campeón
+
+		annotation SummarizationSetBy = User
+
+	column 'Rol principal'
+		dataType: string
+		lineageTag: a2e0d33f-c946-5ce0-9c5d-b365d3f14bab
+		summarizeBy: none
+		sourceColumn: Rol principal
+
+		annotation SummarizationSetBy = User
+
+	column Picks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 520d5d4f-cb31-5d80-aece-3c9f5fd6ef35
+		summarizeBy: none
+		sourceColumn: Picks
+
+		annotation SummarizationSetBy = User
+
+	column Bans
+		dataType: int64
+		formatString: #,0
+		lineageTag: b8284fa0-018c-5622-beee-d7e107b18cec
+		summarizeBy: none
+		sourceColumn: Bans
+
+		annotation SummarizationSetBy = User
+
+	column 'Partidas en ventana'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 340ea3a2-faca-5d30-b62a-1c11a26bcefd
+		summarizeBy: none
+		sourceColumn: Partidas en ventana
+
+		annotation SummarizationSetBy = User
+
+	column Presencia
+		dataType: double
+		formatString: 0%
+		lineageTag: 4441ddf9-20fe-570b-9d35-e36945a6bf13
+		summarizeBy: none
+		sourceColumn: Presencia
+
+		annotation SummarizationSetBy = User
+
+	column 'WR bruto'
+		dataType: double
+		formatString: 0%
+		lineageTag: b109ed33-6c9d-53e7-af9e-92f02d689d47
+		summarizeBy: none
+		sourceColumn: WR bruto
+
+		annotation SummarizationSetBy = User
+
+	column 'WR bruto suavizado'
+		dataType: double
+		formatString: 0%
+		lineageTag: 5593e696-b56f-5738-aa53-e5eec2ca22e1
+		summarizeBy: none
+		sourceColumn: WR bruto suavizado
+
+		annotation SummarizationSetBy = User
+
+	column 'WR ajustado'
+		dataType: double
+		formatString: 0%
+		lineageTag: 582e5ce4-3cce-5024-bedf-db814c4a4776
+		summarizeBy: none
+		sourceColumn: WR ajustado
+
+		annotation SummarizationSetBy = User
+
+	column 'Efecto del nivel'
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 9688931d-e1a8-5370-ae49-3630d5899f35
+		summarizeBy: none
+		sourceColumn: Efecto del nivel
+
+		annotation SummarizationSetBy = User
+
+	column 'Elo medio de quien lo elige'
+		dataType: double
+		formatString: #,0
+		lineageTag: b2a29c6c-268e-502d-8d05-f8ec6f9e6e79
+		summarizeBy: none
+		sourceColumn: Elo medio de quien lo elige
+
+		annotation SummarizationSetBy = User
+
+	column 'Muestra suficiente'
+		dataType: boolean
+		lineageTag: d358c472-7112-5499-902e-2a67a93c32c3
+		summarizeBy: none
+		sourceColumn: Muestra suficiente
+
+		annotation SummarizationSetBy = User
+
+	partition Campeones = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("draft/campeones_meta_actual.csv"),
+				    Columnas = Table.SelectColumns(Origen, {"champion", "main_position", "picks", "bans", "n_games", "presence", "winrate", "wr_shrunk", "adj_wr", "level_effect", "elo_pickers", "reliable"}),
+				    Nombres = Table.RenameColumns(Columnas, {{"champion", "Campeón"}, {"main_position", "Rol principal"}, {"picks", "Picks"}, {"bans", "Bans"}, {"n_games", "Partidas en ventana"}, {"presence", "Presencia"}, {"winrate", "WR bruto"}, {"wr_shrunk", "WR bruto suavizado"}, {"adj_wr", "WR ajustado"}, {"level_effect", "Efecto del nivel"}, {"elo_pickers", "Elo medio de quien lo elige"}, {"reliable", "Muestra suficiente"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"Campeón", type text}, {"Rol principal", type text}, {"Picks", Int64.Type}, {"Bans", Int64.Type}, {"Partidas en ventana", Int64.Type}, {"Presencia", type number}, {"WR bruto", type number}, {"WR bruto suavizado", type number}, {"WR ajustado", type number}, {"Efecto del nivel", type number}, {"Elo medio de quien lo elige", type number}, {"Muestra suficiente", type logical}}, "en-US"),
+				    Roles = Table.TransformColumns(Tipos, {{"Rol principal", each Record.FieldOrDefault([top = "Top", jng = "Jungla", mid = "Mid", bot = "ADC", sup = "Soporte"], _, _), type text}})
+				in
+				    Roles
+
+	annotation PBI_ResultType = Table

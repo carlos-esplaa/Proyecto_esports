@@ -1,0 +1,127 @@
+table RivalKPIs
+	lineageTag: 7c899827-0408-5855-ab9e-062bf967ddfe
+
+	measure 'Rival seleccionado' = SELECTEDVALUE ( RivalKPIs[Rival], "Elige un rival" )
+		lineageTag: 8baac2ea-f2ae-552e-9965-7983dcc65ed4
+
+	measure 'Partidas analizadas' = MAX ( RivalKPIs[Partidas del rival] )
+		formatString: #,0
+		lineageTag: 487ffd22-d17a-5f1a-a9d3-c7c35cb44d59
+
+	measure 'Rival (%)' = CALCULATE ( AVERAGE ( RivalKPIs[Valor equipo] ), RivalKPIs[Tipo] = "pct" )
+		formatString: 0%
+		lineageTag: 2f5bb3d6-0886-5316-b386-95ba333bcdca
+
+	measure 'Liga (%)' = CALCULATE ( AVERAGE ( RivalKPIs[Valor liga] ), RivalKPIs[Tipo] = "pct" )
+		formatString: 0%
+		lineageTag: 86498d86-1282-5d68-85e2-63719898531a
+
+	measure 'Valor del rival' = ```
+			VAR v = AVERAGE ( RivalKPIs[Valor equipo] )
+			VAR t = SELECTEDVALUE ( RivalKPIs[Tipo] )
+			RETURN IF ( ISBLANK ( v ), BLANK (),
+			    SWITCH ( t, "pct", FORMAT ( v, "0%" ), "int", FORMAT ( v, "+#,0;-#,0;0" ), "f2", FORMAT ( v, "0.00" ), FORMAT ( v, "0.0" ) ) )
+			```
+		lineageTag: 5c9659c0-3764-5f1e-82fc-766365e17322
+
+	measure 'Media de la liga' = ```
+			VAR v = AVERAGE ( RivalKPIs[Valor liga] )
+			VAR t = SELECTEDVALUE ( RivalKPIs[Tipo] )
+			RETURN IF ( ISBLANK ( v ), BLANK (),
+			    SWITCH ( t, "pct", FORMAT ( v, "0%" ), "int", FORMAT ( v, "+#,0;-#,0;0" ), "f2", FORMAT ( v, "0.00" ), FORMAT ( v, "0.0" ) ) )
+			```
+		lineageTag: 1e21c0bf-1c82-5e04-82f4-d0d899483db2
+
+	measure 'Diferencia con la liga' = ```
+			VAR d = AVERAGE ( RivalKPIs[Valor equipo] ) - AVERAGE ( RivalKPIs[Valor liga] )
+			VAR t = SELECTEDVALUE ( RivalKPIs[Tipo] )
+			RETURN IF ( ISBLANK ( d ), BLANK (),
+			    SWITCH ( t, "pct", FORMAT ( 100 * d, "+0;-0;0" ) & " pp", "int", FORMAT ( d, "+#,0;-#,0;0" ), FORMAT ( d, "+0.0;-0.0;0.0" ) ) )
+			```
+		lineageTag: c618aef7-c577-51a9-8716-a93714a4a714
+
+	column Rival
+		dataType: string
+		lineageTag: 49b802ea-bce7-5bc9-a485-7ce51b6f8c1e
+		summarizeBy: none
+		sourceColumn: Rival
+
+		annotation SummarizationSetBy = User
+
+	column 'Liga del rival'
+		dataType: string
+		lineageTag: 5ba3a139-1d6a-597e-afbc-74ac103a9deb
+		summarizeBy: none
+		sourceColumn: Liga del rival
+
+		annotation SummarizationSetBy = User
+
+	column 'Partidas del rival'
+		dataType: int64
+		formatString: #,0
+		lineageTag: c161375b-0fe3-5ee2-b1ad-c5bc7dfd7674
+		summarizeBy: none
+		sourceColumn: Partidas del rival
+
+		annotation SummarizationSetBy = User
+
+	column Indicador
+		dataType: string
+		lineageTag: 62a936d1-afae-5531-82eb-b74a0bb11ac6
+		summarizeBy: none
+		sourceColumn: Indicador
+		sortByColumn: 'Orden indicador'
+
+		annotation SummarizationSetBy = User
+
+	column Tipo
+		dataType: string
+		isHidden
+		lineageTag: 5bac5a50-dc07-5758-b9f1-efe014d6ff8f
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = User
+
+	column 'Valor equipo'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 14c04cc8-08f1-5fec-8f23-c87bdbcea61c
+		summarizeBy: none
+		sourceColumn: Valor equipo
+
+		annotation SummarizationSetBy = User
+
+	column 'Valor liga'
+		dataType: double
+		formatString: 0.00
+		lineageTag: ea5de668-a240-5c40-a0a7-0c131d17e819
+		summarizeBy: none
+		sourceColumn: Valor liga
+
+		annotation SummarizationSetBy = User
+
+	column 'Orden indicador'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4225553a-8659-53b4-8891-1eebd9f2898f
+		summarizeBy: none
+		sourceColumn: Orden indicador
+
+		annotation SummarizationSetBy = User
+
+	partition RivalKPIs = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("rival/powerbi/rival_kpis.csv"),
+				    Columnas = Table.SelectColumns(Origen, {"team", "league", "n_games", "metric", "kind", "team_value", "league_value"}),
+				    Nombres = Table.RenameColumns(Columnas, {{"team", "Rival"}, {"league", "Liga del rival"}, {"n_games", "Partidas del rival"}, {"metric", "Indicador"}, {"kind", "Tipo"}, {"team_value", "Valor equipo"}, {"league_value", "Valor liga"}}),
+				    Tipos = Table.TransformColumnTypes(Nombres, {{"Rival", type text}, {"Liga del rival", type text}, {"Indicador", type text}, {"Tipo", type text}, {"Partidas del rival", Int64.Type}, {"Valor equipo", type number}, {"Valor liga", type number}}, "en-US"),
+				    Orden = List.Distinct(Tipos[Indicador]),
+				    ConOrden = Table.AddColumn(Tipos, "Orden indicador", each List.PositionOf(Orden, [Indicador]), Int64.Type)
+				in
+				    ConOrden
+
+	annotation PBI_ResultType = Table

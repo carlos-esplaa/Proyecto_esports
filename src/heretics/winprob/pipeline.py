@@ -311,6 +311,14 @@ def run(settings: Settings | None = None) -> dict:
     # --- Tablas y textos
     pro_eval.to_csv(out / "evaluacion_competitivo.csv", index=False, lineterminator="\n")
     gold_tab.to_csv(out / "valor_oro.csv", index=False, lineterminator="\n")
+    # Para la web interactiva: curva completa P(victoria | ventaja de oro, minuto) y partidas ya decididas
+    grid = np.arange(-8000, 8001, 250)
+    pd.DataFrame([{"minuto": m, "ventaja_oro": int(g), "p_victoria": round(float(p), 4)}
+                  for m, mdl in gold_models.items()
+                  for g, p in zip(grid, mdl.predict_proba(pd.DataFrame({"gold_diff": grid / 1000}))[:, 1], strict=True)]
+                 ).to_csv(out / "curva_oro.csv", index=False, lineterminator="\n")
+    pd.DataFrame([{"minuto": m, "decididas": round(float((dec_pro.dropna() <= m).sum() / max(1, len(dec_pro))), 4)}
+                  for m in (10, 15, 20, 25)]).to_csv(out / "decision_competitivo.csv", index=False, lineterminator="\n")
     if ranked:
         ranked["eval"].to_csv(out / "evaluacion_ranked.csv", index=False, lineterminator="\n")
         ranked["impacts"].to_csv(out / "momentos_clave.csv", index=False, lineterminator="\n")

@@ -27,15 +27,18 @@ Ejecutado con Oracle's Elixir 2020–2026 (**40.380 partidas de 33 ligas, hasta 
   predicción en parches no vistos (log loss 0,6298 frente a 0,6305), y ninguna pareja de campeones supera el
   margen de ruido. Lo que sí aparece son picks que ganan más de lo que el nivel de quien los elige explica
   (Qiyana jungla, +10 pp con 141 partidas).
-- **Informe de rival: la media de la liga es tan buena como el historial del rival.** En 182 semanas de LEC,
-  el informe no predice los picks, los bans, el primer dragón ni la duración mejor que la media de la liga.
-  La conclusión práctica es que el informe sirve para describir el estilo del rival; para predecir su próxima
-  partida no supera a la media de la liga.
+- **Informe de rival: describe bien al rival, pero no adivina su próxima partida.** En 182 semanas de LEC, el
+  informe solo supera a la media de la liga en 2 de 5 predicciones (los bans que recibe, 22,2 % de aciertos
+  frente a 21,7 %, y si va por delante al 15), y por márgenes mínimos. Sirve para preparar el plan de juego
+  contra el estilo del rival; para anticipar su draft hay que cruzarlo con el meta de la semana.
 
 Los resultados reales se guardan en `reports_real/` (no versionado); la web los publica cuando el workflow
 consigue descargar los datos.
 
-**Web del portfolio:** [carlos-esplaa.github.io/Proyecto_esports](https://carlos-esplaa.github.io/Proyecto_esports).
+**Web del portfolio:** [carlos-esplaa.github.io/Proyecto_esports](https://carlos-esplaa.github.io/Proyecto_esports). Es interactiva y está pensada
+para quien no es analista: cada proyecto se explica en tres pasos (datos, método, comprobación), con un buscador
+de jugadores y su ficha, la comparación de cualquier equipo de LEC con la liga, el mapa de campeones con
+winrate aparente frente a corregido, una calculadora de probabilidad de victoria y un glosario.
 Un workflow de GitHub Actions la regenera dos veces por semana con los datos de Oracle's Elixir más recientes
 (si la descarga falla, mantiene los últimos datos que consiguió). **Power BI:** [powerbi/Heretics.pbip](powerbi/README.md),
 con ficha de jugador, informe de rival, draft y probabilidad de victoria.

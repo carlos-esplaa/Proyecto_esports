@@ -1,10 +1,11 @@
-"""Web estática del portfolio (GitHub Pages): portada con las cifras clave y todas las salidas navegables.
+"""Web estática del portfolio (GitHub Pages): portada interactiva y todas las salidas navegables.
 
     python -m heretics site            # usa los resultados del modo activo
     python -m heretics --mode real site
 
-Copia reports/ (o reports_real/) a site/, convierte cada .md en .html y genera index.html. Las cifras de la
-portada se leen de los ficheros que producen los proyectos: si cambian los datos, cambia la portada.
+Copia reports/ (o reports_real/) a site/, convierte cada .md en .html y genera index.html. La portada lleva
+incrustados los datos que producen los proyectos (ranking de scouting, KPIs de rival, campeones, curva de
+probabilidad) y los dibuja con JavaScript sin dependencias: si cambian los datos, cambia la portada.
 """
 from __future__ import annotations
 
@@ -15,23 +16,51 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import markdown
+import numpy as np
 import pandas as pd
 
 from . import db
 from .common.report import _env
-from .config import ROOT, Settings
+from .config import POSITION_LABELS, ROOT, Settings
 
 SITE_DIR = ROOT / "site"
 REPO_URL = "https://github.com/carlos-esplaa/Proyecto_esports"
 PROJECTS = ["base_comun", "scouting", "rival", "draft", "winprob"]
 
 
-def _pct(x: float) -> str:
-    return f"{100 * x:.0f}%"
+def _miles(x) -> str:
+    return f"{int(x):,}".replace(",", ".")
 
 
-def _num(x: float, nd: int = 2) -> str:
-    return f"{x:.{nd}f}".replace(".", ",")
+def _coma(x, nd: int = 1) -> str:
+    return f"{float(x):.{nd}f}".replace(".", ",").replace("-", "−")
+
+
+_env.filters["miles"] = _miles
+_env.filters["coma"] = _coma
+
+# Nombres de métricas pensados para quien no es analista (orden = orden en la ficha)
+METRIC_LABELS = {
+    "golddiffat15": "Ventaja de oro al 15", "csdiffat15": "Ventaja de farmeo al 15", "xpdiffat15": "Ventaja de XP al 15",
+    "cspm": "Farmeo por minuto", "dpm": "Daño por minuto", "damageshare": "% del daño del equipo",
+    "earnedgoldshare": "% del oro del equipo", "kp": "Participación en kills", "early_involvement": "Kills y asistencias antes del 15",
+    "kda": "KDA", "deaths": "Muere poco", "vspm": "Visión por minuto", "wcpm": "Guardianes que limpia",
+    "dtpm_share": "% del daño que recibe el equipo",
+}
+BACKTEST_LABELS = {
+    "Picks de la semana en el top-3 por rol": "Acertar qué campeones elige",
+    "Bans recibidos en el top-5 'le banean'": "Acertar qué le banean",
+    "Brier primer dragón": "Prever si se lleva el primer dragón",
+    "Brier 'por delante a los 15'": "Prever si va por delante al 15",
+    "Error en duración (min)": "Prever cuánto dura la partida",
+}
+
+
+def _r(x, nd: int = 3):
+    """Redondeo apto para JSON (NaN -> None)."""
+    if x is None or (isinstance(x, float) and np.isnan(x)):
+        return None
+    return round(float(x), nd)
 
 
 def _read_csv(path: Path) -> pd.DataFrame | None:
@@ -44,129 +73,230 @@ def _md_to_html(md_text: str) -> str:
     return re.sub(r'href="([^":]+?)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', html)
 
 
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
+def _es(x: float, nd: int = 2) -> str:
+    return f"{x:.{nd}f}".replace(".", ",")
+
+
 # ---------------------------------------------------------------------------
-# Cifras clave de cada proyecto (todas se leen de las salidas)
+# Datos de cada proyecto para la portada (todos se leen de las salidas)
 # ---------------------------------------------------------------------------
 
-def scouting_card(d: Path) -> dict | None:
-    val_path, rank = d / "validacion.json", _read_csv(d / "ranking_erl.csv")
-    if not val_path.exists() or rank is None:
+def scouting_data(d: Path) -> dict | None:
+    rank = _read_csv(d / "ranking_erl.csv")
+    if rank is None or not len(rank):
         return None
-    val = json.loads(val_path.read_text(encoding="utf-8"))
-    s = val.get("score") or {}
-    short = rank[rank["shortlist"].astype(str) == "True"].sort_values("score_pct", ascending=False)
-    kpis = [{"v": str(len(rank)), "l": "candidatos de ERL evaluados"}]
-    if s.get("r") is not None:
-        small = " · muestra muy pequeña, solo orientativo" if val.get("n_cases", 0) < 15 else ""
-        kpis.append({"v": f"ρ = {_num(s['r'])}", "l": f"score ERL vs rendimiento en LEC (n={val.get('n_cases', 0)}; "
-                                                         f"IC 95% {_num(s['lo'])} a {_num(s['hi'])}){small}"})
-    if val.get("hit_rate_top_half") is not None:
-        kpis.append({"v": _pct(val["hit_rate_top_half"]),
-                     "l": f"de la mitad alta rindió bien en LEC (mitad baja: {_pct(val['hit_rate_bottom_half'])})"})
-    names = ", ".join(f"{r.playername} ({r.position})" for r in short.head(5).itertuples())
+    val_path = d / "validacion.json"
+    val = json.loads(val_path.read_text(encoding="utf-8")) if val_path.exists() else {}
+    metrics = [m for m in METRIC_LABELS if f"pct_{m}" in rank.columns]
+    rank = rank.sort_values(["score_pct", "games"], ascending=[False, False])
+    players = []
+    for r in rank.itertuples(index=False):
+        players.append({
+            "n": str(r.playername), "t": str(r.teamname), "l": str(r.league),
+            "r": POSITION_LABELS.get(r.position, r.position), "g": int(r.games), "s": int(round(r.score_pct)),
+            "st": "" if pd.isna(r.style) else str(r.style), "rel": str(r.reliability),
+            "sl": str(r.shortlist) == "True",
+            "p": [None if pd.isna(getattr(r, f"pct_{m}")) else int(round(getattr(r, f"pct_{m}"))) for m in metrics],
+        })
+
+    def ci(key):
+        v = val.get(key) or {}
+        return None if v.get("r") is None else {"r": _r(v["r"]), "lo": _r(v["lo"]), "hi": _r(v["hi"])}
+
+    s, k, w = ci("score"), ci("baseline_kda"), ci("baseline_winrate")
+    n = int(val.get("n_cases", 0))
+    if s and k and w and s["lo"] > max(k["r"], w["r"]) and s["lo"] > 0:
+        verdict = (f"El score anticipa quién rinde en LEC; el KDA y el winrate, no. En los {n} jugadores que subieron "
+                   f"de una ERL a LEC, su score de antes se relaciona con su rendimiento después "
+                   f"(correlación {_es(s['r'])}), mientras que el KDA ({_es(k['r'])}) y el winrate ({_es(w['r'])}) "
+                   f"apenas dicen nada.")
+    elif s:
+        verdict = (f"Señal orientativa: con {n} casos, el score (correlación {_es(s['r'])}) no se distingue con claridad "
+                   f"de mirar el KDA ({_es(k['r']) if k else '—'}) o el winrate ({_es(w['r']) if w else '—'}). La lista "
+                   f"sirve para priorizar a quién ver, no para decidir.")
+    else:
+        verdict = "Todavía no hay suficientes saltos de ERL a LEC para validar el score."
     return {
-        "key": "scouting", "n": 1, "title": "Scouting de ERL",
-        "question": "¿Qué jugadores de las ligas regionales europeas rinden como los que luego funcionan en LEC?",
-        "kpis": kpis, "img": "scouting/fig_validacion.png",
-        "highlight": f"Lista corta: {names}…" if names else "",
-        "links": [("Resumen de una página (PDF)", "scouting/resumen_una_pagina.pdf"),
-                  ("Ficha de jugador", "scouting/dashboard.html"), ("Resultados y validación", "scouting/RESULTADOS.html"),
-                  ("Método y limitaciones", f"{REPO_URL}/blob/main/docs/1_scouting.md")],
+        "year": int(rank["year"].max()), "metrics": [METRIC_LABELS[m] for m in metrics], "players": players,
+        "val": {"n": n, "score": s, "kda": k, "wr": w, "top": _r(val.get("hit_rate_top_half")),
+                "bottom": _r(val.get("hit_rate_bottom_half")), "auc": _r(val.get("auc_score_vs_promotion"))},
+        "verdict": verdict,
     }
 
 
-def rival_card(d: Path) -> dict | None:
+def rival_data(d: Path, site_root: str = "rival") -> dict | None:
+    kp = _read_csv(d / "powerbi" / "rival_kpis.csv")
     bt = _read_csv(d / "backtest_resumen.csv")
-    pdfs = sorted((d / "informes").glob("*.pdf")) if (d / "informes").exists() else []
-    if bt is None and not pdfs:
+    if kp is None and bt is None:
         return None
-    kpis = [{"v": str(len(pdfs)), "l": "informes de rival generados"}]
-    if bt is not None and len(bt):
-        better = ((bt["mejor_es"] == "más alto") & (bt["informe"] > bt["referencia_liga"])) | (
-            (bt["mejor_es"] == "más bajo") & (bt["informe"] < bt["referencia_liga"]))
-        kpis.append({"v": f"{int(better.sum())} de {len(bt)}",
-                     "l": "patrones en que el informe acierta más que la media de la liga"})
-        kpis.append({"v": str(int(bt["equipo-semanas"].max())), "l": "equipo-semanas en el backtest"})
-    return {
-        "key": "rival", "n": 2, "title": "Informe de rival automatizado",
-        "question": "¿Qué necesita saber un entrenador del próximo rival en una página, generada sola cada semana?",
-        "kpis": kpis, "img": "rival/fig_backtest.png", "highlight": "",
-        "links": [("Informe de ejemplo (PDF)", "rival/informe_ejemplo.pdf"), ("Dashboard", "rival/dashboard.html"),
-                  ("Backtest y caso real", "rival/RESULTADOS.html"),
-                  ("Método y limitaciones", f"{REPO_URL}/blob/main/docs/2_informe_rival.md")],
-        "files": [(p.stem.replace("_", " ").title(), f"rival/informes/{p.name}") for p in pdfs],
-    }
+    teams = {}
+    if kp is not None:
+        for team, g in kp.groupby("team", sort=True):
+            pdf = d / "informes" / f"{_slug(team)}.pdf"
+            teams[team] = {
+                "league": str(g["league"].iat[0]), "n": int(g["n_games"].iat[0]),
+                "pdf": f"{site_root}/informes/{pdf.name}" if pdf.exists() else None,
+                "m": [[str(r.metric), str(r.kind), _r(r.team_value, 4), _r(r.league_value, 4)]
+                      for r in g.itertuples(index=False)],
+            }
+    rows, better = [], 0
+    if bt is not None:
+        for r in bt.itertuples(index=False):
+            hi = r.mejor_es == "más alto"
+            ok = (r.informe > r.referencia_liga) if hi else (r.informe < r.referencia_liga)
+            better += int(ok)
+            rows.append({"label": BACKTEST_LABELS.get(r.patrón, r.patrón), "raw": r.patrón, "rep": _r(r.informe, 4),
+                         "lg": _r(r.referencia_liga, 4), "hi": bool(hi), "ok": bool(ok),
+                         "unit": "min" if "min" in r.patrón else ("brier" if "Brier" in r.patrón else "pct")})
+        weeks = int(bt["equipo-semanas"].max())
+    else:
+        weeks = 0
+    total = len(rows)
+    if total and better <= total / 2:
+        verdict = (f"Describe bien al rival, pero no adivina su próxima partida. En {weeks} semanas de LEC, el informe "
+                   f"solo supera a la media de la liga en {better} de {total} predicciones, y por márgenes mínimos: lo "
+                   f"que hace un equipo depende más del meta de la semana que de su propio historial.")
+    elif total:
+        verdict = (f"El historial del rival ayuda a anticipar su próxima partida: en {weeks} semanas, el informe supera "
+                   f"a la media de la liga en {better} de {total} predicciones.")
+    else:
+        verdict = ""
+    return {"teams": teams, "backtest": rows, "weeks": weeks, "better": better, "total": total, "verdict": verdict}
 
 
-def draft_card(d: Path) -> dict | None:
-    st, ev = _read_csv(d / "campeones_meta_actual.csv"), _read_csv(d / "modelo_walk_forward.csv")
-    if st is None:
+def draft_data(d: Path) -> dict | None:
+    st = _read_csv(d / "campeones_meta_actual.csv")
+    if st is None or not len(st):
         return None
-    kpis = [{"v": str(int(st["n_games"].max())), "l": "partidas en la ventana de parches actual"},
-            {"v": str(int(st["reliable"].sum())), "l": "campeones con muestra suficiente"}]
-    if ev is not None and len(ev):
-        w = ev.assign(w=ev["log_loss"] * ev["n"]).groupby("model")[["w", "n"]].sum()
-        ll = w["w"] / w["n"]  # media ponderada por partidas, igual que en RESULTADOS.md
-        if {"Campeones + Elo + lado", "Solo Elo + lado"} <= set(ll.index):
-            gain = ll["Solo Elo + lado"] - ll["Campeones + Elo + lado"]
-            kpis.append({"v": "sí" if gain >= 0.002 else ("apenas" if gain > -0.002 else "no"),
-                         "l": "¿el draft mejora al Elo en parches no vistos? (log loss "
-                              f"{_num(ll['Campeones + Elo + lado'], 3)} vs {_num(ll['Solo Elo + lado'], 3)})"})
     from .draft.analysis import classify
 
-    over_df, under_df = classify(st.assign(reliable=st["reliable"].astype(bool)), k=3)
-    over, under = over_df["champion"].tolist(), under_df["champion"].tolist()
-    return {
-        "key": "draft", "n": 3, "title": "Análisis de draft",
-        "question": "¿Qué picks funcionan de verdad y cuáles parecen buenos solo porque los eligen los mejores equipos?",
-        "kpis": kpis, "img": "draft/fig_bruto_vs_ajustado.png",
-        "highlight": " ".join(t for t in (
-            f"Sobrevalorados (su winrate se explica por quien los elige): {', '.join(over)}." if over else "",
-            f"Infravalorados: {', '.join(under)}." if under else "") if t),
-        "links": [("Resumen para el staff", "draft/resumen_draft.html"), ("Dashboard", "draft/dashboard.html"),
-                  ("Resultados", "draft/RESULTADOS.html"),
-                  ("Método y limitaciones", f"{REPO_URL}/blob/main/docs/3_draft.md")],
-    }
+    st = st.assign(reliable=st["reliable"].astype(str) == "True")
+    over, under = classify(st, k=5)
+    ok = st[st["reliable"]]
+    champs = [{"c": r.champion, "r": POSITION_LABELS.get(r.main_position, r.main_position), "pk": int(r.picks),
+               "pr": _r(r.presence), "wr": _r(r.wr_shrunk), "raw": _r(r.winrate), "adj": _r(r.adj_wr),
+               "elo": int(round(r.elo_pickers))} for r in ok.itertuples(index=False)]
+    window = ""
+    resumen = d / "resumen_draft.md"
+    if resumen.exists():
+        m = re.search(r"parches ([\d.]+–[\d.]+)", resumen.read_text(encoding="utf-8"))
+        window = m.group(1) if m else ""
+    model_txt, model = "", []
+    ev = _read_csv(d / "modelo_walk_forward.csv")
+    if ev is not None and len(ev):
+        w = ev.assign(w=ev["log_loss"] * ev["n"]).groupby("model")[["w", "n"]].sum()
+        ll = (w["w"] / w["n"]).sort_values()
+        model = [[k, _r(v, 4)] for k, v in ll.items()]
+        if {"Campeones + Elo + lado", "Solo Elo + lado"} <= set(ll.index):
+            gain = ll["Solo Elo + lado"] - ll["Campeones + Elo + lado"]
+            model_txt = ("Saber qué campeones hay en cada lado mejora la predicción del ganador frente a usar solo el nivel "
+                         "de los equipos." if gain >= 0.002 else
+                         "Saber qué campeones hay en cada lado apenas cambia la predicción del ganador frente a usar solo "
+                         "el nivel de los equipos (Elo): el draft importa, pero mucho menos que quién juega."
+                         if gain > -0.002 else
+                         "Saber qué campeones hay en cada lado no mejora la predicción del ganador frente a usar solo el "
+                         "nivel de los equipos (Elo).")
+    syn_txt = ""
+    syn = _read_csv(d / "sinergias.csv")
+    if syn is not None and len(syn):
+        margin = 1.96 * np.sqrt(0.25 / syn["n"].astype(float))
+        solid = syn[syn["synergy"] > margin]
+        if len(solid):
+            s = solid.iloc[0]
+            syn_txt = (f"La pareja {s['champ_a']} + {s['champ_b']} gana {100 * s['synergy']:+.0f} puntos más de lo que "
+                       f"suman por separado ({int(s['n'])} partidas), por encima del margen de ruido.")
+        else:
+            s = syn.iloc[0]
+            syn_txt = (f"Ninguna pareja de campeones destaca de verdad: la mejor ({s['champ_a']} + {s['champ_b']}, "
+                       f"{int(s['n'])} partidas) suma {100 * s['synergy']:+.0f} puntos, dentro del margen de ruido "
+                       f"(±{100 * 1.96 * np.sqrt(0.25 / float(s['n'])):.0f}).")
+
+    def lst(df):
+        return [{"c": r.champion, "r": POSITION_LABELS.get(r.main_position, r.main_position), "pk": int(r.picks),
+                 "wr": _r(r.winrate), "adj": _r(r.adj_wr), "elo": int(round(r.elo_pickers))}
+                for r in df.itertuples(index=False)]
+
+    return {"champs": champs, "under": lst(under), "over": lst(over), "games": int(st["n_games"].max()),
+            "window": window, "model": model, "model_txt": model_txt, "syn_txt": syn_txt}
 
 
-def winprob_card(d: Path) -> dict | None:
-    ev, gold = _read_csv(d / "evaluacion_competitivo.csv"), _read_csv(d / "valor_oro.csv")
-    if ev is None:
+def winprob_data(d: Path) -> dict | None:
+    curve = _read_csv(d / "curva_oro.csv")
+    ev = _read_csv(d / "evaluacion_competitivo.csv")
+    if curve is None or ev is None:
         return None
-    allm = ev[ev["minute"].astype(str) == "todas"].sort_values("brier")
-    kpis = []
-    if gold is not None:
-        g = gold[(gold["minuto"] == 15) & (gold["ventaja_oro"] == 2000)]
-        if len(g):
-            kpis.append({"v": _pct(g["p_victoria"].iloc[0]), "l": "probabilidad de ganar con +2.000 de oro al minuto 15"})
-    if len(allm):
-        best = allm.iloc[0]
-        kpis.append({"v": _num(best["auc"]), "l": f"AUC en partidas posteriores al entrenamiento ({best['model']})"})
-        kpis.append({"v": _num(best["ece"], 3), "l": "error de calibración (0 = perfecto)"})
+    dec = _read_csv(d / "decision_competitivo.csv")
+    best = ev[ev["minute"].astype(str) == "todas"].sort_values("brier")["model"].iat[0]
+    evb = ev[ev["model"] == best]
+    per_min = evb[evb["minute"].astype(str) != "todas"]
+    allm = evb[evb["minute"].astype(str) == "todas"].iloc[0]
+    train_txt = ""
+    res = d / "RESULTADOS.md"
+    if res.exists():
+        m = re.search(r"Train: (\d+) partidas antes del ([\d/]+); test: (\d+)", res.read_text(encoding="utf-8"))
+        if m:
+            train_txt = {"train": int(m.group(1)), "cut": m.group(2), "test": int(m.group(3))}
     return {
-        "key": "winprob", "n": 4, "title": "Probabilidad de victoria",
-        "question": "¿Cuánto vale una ventaja de oro, un dragón o un barón según el minuto, y cuándo se decide una partida?",
-        "kpis": kpis, "img": "winprob/fig_partidas.png", "highlight": "",
-        "links": [("¿Qué minuto decide una partida?", "winprob/que_minuto_decide.html"),
-                  ("Resultados y calibración", "winprob/RESULTADOS.html"),
-                  ("Método y limitaciones", f"{REPO_URL}/blob/main/docs/4_probabilidad_victoria.md")],
+        "curve": {str(mi): [[int(g), _r(p, 4)] for g, p in zip(c["ventaja_oro"], c["p_victoria"], strict=True)]
+                  for mi, c in curve.groupby("minuto")},
+        "decided": [] if dec is None else [[int(r.minuto), _r(r.decididas)] for r in dec.itertuples(index=False)],
+        "auc": [[int(r.minute), _r(r.auc)] for r in per_min.itertuples(index=False)],
+        "ece": _r(allm["ece"]), "model": best, "split": train_txt,
     }
 
 
-# ---------------------------------------------------------------------------
-# Construcción
-# ---------------------------------------------------------------------------
+def _headlines(p: dict) -> list[dict]:
+    out = []
+    sc = p.get("scouting")
+    if sc and sc["val"]["score"]:
+        v = sc["val"]
+        out.append({"key": "scouting", "n": 1, "big": _es(v["score"]["r"]),
+                    "text": f"correlación entre el score en ERL y el rendimiento posterior en LEC "
+                            f"({v['n']} saltos). El KDA se queda en {_es(v['kda']['r'])}."})
+    rv = p.get("rival")
+    if rv and rv["total"]:
+        out.append({"key": "rival", "n": 2, "big": f"{rv['better']} de {rv['total']}",
+                    "text": f"predicciones en las que el informe supera a la media de la liga ({rv['weeks']} semanas)."})
+    dr = p.get("draft")
+    if dr and dr["under"]:
+        u = dr["under"][0]
+        out.append({"key": "draft", "n": 3, "big": f"+{100 * (u['adj'] - 0.5):.0f} pp",
+                    "text": f"de winrate extra de {u['c']} ({u['r']}) sobre lo que explica el nivel de quien lo elige."})
+    wp = p.get("winprob")
+    if wp:
+        p15 = dict((g, pp) for g, pp in wp["curve"].get("15", [])).get(2000)
+        if p15 is not None:
+            out.append({"key": "winprob", "n": 4, "big": f"{100 * p15:.0f}%",
+                        "text": "de victorias con 2.000 de oro de ventaja al minuto 15."})
+    return out
+
 
 def _data_info(settings: Settings) -> dict:
     try:
         info = db.read_sql("SELECT MIN(date) AS first, MAX(date) AS last, COUNT(*) AS games FROM fact_game")
         r = info.iloc[0]
         leagues = db.read_sql("SELECT COUNT(DISTINCT league) AS n FROM fact_game").iloc[0]["n"]
-        return {"first": str(r["first"])[:10], "last": str(r["last"])[:10], "games": int(r["games"]),
-                "leagues": int(leagues)}
+        first, last = (pd.Timestamp(r[c]).strftime("%d/%m/%Y") for c in ("first", "last"))
+        return {"first": first, "last": last, "games": f"{int(r['games']):,}".replace(",", "."), "leagues": int(leagues)}
     except Exception:  # sin base de datos: la web se construye igual, sin la línea de cobertura
         return {}
 
+
+def payload(settings: Settings) -> dict:
+    src = settings.reports_root
+    p = {"scouting": scouting_data(src / "scouting"), "rival": rival_data(src / "rival"),
+         "draft": draft_data(src / "draft"), "winprob": winprob_data(src / "winprob")}
+    p["headlines"] = _headlines(p)
+    return p
+
+
+# ---------------------------------------------------------------------------
+# Construcción
+# ---------------------------------------------------------------------------
 
 def build(settings: Settings, out: Path = SITE_DIR, stamp: str | None = None) -> Path:
     src = settings.reports_root
@@ -175,7 +305,6 @@ def build(settings: Settings, out: Path = SITE_DIR, stamp: str | None = None) ->
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
-    pages = 0
     for project in PROJECTS:
         if (src / project).exists():
             shutil.copytree(src / project, out / project)
@@ -188,13 +317,14 @@ def build(settings: Settings, out: Path = SITE_DIR, stamp: str | None = None) ->
                                                              demo=settings.is_demo, repo=REPO_URL)
         md.with_suffix(".html").write_text(html, encoding="utf-8", newline="\n")
         md.unlink()
-        pages += 1
 
-    cards = [c for c in (f(src / k) for f, k in ((scouting_card, "scouting"), (rival_card, "rival"),
-                                                   (draft_card, "draft"), (winprob_card, "winprob"))) if c]
+    data = payload(settings)
+    # </script> dentro del JSON cerraría la etiqueta: se escapa la barra
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     stamp = stamp or datetime.now(timezone.utc).strftime("%d/%m/%Y")
     html = _env.get_template("site_index.html.j2").render(
-        title="Portfolio de análisis de LoL competitivo", cards=cards, demo=settings.is_demo, data=_data_info(settings), built=stamp, repo=REPO_URL)
+        title="Portfolio de análisis de LoL competitivo", p=data, blob=blob, demo=settings.is_demo,
+        data=_data_info(settings), built=stamp, repo=REPO_URL)
     (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return out

@@ -1,59 +1,995 @@
-{% extends "site_base.html.j2" %}
-{% block style %}
-h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; }
-.lead { font-size: 17px; color: var(--text-secondary); max-width: 860px; margin: 0 0 18px; }
-.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
-.toc a { text-decoration: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-1); font-size: 13.5px; }
-.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px;
-  margin: 0 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
-@media (max-width: 860px) { .card { grid-template-columns: 1fr; } }
-.card h2 { font-size: 20px; margin: 0 0 4px; }
-.card .num { color: var(--text-secondary); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
-.card .q { color: var(--text-secondary); margin: 0 0 12px; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 12px; }
-.kpi { background: var(--accent-bg); border-radius: 8px; padding: 9px 12px; }
-.kpi .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.kpi .l { font-size: 12px; color: var(--text-secondary); line-height: 1.35; }
-.hl { font-size: 14px; margin: 0 0 10px; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; margin: 0; padding: 0; list-style: none; }
-details { margin-top: 10px; font-size: 13.5px; }
-details ul { columns: 2; margin: 6px 0 0; padding-left: 18px; }
-{% endblock %}
-{% block content %}
-<div class="top"><span>Análisis de datos para un staff de League of Legends</span><a href="{{ repo }}">Código en GitHub</a></div>
-<h1>Portfolio de análisis de LoL competitivo</h1>
-<p class="lead">Cuatro análisis sobre una misma base SQL de partidas profesionales: a quién seguir en las ERL, qué hará el
-próximo rival, qué picks funcionan de verdad y en qué minuto se decide una partida. Cada uno se valida contra lo que pasó
-después, y esta web se regenera sola cada semana.</p>
-{% if demo %}
-<div class="banner demo"><b>Datos sintéticos de demostración.</b> Esta versión se ha generado sin datos reales (jugadores y
-equipos ficticios con el esquema de Oracle's Elixir). En cuanto los datos reales estén disponibles, la actualización
-automática los sustituye.</div>
-{% else %}
-<div class="banner real"><b>Datos reales de Oracle's Elixir</b>{% if data.games %}: {{ "{:,}".format(data.games).replace(",", ".") }}
-partidas de {{ data.leagues }} ligas, del {{ data.first }} al {{ data.last }}{% endif %}. Actualizado el {{ built }}.</div>
-{% endif %}
-<nav class="toc">{% for c in cards %}<a href="#{{ c.key }}">{{ c.n }} · {{ c.title }}</a>{% endfor %}</nav>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="Cuatro análisis de LoL competitivo con datos de Oracle's Elixir: scouting de ERL, informe de rival, draft y probabilidad de victoria.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f7f9; --surface-1: #ffffff; --surface-2: #f1f3f6; --border: #e3e6ea;
+  --text-primary: #191919; --text-secondary: #5f6368; --link: #1f6fc9;
+  --series-1: #257de0; --series-1-wash: rgba(37,125,224,.10); --context: #b9bec5;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: #ffffff;
+  --good-ink: #006c10; --bad-ink: #b42324;
+  --ok-bg: #e9f8f3; --ok-ink: #0b6b55;
+  --hero-1: #0d1b2e; --hero-2: #14304f; --hero-ink: #f3f6fa; --hero-muted: #b4c3d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --surface-2: #222222; --border: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #a3a3a3; --link: #6aa8ef;
+    --series-1: #338ced; --series-1-wash: rgba(51,140,237,.16); --context: #5b5f66;
+    --grid: #303030; --axis: #474747; --ring: #191919;
+    --good-ink: #53c556; --bad-ink: #f08080;
+    --ok-bg: #12302a; --ok-ink: #7fd8c0;
+    --hero-1: #08111d; --hero-2: #10243b;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--page); color: var(--text-primary); }
+a { color: var(--link); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.muted { color: var(--text-secondary); }
+small { font-size: 13px; }
+code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; font-size: 13.5px; }
 
-{% for c in cards %}
-<section class="card" id="{{ c.key }}">
-  <div>
-    <div class="num">PROYECTO {{ c.n }}</div>
-    <h2>{{ c.title }}</h2>
-    <p class="q">{{ c.question }}</p>
-    <div class="kpis">
-      {% for k in c.kpis %}<div class="kpi"><div class="v">{{ k.v }}</div><div class="l">{{ k.l }}</div></div>{% endfor %}
-    </div>
-    {% if c.highlight %}<p class="hl">{{ c.highlight }}</p>{% endif %}
-    <ul class="links">{% for label, href in c.links %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
-    {% if c.files %}<details><summary>Informes de todos los rivales ({{ c.files | length }})</summary>
-      <ul>{% for label, href in c.files %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul></details>{% endif %}
+/* Barra de navegación */
+.nav { position: sticky; top: 0; z-index: 20; background: var(--surface-1); border-bottom: 1px solid var(--border); }
+.nav .wrap { display: flex; align-items: center; gap: 6px 18px; height: 54px; overflow-x: auto; white-space: nowrap; }
+.nav .brand { font-weight: 700; text-decoration: none; color: var(--text-primary); margin-right: auto; }
+.nav a.l { text-decoration: none; color: var(--text-secondary); font-size: 14px; }
+.nav a.l:hover { color: var(--text-primary); }
+
+/* Portada */
+.hero { background: linear-gradient(135deg, var(--hero-1), var(--hero-2)); color: var(--hero-ink); padding: 56px 0 44px; }
+.hero .kicker { color: var(--hero-muted); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+.hero h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.12; margin: 10px 0 14px; max-width: 900px; }
+.hero p.lead { font-size: 18.5px; color: var(--hero-muted); max-width: 820px; margin: 0 0 24px; }
+.hero .banner { display: inline-block; border-radius: 8px; padding: 7px 12px; font-size: 14px; margin-bottom: 28px; }
+.hero .banner.real { background: rgba(10,172,35,.16); color: #b8f0c2; }
+.hero .banner.demo { background: rgba(244,114,48,.18); color: #ffd2b8; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tile { display: block; text-decoration: none; color: inherit; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px; padding: 16px 18px; transition: background .15s, transform .15s; }
+.tile:hover, .tile:focus-visible { background: rgba(255,255,255,.11); transform: translateY(-2px); }
+.tile .n { font-size: 12.5px; color: var(--hero-muted); font-weight: 600; letter-spacing: .05em; }
+.tile .big { font-size: 40px; font-weight: 700; line-height: 1.15; margin: 4px 0 4px; }
+.tile .t { font-size: 14.5px; color: var(--hero-muted); line-height: 1.45; }
+.tile .go { font-size: 13px; color: var(--hero-ink); margin-top: 8px; opacity: .8; }
+
+/* Cómo está hecho */
+.how { padding-top: 40px; padding-bottom: 8px; }
+.how h2, .proj h2, .gloss h2, .more h2 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); margin: 22px 0 10px; }
+.flow .step { position: relative; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-right: 26px; }
+.flow .step:last-child { margin-right: 0; }
+.flow .step:not(:last-child)::after { content: "→"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 18px; }
+.flow .step b { display: block; margin-bottom: 4px; }
+.flow .step span { font-size: 14px; color: var(--text-secondary); line-height: 1.45; display: block; }
+@media (max-width: 860px) { .flow { grid-template-columns: 1fr; gap: 26px; } .flow .step { margin-right: 0; }
+  .flow .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -25px; transform: none; } }
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.principles li { font-size: 14.5px; color: var(--text-secondary); padding-left: 24px; position: relative; }
+.principles li::before { content: "✓"; position: absolute; left: 0; color: var(--good-ink); font-weight: 700; }
+.principles b { color: var(--text-primary); }
+
+/* Proyectos */
+.proj { padding-top: 52px; padding-bottom: 12px; }
+.proj .num { font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--link); text-transform: uppercase; }
+.proj .q { font-size: 19px; color: var(--text-secondary); max-width: 860px; margin: 4px 0 20px; line-height: 1.5; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 18px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.steps div { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; }
+.steps b { display: block; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 2px; }
+.finding { border-left: 4px solid var(--series-1); background: var(--series-1-wash); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; font-size: 17px; line-height: 1.5; }
+.finding b.k { display: block; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 2px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 0 0 16px; min-width: 0; }
+.card h3 { font-size: 18px; margin: 0 0 4px; }
+.card .sub, .sub { font-size: 14px; color: var(--text-secondary); margin: 0 0 12px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.takeaway { display: flex; gap: 10px; align-items: flex-start; background: var(--ok-bg); color: var(--ok-ink); border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; font-size: 15.5px; }
+.takeaway::before { content: "→"; font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.links a { display: inline-block; text-decoration: none; border: 1px solid var(--border); background: var(--surface-1); border-radius: 999px; padding: 5px 12px; }
+.links a:hover { border-color: var(--series-1); }
+
+/* Controles */
+.controls { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--series-1); }
+.chip[aria-pressed="true"] { background: var(--series-1); border-color: var(--series-1); color: #fff; }
+select, input[type=search] { font: inherit; font-size: 14px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 8px; padding: 5px 10px; }
+input[type=search] { min-width: 180px; }
+label.chk { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; color: var(--text-secondary); }
+input[type=range] { width: 100%; accent-color: var(--series-1); }
+:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+
+/* Gráficos SVG */
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--axis); stroke-width: 1; }
+svg text { fill: var(--text-secondary); font-size: 12px; font-family: inherit; }
+svg text.lab { font-size: 13.5px; fill: var(--text-primary); }
+svg text.lab.strong { font-weight: 700; }
+svg text.val { font-size: 13px; font-weight: 700; fill: var(--text-primary); paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; stroke-linejoin: round; }
+svg text.note, svg text.title { font-size: 12.5px; fill: var(--text-secondary); }
+svg .ci { stroke: var(--context); stroke-width: 3; stroke-linecap: round; }
+svg .ci.main { stroke: var(--series-1); }
+svg .dot { fill: var(--context); stroke: var(--ring); stroke-width: 2; }
+svg .dot.main { fill: var(--series-1); }
+svg .link { stroke: var(--context); stroke-width: 2; }
+svg .pt { fill: var(--series-1); stroke: var(--ring); stroke-width: 1.5; }
+svg .pt.dim { fill: var(--context); opacity: .55; }
+svg .pt.hot { stroke: var(--text-primary); stroke-width: 2; }
+svg .diag { stroke: var(--axis); stroke-width: 1; }
+svg .line { fill: none; stroke: var(--context); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+svg .line.main { stroke: var(--series-1); stroke-width: 2.5; }
+svg .cross { stroke: var(--axis); stroke-width: 1; }
+svg .marker { stroke: var(--series-1); stroke-width: 1; }
+svg .col { fill: var(--series-1); }
+svg g.hit { outline: none; }
+svg g.hit:focus-visible rect.bg, svg g.hit:hover rect.bg { fill: var(--surface-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text-secondary); margin: 0 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.ln { width: 16px; height: 3px; border-radius: 2px; vertical-align: 3px; }
+
+/* Tooltip */
+#tip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  box-shadow: 0 6px 22px rgba(0,0,0,.16); border-radius: 8px; padding: 8px 11px; font-size: 13px; max-width: 300px; }
+#tip .tr { display: flex; gap: 8px; align-items: baseline; }
+#tip .tr b { font-size: 14px; white-space: nowrap; }
+#tip .tr span { color: var(--text-secondary); }
+#tip .tr .key { display: inline-block; width: 12px; height: 3px; border-radius: 2px; flex: none; align-self: center; }
+
+/* Scouting */
+.hbars { display: grid; gap: 12px; margin-top: 8px; }
+.hbar { display: grid; grid-template-columns: 150px 1fr 48px; gap: 10px; align-items: center; font-size: 14px; }
+.track { position: relative; height: 12px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.pcard .track { background: var(--surface-1); }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--series-1); border-radius: 0 6px 6px 0; }
+.track .fill.ctx { background: var(--context); }
+.track .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--text-secondary); opacity: .7; }
+.hbar b { text-align: right; }
+.explorer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px; }
+@media (max-width: 860px) { .explorer { grid-template-columns: 1fr; } }
+.plist { display: grid; gap: 4px; align-content: start; }
+.prow { font: inherit; text-align: left; display: grid; grid-template-columns: 26px minmax(0, 1fr) 92px; gap: 10px; align-items: center;
+  border: 1px solid transparent; background: transparent; color: var(--text-primary); border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+.prow:hover { background: var(--surface-2); }
+.prow[aria-pressed="true"] { border-color: var(--series-1); background: var(--series-1-wash); }
+.prow .rk { color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
+.prow .nm { min-width: 0; }
+.prow .nm b { font-size: 15px; }
+.prow .nm small { display: block; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow .sc { display: grid; grid-template-columns: 1fr 28px; gap: 6px; align-items: center; font-variant-numeric: tabular-nums; text-align: right; }
+.mini { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.mini span { display: block; height: 100%; background: var(--series-1); }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; background: var(--ok-bg); color: var(--ok-ink); border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+.pcard { background: var(--surface-2); border-radius: 12px; padding: 16px 18px; }
+.pcard h4 { font-size: 22px; margin: 0; }
+.pc-score { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 4px; }
+.pc-score .big { font-size: 48px; font-weight: 700; line-height: 1; }
+.pc-sum { font-size: 14.5px; margin: 8px 0 12px; }
+.pbars { display: grid; gap: 7px; }
+.pbar { display: grid; grid-template-columns: minmax(0, 200px) 1fr 30px; gap: 10px; align-items: center; font-size: 13.5px; border-radius: 6px; }
+.pbar b { text-align: right; font-variant-numeric: tabular-nums; }
+.note { font-size: 13px; color: var(--text-secondary); margin: 10px 0 0; }
+
+/* Rival */
+.ktiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.ktile { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; }
+.ktile .l { font-size: 13px; color: var(--text-secondary); }
+.ktile .v { font-size: 28px; font-weight: 700; line-height: 1.2; }
+.ktile .d { font-size: 13px; color: var(--text-secondary); }
+.btn { display: inline-block; text-decoration: none; background: var(--series-1); color: #fff; border-radius: 8px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
+.btn[hidden] { display: none; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 600; border-bottom: 1px solid var(--border); padding: 7px 8px; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+td.n { white-space: nowrap; }
+td.ok { color: var(--good-ink); font-weight: 600; white-space: nowrap; }
+td.ko { color: var(--bad-ink); font-weight: 600; white-space: nowrap; }
+.tscroll { overflow-x: auto; }
+details.tv { margin-top: 12px; font-size: 14px; }
+details.tv summary { cursor: pointer; color: var(--link); }
+details.tv .tscroll { max-height: 320px; overflow: auto; margin-top: 8px; }
+
+/* Draft */
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .lists { grid-template-columns: 1fr; } .wrap { padding: 0 16px; } .card { padding: 16px 14px; } }
+.lists h4 { margin: 0 0 2px; font-size: 16px; }
+.lists ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
+.lists li { margin: 5px 0; }
+.lists .arrow { color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Probabilidad */
+.wp { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .wp { grid-template-columns: 1fr; } }
+.wp .hero-n { font-size: 72px; font-weight: 700; line-height: 1; margin: 16px 0 8px; }
+.wp .sent { font-size: 16px; margin: 0 0 14px; min-height: 3em; }
+.mins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 12px 0 0; }
+.mins div { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; text-align: center; font-size: 12.5px; color: var(--text-secondary); border: 1px solid transparent; }
+.mins div b { display: block; font-size: 17px; color: var(--text-primary); }
+.mins div.on { border-color: var(--series-1); background: var(--series-1-wash); }
+.slider-row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-secondary); }
+
+/* Glosario y más */
+.gloss { padding-top: 52px; padding-bottom: 10px; }
+.gloss dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: 16px 0 0; }
+.gloss dl div { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 2px 0 0; font-size: 14.5px; color: var(--text-secondary); }
+.more { padding-top: 40px; padding-bottom: 10px; }
+.more .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.more .cols > div { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 14.5px; }
+.more .cols h4 { margin: 0 0 6px; }
+.more ul { margin: 0; padding-left: 18px; }
+footer { margin-top: 40px; padding: 20px 0 40px; color: var(--text-secondary); font-size: 13px; border-top: 1px solid var(--border); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tile { transition: none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones">
+  <div class="wrap">
+    <a class="brand" href="#top">LoL · análisis para un staff</a>
+    <a class="l" href="#como">Cómo funciona</a>
+    {% if p.scouting %}<a class="l" href="#scouting">1 · Scouting</a>{% endif %}
+    {% if p.rival %}<a class="l" href="#rival">2 · Rival</a>{% endif %}
+    {% if p.draft %}<a class="l" href="#draft">3 · Draft</a>{% endif %}
+    {% if p.winprob %}<a class="l" href="#winprob">4 · Probabilidad</a>{% endif %}
+    <a class="l" href="#glosario">Glosario</a>
+    <a class="l" href="{{ repo }}">Código ↗</a>
   </div>
-  <div><a href="{{ c.img }}"><img src="{{ c.img }}" alt="{{ c.title }}" loading="lazy"></a></div>
-</section>
-{% endfor %}
+</nav>
 
-<p style="font-size:14px">Base común: <a href="base_comun/cobertura_ligas.csv">cobertura por liga y año</a> ·
-<a href="{{ repo }}/blob/main/data/schema.sql">esquema SQL</a> ·
-<a href="{{ repo }}/blob/main/docs/0_base_comun.md">ingesta y limpieza de nombres</a>.</p>
-{% endblock %}
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Portfolio de análisis de datos · League of Legends competitivo</div>
+    <h1>Cuatro preguntas que se hace un staff de LoL, respondidas con datos y comprobadas con lo que pasó después</h1>
+    <p class="lead">A quién seguir en las ligas regionales, qué hará el próximo rival, qué campeones funcionan de verdad y
+      cuánto vale ir por delante. Todo sale de la misma base de partidas profesionales y se actualiza solo.</p>
+    {% if demo %}
+    <div class="banner demo"><b>Datos de demostración.</b> Jugadores y equipos ficticios con el formato de Oracle's Elixir: las cifras ilustran el método, no la realidad.</div>
+    {% else %}
+    <div class="banner real"><b>Datos reales</b>{% if data.games %} · {{ data.games }} partidas de {{ data.leagues }} ligas, del {{ data.first }} al {{ data.last }}{% endif %} · actualizado el {{ built }}</div>
+    {% endif %}
+    <div class="tiles">
+      {% for h in p.headlines %}
+      <a class="tile" href="#{{ h.key }}">
+        <div class="n">PROYECTO {{ h.n }}</div>
+        <div class="big">{{ h.big }}</div>
+        <div class="t">{{ h.text }}</div>
+        <div class="go">Ver cómo se llega a esta cifra ↓</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="how wrap" id="como">
+  <h2>Cómo funciona, en un minuto</h2>
+  <p class="muted" style="max-width:820px;margin:0">Cada proyecto responde a una pregunta concreta del staff con la misma receta: datos públicos, un
+    método fácil de explicar y una comprobación honesta de si la respuesta habría acertado.</p>
+  <div class="flow">
+    <div class="step"><b>1 · Datos</b><span>Estadísticas de cada partida profesional publicadas por Oracle's Elixir{% if data.games %}: {{ data.games }} partidas desde {{ data.first[-4:] }}{% endif %}.</span></div>
+    <div class="step"><b>2 · Base común</b><span>Una base de datos SQL con partidas, equipos y jugadores limpios, y un Elo que mide el nivel de cada equipo.</span></div>
+    <div class="step"><b>3 · Cuatro análisis</b><span>Scouting, informe de rival, draft y probabilidad de victoria, cada uno con su validación.</span></div>
+    <div class="step"><b>4 · Entregables</b><span>Esta web, informes PDF de una página y un proyecto de Power BI para explorarlo.</span></div>
+  </div>
+  <ul class="principles">
+    <li><b>Validado con el futuro.</b> Cada modelo se comprueba con partidas, semanas o jugadores que no vio al entrenarse.</li>
+    <li><b>Honesto con lo que no funciona.</b> Si un análisis no supera a la alternativa simple, se dice.</li>
+    <li><b>Reproducible.</b> Un solo comando regenera todo, con los mismos resultados cada vez.</li>
+  </ul>
+</section>
+
+{% if p.scouting %}{% set sc = p.scouting %}
+<section class="proj wrap" id="scouting">
+  <div class="num">Proyecto 1 · Scouting de ERL</div>
+  <h2>¿A quién seguir en las ligas regionales europeas?</h2>
+  <p class="q">Las ligas regionales (ERL: LFL, LES, Prime League…) son la cantera de LEC. Pero el KDA o el winrate de un
+    jugador dependen mucho de su equipo y de su liga. ¿Se puede medir mejor quién está listo para subir?</p>
+  <div class="steps">
+    <div><b>Datos</b>Las partidas de LEC y de las ERL. Cada jugador se compara solo con los de su rol.</div>
+    <div><b>Método</b>{{ sc.metrics | length }} estadísticas por jugador, corregidas por el nivel de su liga (medido con los cruces en EMEA Masters) y combinadas en un score de 0 a 100.</div>
+    <div><b>Comprobación</b>Se mira a los {{ sc.val.n }} jugadores que subieron de una ERL a LEC: ¿su score de antes anticipaba cómo rindieron después?</div>
+  </div>
+  <div class="finding"><b class="k">Lo que encontramos</b>{{ sc.verdict }}</div>
+
+  {% if sc.val.score %}
+  <div class="grid2">
+    <div class="card">
+      <h3>¿Qué anticipa mejor el rendimiento en LEC?</h3>
+      <p class="sub">Correlación entre cada indicador en la ERL y el rendimiento del jugador después en LEC. La barra es el margen de incertidumbre (95 %).</p>
+      <div id="sc-val"></div>
+      <details class="tv"><summary>Ver como tabla</summary><div class="tscroll"><table>
+        <tr><th>Indicador</th><th>Correlación</th><th>Intervalo 95 %</th></tr>
+        {% for lab, k in [("Score del portfolio", "score"), ("KDA en ERL", "kda"), ("Winrate del equipo en ERL", "wr")] %}{% if sc.val[k] %}
+        <tr><td>{{ lab }}</td><td>{{ sc.val[k].r | coma(2) }}</td><td>{{ sc.val[k].lo | coma(2) }} a {{ sc.val[k].hi | coma(2) }}</td></tr>{% endif %}{% endfor %}
+      </table></div></details>
+    </div>
+    <div class="card">
+      <h3>¿Cuántos de los recomendados funcionaron?</h3>
+      <p class="sub">De los jugadores que subieron a LEC, % que rindió por encima de la mediana de la liga, según su score en la ERL.</p>
+      {% set top_pct = (100 * (sc.val.top or 0)) | round(0) | int %}{% set bot_pct = (100 * (sc.val.bottom or 0)) | round(0) | int %}
+      <div class="hbars">
+        <div class="hbar"><span>Mitad alta del score</span><span class="track"><span class="fill" style="width:{{ top_pct }}%"></span></span><b>{{ top_pct }} %</b></div>
+        <div class="hbar"><span>Mitad baja del score</span><span class="track"><span class="fill ctx" style="width:{{ bot_pct }}%"></span></span><b>{{ bot_pct }} %</b></div>
+      </div>
+      <p class="note">Elegir por score aumenta mucho las opciones de acertar, pero no garantiza nada: casi la mitad de los mejor valorados tampoco rindió. Por eso la lista sirve para priorizar a quién ver en vídeo, no para fichar.</p>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h3>Explora a los {{ sc.players | length }} candidatos de {{ sc.year }}</h3>
+    <p class="sub">Filtra por rol o liga y pulsa en un jugador para ver su ficha: en qué destaca frente a los de su rol y en qué no.</p>
+    <div class="controls">
+      <div class="chips" id="sc-roles" role="group" aria-label="Rol"></div>
+      <select id="sc-league" aria-label="Liga"></select>
+      <input type="search" id="sc-q" placeholder="Buscar jugador o equipo" aria-label="Buscar jugador o equipo">
+      <label class="chk"><input type="checkbox" id="sc-high"> Solo fiabilidad alta (≥ 30 partidas)</label>
+      <span class="muted" id="sc-count" style="font-size:13px"></span>
+    </div>
+    <div class="explorer">
+      <div class="plist" id="sc-list"></div>
+      <div class="pcard" id="sc-card" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="takeaway">Uso en el staff: ver primero en vídeo a los de la lista corta de cada rol y descartar con la ficha a los que solo brillan en una estadística.</div>
+  <ul class="links">
+    <li><a href="scouting/resumen_una_pagina.pdf">Resumen de una página (PDF)</a></li>
+    <li><a href="scouting/RESULTADOS.html">Resultados completos</a></li>
+    <li><a href="scouting/dashboard.html">Dashboard original</a></li>
+    <li><a href="{{ repo }}/blob/main/docs/1_scouting.md">Método y limitaciones</a></li>
+  </ul>
+</section>
+{% endif %}
+
+{% if p.rival %}{% set rv = p.rival %}
+<section class="proj wrap" id="rival">
+  <div class="num">Proyecto 2 · Informe de rival automatizado</div>
+  <h2>¿Qué hay que saber del próximo rival?</h2>
+  <p class="q">Antes de cada partida, el staff necesita en una página cómo juega el rival: a qué ritmo, qué objetivos prioriza
+    y qué campeones elige. Este informe se genera solo cada semana para todos los equipos de LEC.</p>
+  <div class="steps">
+    <div><b>Datos</b>Las partidas recientes de cada equipo de LEC y la media de la liga como referencia.</div>
+    <div><b>Método</b>Indicadores de estilo comparados con la liga, los campeones por rol y los bans que recibe, en un PDF de una página.</div>
+    <div><b>Comprobación</b>Backtest: en {{ rv.weeks }} semanas se generó el informe solo con datos anteriores y se comparó con lo que el rival hizo después.</div>
+  </div>
+  {% if rv.verdict %}<div class="finding"><b class="k">Lo que encontramos</b>{{ rv.verdict }}</div>{% endif %}
+
+  {% if rv.teams %}
+  <div class="card">
+    <h3>Elige un equipo y compáralo con la media de su liga</h3>
+    <p class="sub">Los indicadores están ordenados de más a menos diferente respecto a la liga: lo de arriba es lo que define a ese equipo.</p>
+    <div class="controls"><div class="chips" id="rv-teams" role="group" aria-label="Equipo"></div></div>
+    <div class="ktiles" id="rv-tiles"></div>
+    <p id="rv-sum" style="margin:0 0 10px"></p>
+    <div class="legend"><span><i style="background:var(--series-1)"></i>Equipo</span><span><i style="background:var(--context)"></i>Media de la liga</span></div>
+    <div id="rv-chart"></div>
+    <p style="margin:14px 0 0"><a class="btn" id="rv-pdf" href="rival/informe_ejemplo.pdf">Descargar su informe de una página (PDF)</a></p>
+    <details class="tv"><summary>Ver como tabla</summary><div class="tscroll" id="rv-table"></div></details>
+  </div>
+  {% endif %}
+
+  {% if rv.backtest %}
+  <div class="card">
+    <h3>¿El informe adivina lo que hará el rival?</h3>
+    <p class="sub">Cada semana, el informe frente a una alternativa simple: suponer que el rival hará lo mismo que la media de la liga.</p>
+    <div class="tscroll"><table>
+      <tr><th>Qué intenta prever</th><th>Informe</th><th>Media de la liga</th><th>Resultado</th></tr>
+      {% for b in rv.backtest %}
+      <tr><td>{{ b.label }}<br><small class="muted">{% if b.unit == "pct" %}% de aciertos (más es mejor){% elif b.unit == "brier" %}error de la probabilidad (menos es mejor){% else %}error medio en minutos (menos es mejor){% endif %}</small></td>
+        <td class="n">{% if b.unit == "pct" %}{{ (100 * b.rep) | coma(1) }} %{% elif b.unit == "brier" %}{{ b.rep | coma(3) }}{% else %}{{ b.rep | coma(1) }} min{% endif %}</td>
+        <td class="n">{% if b.unit == "pct" %}{{ (100 * b.lg) | coma(1) }} %{% elif b.unit == "brier" %}{{ b.lg | coma(3) }}{% else %}{{ b.lg | coma(1) }} min{% endif %}</td>
+        {% if b.ok %}<td class="ok">✓ Mejor que la liga</td>{% else %}<td class="ko">✗ Peor que la liga</td>{% endif %}</tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  {% endif %}
+  <div class="takeaway">Uso en el staff: leer el informe para entender el estilo del rival y preparar el plan de juego; para anticipar su draft, cruzarlo con el meta de esa semana.</div>
+  <ul class="links">
+    <li><a href="rival/informe_ejemplo.pdf">Informe de ejemplo (PDF)</a></li>
+    <li><a href="rival/RESULTADOS.html">Backtest completo</a></li>
+    <li><a href="rival/caso_real.html">Un caso real, semana a semana</a></li>
+    <li><a href="rival/dashboard.html">Dashboard original</a></li>
+    <li><a href="{{ repo }}/blob/main/docs/2_informe_rival.md">Método y limitaciones</a></li>
+  </ul>
+</section>
+{% endif %}
+
+{% if p.draft %}{% set dr = p.draft %}
+<section class="proj wrap" id="draft">
+  <div class="num">Proyecto 3 · Análisis de draft</div>
+  <h2>¿Qué campeones funcionan de verdad?</h2>
+  <p class="q">Un campeón con un 60 % de victorias parece fuerte, pero quizá solo lo eligen los mejores equipos. ¿Cuánto de
+    ese winrate es del campeón y cuánto de quien lo juega?</p>
+  <div class="steps">
+    <div><b>Datos</b>Las {{ dr.games | miles }} partidas profesionales de los últimos parches{% if dr.window %} ({{ dr.window }}){% endif %}, de LEC, las ERL y las grandes ligas del mundo.</div>
+    <div><b>Método</b>Cada resultado se compara con lo que se esperaba por el nivel (Elo) de los dos equipos. Lo que sobra o falta es lo que aporta el campeón.</div>
+    <div><b>Comprobación</b>Un modelo entrenado con parches pasados predice el ganador en parches que todavía no ha visto.</div>
+  </div>
+  <div class="finding"><b class="k">Lo que encontramos</b>{{ dr.model_txt }} {{ dr.syn_txt }}</div>
+
+  <div class="card">
+    <h3>Winrate aparente frente a winrate corregido por el nivel del equipo</h3>
+    <p class="sub">Cada punto es un campeón con muestra suficiente. Por encima de la diagonal, gana más de lo que su winrate deja ver; por debajo, su winrate está inflado por los equipos que lo eligen. Pasa el ratón por los puntos.</p>
+    <div class="controls">
+      <div class="chips" id="dr-roles" role="group" aria-label="Rol"></div>
+      <input type="search" id="dr-q" list="dr-names" placeholder="Buscar campeón" aria-label="Buscar campeón">
+      <datalist id="dr-names"></datalist>
+    </div>
+    <div id="dr-chart"></div>
+    <details class="tv"><summary>Ver como tabla</summary><div class="tscroll" id="dr-table"></div></details>
+  </div>
+
+  {% if dr.under or dr.over %}
+  <div class="card">
+    <div class="lists">
+      <div><h4>Infravalorados: probar en scrims</h4><p class="sub">Ganan más de lo que explica el nivel de quien los elige.</p>
+        <ol>{% for c in dr.under %}<li><b>{{ c.c }}</b> <span class="muted">({{ c.r }}, {{ c.pk }} partidas)</span><br><span class="arrow">{{ (100 * c.wr) | round(0) | int }} % aparente → {{ (100 * c.adj) | round(0) | int }} % corregido</span></li>{% endfor %}</ol></div>
+      <div><h4>Sobrevalorados: no copiar por su winrate</h4><p class="sub">Su winrate se explica sobre todo por los equipos que los eligen.</p>
+        <ol>{% for c in dr.over %}<li><b>{{ c.c }}</b> <span class="muted">({{ c.r }}, {{ c.pk }} partidas)</span><br><span class="arrow">{{ (100 * c.wr) | round(0) | int }} % aparente → {{ (100 * c.adj) | round(0) | int }} % corregido</span></li>{% endfor %}</ol></div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="takeaway">Uso en el staff: probar en scrims los infravalorados de cada rol y no copiar un pick solo porque lo gana un equipo top.</div>
+  <ul class="links">
+    <li><a href="draft/resumen_draft.html">Resumen para el staff</a></li>
+    <li><a href="draft/RESULTADOS.html">Resultados completos</a></li>
+    <li><a href="draft/dashboard.html">Dashboard original</a></li>
+    <li><a href="{{ repo }}/blob/main/docs/3_draft.md">Método y limitaciones</a></li>
+  </ul>
+</section>
+{% endif %}
+
+{% if p.winprob %}{% set wp = p.winprob %}
+<section class="proj wrap" id="winprob">
+  <div class="num">Proyecto 4 · Probabilidad de victoria</div>
+  <h2>¿Cuánto vale ir por delante?</h2>
+  <p class="q">2.000 de oro de ventaja al minuto 15, ¿es mucho o poco? ¿Y al 25? El modelo traduce cualquier situación de
+    partida en una probabilidad de ganar.</p>
+  <div class="steps">
+    <div><b>Datos</b>Oro, experiencia, kills, torres y dragones de cada equipo en los minutos 10, 15, 20 y 25 de miles de partidas profesionales.</div>
+    <div><b>Método</b>Un modelo estadístico (regresión logística) aprende qué probabilidad de ganar corresponde a cada situación.</div>
+    <div><b>Comprobación</b>{% if wp.split %}Se entrena con {{ wp.split.train | miles }} partidas anteriores al {{ wp.split.cut }} y se evalúa en {{ wp.split.test | miles }} posteriores.{% else %}Se evalúa en partidas posteriores a las de entrenamiento.{% endif %} Cuando dice 70 %, el equipo gana más o menos 7 de cada 10.</div>
+  </div>
+
+  <div class="card">
+    <h3>Calculadora: mueve la ventaja de oro</h3>
+    <p class="sub">Probabilidad de ganar solo en función del oro y el minuto (el modelo completo usa además torres, dragones y experiencia). También puedes pulsar sobre el gráfico.</p>
+    <div class="wp">
+      <div>
+        <div class="chips" id="wp-min" role="group" aria-label="Minuto"></div>
+        <div class="hero-n" id="wp-p" aria-live="polite">—</div>
+        <p class="sent" id="wp-sent"></p>
+        <label for="wp-gold" class="muted" style="font-size:13px">Ventaja de oro: <b id="wp-gv" style="color:var(--text-primary)"></b></label>
+        <input type="range" id="wp-gold" min="-8000" max="8000" step="250" value="2000">
+        <div class="slider-row"><span>−8.000 (por detrás)</span><span>0</span><span>+8.000 (por delante)</span></div>
+        <div class="mins" id="wp-mins"></div>
+        <p class="note">La misma ventaja vale menos cuanto más tarde llega: en partidas largas hay más tiempo para remontar.</p>
+      </div>
+      <div>
+        <div class="legend"><span><i class="ln" style="background:var(--series-1)"></i>Minuto elegido</span><span><i class="ln" style="background:var(--context)"></i>Otros minutos</span></div>
+        <div id="wp-chart"></div>
+      </div>
+    </div>
+  </div>
+
+  {% if wp.decided %}
+  <div class="card">
+    <h3>¿Cuándo está decidida una partida?</h3>
+    <p class="sub">% de partidas en las que, desde ese minuto, el futuro ganador ya tiene más de un 80 % de probabilidad y no baja de ahí.</p>
+    <div id="wp-dec"></div>
+    <details class="tv"><summary>Ver como tabla</summary><div class="tscroll"><table><tr><th>Minuto</th><th>Partidas ya decididas</th></tr>
+      {% for m, s in wp.decided %}<tr><td>{{ m }}</td><td>{{ (100 * s) | round(0) | int }} %</td></tr>{% endfor %}</table></div></details>
+  </div>
+  {% endif %}
+  <div class="takeaway">{% if wp.decided | length > 1 %}Uso en el staff: al minuto {{ wp.decided[1][0] }} solo el {{ (100 * wp.decided[1][1]) | round(0) | int }} % de las partidas está decidida, así que ir por detrás pide un plan de remontada, no rendirse; y en la revisión de partidas sirve para medir cuánto costó cada error.{% else %}Uso en el staff: medir en la revisión de partidas cuánto costó cada error.{% endif %}</div>
+  <ul class="links">
+    <li><a href="winprob/que_minuto_decide.html">¿Qué minuto decide una partida?</a></li>
+    <li><a href="winprob/RESULTADOS.html">Resultados y calibración</a></li>
+    <li><a href="{{ repo }}/blob/main/docs/4_probabilidad_victoria.md">Método y limitaciones</a></li>
+  </ul>
+</section>
+{% endif %}
+
+<section class="gloss wrap" id="glosario">
+  <h2>Glosario</h2>
+  <p class="muted" style="margin:0">Los términos técnicos de esta página, en una frase.</p>
+  <dl>
+    <div><dt>LEC y ERL</dt><dd>LEC es la liga europea de primer nivel. Las ERL son las ligas nacionales (Francia, España, Alemania…), su cantera.</dd></div>
+    <div><dt>Score de scouting</dt><dd>Nota de 0 a 100 que resume las estadísticas de un jugador frente a los de su rol, corregida por el nivel de su liga.</dd></div>
+    <div><dt>Percentil</dt><dd>Percentil 80 = mejor que el 80 % de los jugadores con los que se compara. 50 es la mediana.</dd></div>
+    <div><dt>Correlación</dt><dd>De −1 a 1: cuánto se parece el orden de dos listas. 0 = nada que ver, 1 = el mismo orden exacto.</dd></div>
+    <div><dt>Intervalo de confianza (95 %)</dt><dd>Margen en el que probablemente está el valor real; cuantos menos datos, más ancho.</dd></div>
+    <div><dt>Elo</dt><dd>Nivel de un equipo calculado con sus resultados: sube al ganar (más si el rival es fuerte) y baja al perder.</dd></div>
+    <div><dt>pp (puntos porcentuales)</dt><dd>Diferencia entre dos porcentajes: de 50 % a 60 % son +10 pp.</dd></div>
+    <div><dt>Backtest</dt><dd>Simular el pasado: hacer la predicción solo con lo que se sabía entonces y compararla con lo que pasó.</dd></div>
+    <div><dt>Brier y log loss</dt><dd>Errores de una predicción en forma de probabilidad: cuanto más bajos, mejor. Decir siempre 50 % da un Brier de 0,25.</dd></div>
+    <div><dt>AUC</dt><dd>Capacidad de distinguir ganadores de perdedores: 0,5 es azar y 1 es perfecto.</dd></div>
+    <div><dt>Calibración</dt><dd>Un modelo calibrado acierta tanto como dice: de las veces que da 70 %, se gana el 70 %.</dd></div>
+    <div><dt>Parche y meta</dt><dd>Un parche es una versión del juego; cada uno cambia qué campeones son fuertes (el «meta»).</dd></div>
+  </dl>
+</section>
+
+<section class="more wrap" id="mas">
+  <h2>Para profundizar</h2>
+  <div class="cols">
+    <div><h4>Informes PDF</h4><ul>
+      <li><a href="scouting/resumen_una_pagina.pdf">Scouting: resumen de una página</a></li>
+      <li><a href="rival/informe_ejemplo.pdf">Rival: informe de ejemplo</a></li>
+      {% if p.rival and p.rival.teams %}<li><a href="#rival">Rival: uno por equipo</a></li>{% endif %}
+    </ul></div>
+    <div><h4>Power BI</h4><p style="margin:0">Proyecto <a href="{{ repo }}/tree/main/powerbi">Heretics.pbip</a> con ficha de jugador, informe de rival, draft y probabilidad. Lee los datos de este repositorio.</p></div>
+    <div><h4>Método</h4><ul>
+      <li><a href="{{ repo }}/blob/main/docs/0_base_comun.md">Base común: ingesta, limpieza y Elo</a></li>
+      <li><a href="{{ repo }}/blob/main/data/schema.sql">Esquema SQL</a></li>
+      <li><a href="base_comun/cobertura_ligas.csv">Cobertura por liga y año (CSV)</a></li>
+    </ul></div>
+    <div><h4>Código</h4><p style="margin:0">Python, SQL, scikit-learn y GitHub Actions. <a href="{{ repo }}">Repositorio en GitHub</a>; se ejecuta entero con <code>python run_all.py</code>.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Datos: <a href="https://oracleselixir.com">Oracle's Elixir</a> (Tim Sevenhuysen) · fichas:
+    <a href="https://lol.fandom.com">Leaguepedia</a> (CC BY-SA 3.0). Proyecto no respaldado por Riot Games.
+    Código y metodología: <a href="{{ repo }}">{{ repo | replace("https://", "") }}</a>.
+  </div>
+</footer>
+
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="payload">{{ blob | safe }}</script>
+<script>
+{% raw %}
+(() => {
+"use strict";
+const D = JSON.parse(document.getElementById("payload").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const $ = (s) => document.querySelector(s);
+
+function el(tag, attrs, text, parent) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function sv(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const lin = (d0, d1, r0, r1) => (v) => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+const dec = (x, d = 2) => x == null ? "—" : x.toFixed(d).replace(".", ",").replace("-", "−");
+const pct = (x, d = 0) => x == null ? "—" : (100 * x).toFixed(d).replace(".", ",") + " %";
+function int(x) {
+  const s = Math.abs(Math.round(x)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (x < 0 ? "−" : "") + s;
+}
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const widthOf = (box) => Math.max(300, Math.round(box.getBoundingClientRect().width || 640));
+const redraws = [];
+let resizeTimer, lastW = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === lastW) return;
+  lastW = innerWidth; clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => redraws.forEach((f) => f()), 150);
+});
+// minúscula inicial salvo siglas (KDA, XP…)
+const lc = (t) => /^[A-ZÁÉÍÓÚ]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+
+// --- Tooltip (los textos entran siempre con textContent)
+const tip = $("#tip");
+function showTip(x, y, rows) {
+  tip.replaceChildren();
+  for (const [v, l, color] of rows) {
+    const r = el("div", { class: "tr" }, null, tip);
+    if (color) el("span", { class: "key", style: "background:" + color }, null, r);
+    el("b", {}, v, r);
+    if (l) el("span", {}, l, r);
+  }
+  tip.hidden = false;
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let left = x + 14, top = y + 14;
+  if (left + w > innerWidth - 8) left = x - w - 14;
+  if (top + h > innerHeight - 8) top = y - h - 14;
+  tip.style.left = Math.max(8, left) + "px"; tip.style.top = Math.max(8, top) + "px";
+}
+const hideTip = () => { tip.hidden = true; };
+function tipFor(node, rows) {
+  node.addEventListener("pointermove", (e) => showTip(e.clientX, e.clientY, rows()));
+  node.addEventListener("pointerleave", hideTip);
+  node.addEventListener("focus", () => { const b = node.getBoundingClientRect(); showTip(b.left + b.width / 2, b.bottom, rows()); });
+  node.addEventListener("blur", hideTip);
+}
+addEventListener("scroll", hideTip, { passive: true });
+
+function chips(box, options, current, onChange) {
+  box.replaceChildren();
+  for (const [value, label] of options) {
+    const b = el("button", { type: "button", class: "chip", "aria-pressed": String(value === current) }, label, box);
+    b.addEventListener("click", () => {
+      box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      onChange(value);
+    });
+  }
+}
+function table(box, head, rows) {
+  box.replaceChildren();
+  const t = el("table", {}, null, box);
+  const tr = el("tr", {}, null, t);
+  head.forEach((h) => el("th", {}, h, tr));
+  rows.forEach((r) => { const x = el("tr", {}, null, t); r.forEach((c) => el("td", {}, c, x)); });
+}
+const ROLES = [["Todos", "Todos"], ["Top", "Top"], ["Jungla", "Jungla"], ["Mid", "Mid"], ["ADC", "ADC"], ["Soporte", "Soporte"]];
+
+// =====================================================================
+// 1 · Scouting
+// =====================================================================
+function scoutingValidation() {
+  const box = $("#sc-val"); if (!box) return;
+  box.replaceChildren();
+  const v = D.scouting.val;
+  const rows = [["Score del portfolio", v.score, true], ["KDA en ERL", v.kda, false], ["Winrate del equipo", v.wr, false]].filter((r) => r[1]);
+  const W = widthOf(box), L = W < 420 ? 122 : 150, R = 44, top = 30, rowH = 46, H = top + rows.length * rowH + 30;
+  const lo = Math.min(-0.25, ...rows.map((r) => r[1].lo)) - 0.05, hi = 1;
+  const x = lin(lo, hi, L, W - R);
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img",
+    "aria-label": "Correlación con el rendimiento en LEC: " + rows.map((r) => `${r[0]} ${dec(r[1].r)}`).join(", ") }, box);
+  for (const t of [-0.25, 0, 0.25, 0.5, 0.75, 1]) {
+    if (t < lo) continue;
+    sv("line", { x1: x(t), x2: x(t), y1: top - 6, y2: H - 24, class: t === 0 ? "axis" : "grid" }, svg);
+    sv("text", { x: x(t), y: H - 8, "text-anchor": "middle" }, svg, dec(t));
+  }
+  if (W >= 480) {
+    sv("text", { x: x(0) + 5, y: top - 12, class: "note" }, svg, "← no anticipa nada");
+    sv("text", { x: x(1), y: top - 12, class: "note", "text-anchor": "end" }, svg, "anticipa todo →");
+  }
+  rows.forEach(([lab, c, main], i) => {
+    const y = top + i * rowH + rowH / 2;
+    const g = sv("g", { class: "hit", tabindex: 0, role: "img", "aria-label": `${lab}: ${dec(c.r)}, intervalo ${dec(c.lo)} a ${dec(c.hi)}` }, svg);
+    sv("rect", { class: "bg", x: 0, y: y - rowH / 2 + 3, width: W, height: rowH - 6, rx: 6, fill: "transparent" }, g);
+    sv("text", { x: L - 12, y: y + 4, "text-anchor": "end", class: main ? "lab strong" : "lab" }, g, lab);
+    sv("line", { x1: x(c.lo), x2: x(c.hi), y1: y, y2: y, class: main ? "ci main" : "ci" }, g);
+    sv("circle", { cx: x(c.r), cy: y, r: main ? 7 : 6, class: main ? "dot main" : "dot" }, g);
+    sv("text", { x: x(c.hi) + 8, y: y + 4, class: "val" }, g, dec(c.r));
+    tipFor(g, () => [[dec(c.r), lab], [`${dec(c.lo)} a ${dec(c.hi)}`, "margen al 95 %"]]);
+  });
+  return scoutingValidation;
+}
+
+function scoutingExplorer() {
+  const S = D.scouting; if (!S || !$("#sc-list")) return;
+  const P = S.players;
+  const st = { role: "Todos", league: "Todas", q: "", high: false, sel: null };
+  const counts = {};
+  P.forEach((p) => { counts[p.l] = (counts[p.l] || 0) + 1; });
+  const leagues = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+  const sel = $("#sc-league");
+  el("option", { value: "Todas" }, "Todas las ligas", sel);
+  leagues.forEach((l) => el("option", { value: l }, `${l} (${counts[l]})`, sel));
+  const reset = () => { st.sel = null; draw(); };
+  chips($("#sc-roles"), ROLES, "Todos", (r) => { st.role = r; reset(); });
+  sel.addEventListener("change", () => { st.league = sel.value; reset(); });
+  $("#sc-q").addEventListener("input", (e) => { st.q = e.target.value.trim().toLowerCase(); reset(); });
+  $("#sc-high").addEventListener("change", (e) => { st.high = e.target.checked; reset(); });
+
+  const match = (p) => (st.role === "Todos" || p.r === st.role) && (st.league === "Todas" || p.l === st.league)
+    && (!st.high || p.rel === "alta") && (!st.q || p.n.toLowerCase().includes(st.q) || p.t.toLowerCase().includes(st.q));
+
+  function draw() {
+    const f = P.filter(match);
+    const list = $("#sc-list"); list.replaceChildren();
+    $("#sc-count").textContent = f.length === 1 ? "1 jugador" : `${f.length} jugadores`;
+    if (!f.length) { el("p", { class: "muted" }, "Ningún jugador con esos filtros.", list); $("#sc-card").replaceChildren(); return; }
+    if (!st.sel || !f.includes(st.sel)) st.sel = f[0];
+    const shown = f.slice(0, 12);
+    if (!shown.includes(st.sel)) shown.push(st.sel);
+    shown.forEach((p) => {
+      const b = el("button", { type: "button", class: "prow", "aria-pressed": String(p === st.sel) }, null, list);
+      el("span", { class: "rk" }, String(f.indexOf(p) + 1), b);
+      const nm = el("span", { class: "nm" }, null, b);
+      el("b", {}, p.n, nm);
+      if (p.sl) el("span", { class: "badge" }, "lista corta", nm);
+      el("small", {}, `${p.r} · ${p.t} · ${p.l}`, nm);
+      const sc = el("span", { class: "sc", title: "Score (0-100, frente a su rol)" }, null, b);
+      const tr = el("span", { class: "mini" }, null, sc);
+      el("span", { style: `width:${p.s}%` }, null, tr);
+      el("b", {}, String(p.s), sc);
+      b.addEventListener("click", () => { st.sel = p; draw(); });
+    });
+    if (f.length > 12) el("small", { class: "muted", style: "padding:4px 8px" }, `… y ${f.length - 12} más (usa los filtros o el buscador)`, list);
+    card(st.sel);
+  }
+
+  function card(p) {
+    const c = $("#sc-card"); c.replaceChildren();
+    const t = el("h4", {}, p.n, c);
+    if (p.sl) el("span", { class: "badge" }, "lista corta", t);
+    el("div", { class: "muted", style: "font-size:14px" }, `${p.r} · ${p.t} (${p.l}) · ${p.g} partidas en ${S.year} · fiabilidad ${p.rel}`, c);
+    const sc = el("div", { class: "pc-score" }, null, c);
+    el("span", { class: "big" }, String(p.s), sc);
+    el("span", { class: "muted" }, "/ 100 · score frente a los de su rol", sc);
+    if (p.st) el("div", { style: "font-size:14px" }, "Estilo: " + p.st, c);
+    const items = S.metrics.map((m, i) => [m, p.p[i]]).filter((x) => x[1] != null);
+    const best = [...items].sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => lc(x[0]));
+    const weak = [...items].sort((a, b) => a[1] - b[1]).filter((x) => x[1] < 50).slice(0, 2).map((x) => lc(x[0]));
+    el("p", { class: "pc-sum" }, `Destaca en: ${best.join(", ")}. ` +
+      (weak.length ? `Por debajo de la mediana en: ${weak.join(" y ")}.` : "No está por debajo de la mediana en nada."), c);
+    const bars = el("div", { class: "pbars" }, null, c);
+    const who = p.r === "ADC" ? "ADC" : p.r === "Jungla" ? "junglas" : p.r === "Soporte" ? "soportes" : p.r.toLowerCase() + "s";
+    items.forEach(([m, v]) => {
+      const r = el("div", { class: "pbar", tabindex: 0, "aria-label": `${m}: percentil ${v}` }, null, bars);
+      el("span", {}, m, r);
+      const tr = el("span", { class: "track" }, null, r);
+      el("span", { class: "fill", style: `width:${Math.max(v, 1)}%` }, null, tr);
+      el("span", { class: "mid" }, null, tr);
+      el("b", {}, String(v), r);
+      tipFor(r, () => [[`Percentil ${v}`, `${m}: mejor que el ${v} % de los ${who} de las ERL`]]);
+    });
+    el("p", { class: "note" }, "La línea vertical marca el percentil 50: la mediana de su rol en las ERL esa temporada.", c);
+  }
+  draw();
+}
+
+// =====================================================================
+// 2 · Rival
+// =====================================================================
+function rival() {
+  const R = D.rival; if (!R || !$("#rv-teams")) return;
+  const names = Object.keys(R.teams);
+  if (!names.length) return;
+  let cur = names.includes("G2 Esports") ? "G2 Esports" : names[0];
+  chips($("#rv-teams"), names.map((n) => [n, n]), cur, (n) => { cur = n; draw(); });
+  const fmt = (kind, v) => v == null ? "—" : kind === "pct" ? pct(v) : kind === "int" ? int(v) : kind === "f1" ? dec(v, 1) : dec(v, 2);
+
+  function draw() {
+    const T = R.teams[cur];
+    const byName = Object.fromEntries(T.m.map((m) => [m[0], m]));
+    const tiles = $("#rv-tiles"); tiles.replaceChildren();
+    for (const [name, label, unit] of [["Winrate", "Winrate", ""], ["Duración media (min)", "Duración media", " min"], ["Dif. oro @15", "Oro de ventaja al 15", ""]]) {
+      const m = byName[name]; if (!m) continue;
+      const t = el("div", { class: "ktile" }, null, tiles);
+      el("div", { class: "l" }, label, t);
+      el("div", { class: "v" }, fmt(m[1], m[2]) + unit, t);
+      el("div", { class: "d" }, `media de la liga: ${fmt(m[1], m[3])}${unit}`, t);
+    }
+    const t = el("div", { class: "ktile" }, null, tiles);
+    el("div", { class: "l" }, "Partidas analizadas", t);
+    el("div", { class: "v" }, String(T.n), t);
+    el("div", { class: "d" }, T.league, t);
+
+    const rows = T.m.filter((m) => m[1] === "pct" && m[0] !== "Winrate" && m[2] != null && m[3] != null)
+      .sort((a, b) => Math.abs(b[2] - b[3]) - Math.abs(a[2] - a[3]));
+    const top3 = rows.slice(0, 3).map((m) => `${lc(m[0])} ${pct(m[2])} (liga ${pct(m[3])})`);
+    $("#rv-sum").textContent = top3.length ? `Lo que más distingue a ${cur}: ${top3.join(" · ")}.` : "";
+
+    const box = $("#rv-chart"); box.replaceChildren();
+    const W = widthOf(box), L = W < 480 ? 132 : 180, R2 = 48, rowH = 28, top = 8, H = top + rows.length * rowH + 26;
+    const x = lin(0, 1, L, W - R2);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": `${cur} frente a la media de la liga` }, box);
+    for (const tk of [0, 0.25, 0.5, 0.75, 1]) {
+      sv("line", { x1: x(tk), x2: x(tk), y1: top, y2: H - 22, class: tk === 0 ? "axis" : "grid" }, svg);
+      sv("text", { x: x(tk), y: H - 6, "text-anchor": "middle" }, svg, pct(tk));
+    }
+    rows.forEach((m, i) => {
+      const y = top + i * rowH + rowH / 2;
+      const g = sv("g", { class: "hit", tabindex: 0, role: "img", "aria-label": `${m[0]}: ${pct(m[2])}, liga ${pct(m[3])}` }, svg);
+      sv("rect", { class: "bg", x: 0, y: y - rowH / 2 + 2, width: W, height: rowH - 4, rx: 5, fill: "transparent" }, g);
+      sv("text", { x: L - 12, y: y + 4, "text-anchor": "end", class: "lab" }, g, m[0]);
+      sv("line", { x1: x(m[3]), x2: x(m[2]), y1: y, y2: y, class: "link" }, g);
+      sv("circle", { cx: x(m[3]), cy: y, r: 5, class: "dot" }, g);
+      sv("circle", { cx: x(m[2]), cy: y, r: 6, class: "dot main" }, g);
+      const right = m[2] >= m[3];
+      sv("text", { x: x(m[2]) + (right ? 10 : -10), y: y + 4, class: "val", "text-anchor": right ? "start" : "end" }, g, pct(m[2]));
+      tipFor(g, () => [[pct(m[2]), cur, css("--series-1")], [pct(m[3]), "media de la liga", css("--context")]]);
+    });
+    table($("#rv-table"), ["Indicador", cur, "Media de la liga"], T.m.map((m) => [m[0], fmt(m[1], m[2]), fmt(m[1], m[3])]));
+    const a = $("#rv-pdf");
+    if (T.pdf) { a.href = T.pdf; a.textContent = `Descargar el informe de ${cur} (PDF)`; a.hidden = false; } else a.hidden = true;
+  }
+  draw();
+  return draw;
+}
+
+// =====================================================================
+// 3 · Draft
+// =====================================================================
+function draft() {
+  const Dr = D.draft; if (!Dr || !$("#dr-chart") || !Dr.champs.length) return;
+  const C = Dr.champs;
+  let role = "Todos", q = "";
+  const dl = $("#dr-names");
+  [...C].sort((a, b) => a.c.localeCompare(b.c)).forEach((c) => el("option", { value: c.c }, null, dl));
+  chips($("#dr-roles"), ROLES, "Todos", (r) => { role = r; draw(); });
+  $("#dr-q").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); draw(); });
+  const named = new Set([...Dr.under.slice(0, 3), ...Dr.over.slice(0, 3)].map((c) => c.c));
+  const vals = C.flatMap((c) => [c.wr, c.adj]);
+  const lo = Math.floor((Math.min(...vals) - 0.01) * 20) / 20, hi = Math.ceil((Math.max(...vals) + 0.01) * 20) / 20;
+
+  function draw() {
+    const box = $("#dr-chart"); box.replaceChildren();
+    const W = widthOf(box), H = Math.round(Math.min(480, Math.max(320, W * 0.62))), L = 58, R = 20, T = 16, B = 46;
+    const x = lin(lo, hi, L, W - R), y = lin(lo, hi, H - B, T);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img",
+      "aria-label": "Dispersión por campeón: winrate aparente frente a corregido. La tabla de abajo tiene los mismos datos." }, box);
+    for (let t = lo; t <= hi + 1e-9; t += 0.05) {
+      sv("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, class: "grid" }, svg);
+      sv("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: "grid" }, svg);
+      sv("text", { x: x(t), y: H - B + 18, "text-anchor": "middle" }, svg, pct(t));
+      sv("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end" }, svg, pct(t));
+    }
+    sv("line", { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), class: "diag" }, svg);
+    sv("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "title" }, svg, "Winrate aparente (el que se ve en las estadísticas)");
+    const my = (T + H - B) / 2;
+    sv("text", { x: 14, y: my, "text-anchor": "middle", class: "title", transform: `rotate(-90 14 ${my})` }, svg, "Winrate corregido por el nivel del equipo");
+    sv("text", { x: L + 10, y: T + 16, class: "note" }, svg, "↖ Rinden más de lo que aparentan");
+    sv("text", { x: W - R - 10, y: H - B - 10, class: "note", "text-anchor": "end" }, svg, "Inflados por quien los elige ↘");
+
+    const on = (c) => role === "Todos" || c.r === role;
+    const pts = [...C].sort((a, b) => on(a) - on(b));
+    const found = q ? C.find((c) => c.c.toLowerCase() === q) || C.find((c) => c.c.toLowerCase().startsWith(q)) : null;
+    const dots = new Map();
+    for (const c of pts) dots.set(c, sv("circle", { cx: x(c.wr), cy: y(c.adj), r: on(c) ? 5 : 4, class: on(c) ? "pt" : "pt dim" }, svg));
+    // Etiqueta en la primera posición libre alrededor del punto (derecha, izquierda, arriba, abajo)
+    const placed = [];
+    const lab = (c) => {
+      const px = x(c.wr), py = y(c.adj), w = c.c.length * 7.4 + 4;
+      for (const [dx, dy, anchor] of [[9, 4, "start"], [-9, 4, "end"], [9, -11, "start"], [9, 19, "start"], [-9, -11, "end"], [-9, 19, "end"]]) {
+        const x0 = anchor === "start" ? px + dx : px + dx - w, b = { x0, x1: x0 + w, y0: py + dy - 12, y1: py + dy + 3 };
+        if (b.x0 < L || b.x1 > W - R || b.y0 < T) continue;
+        if (placed.some((o) => !(b.x1 < o.x0 || b.x0 > o.x1 || b.y1 < o.y0 || b.y0 > o.y1))) continue;
+        placed.push(b);
+        sv("text", { x: px + dx, y: py + dy, class: "val", "text-anchor": anchor }, svg, c.c);
+        return;
+      }
+    };
+    if (found) { const d = dots.get(found); d.classList.add("hot"); d.setAttribute("r", 7); svg.appendChild(d); lab(found); }
+    C.filter((c) => on(c) && named.has(c.c) && c !== found).forEach(lab);
+
+    // Capa de hover: el punto más cercano (radio 24 px), no hace falta acertar en el punto
+    const hit = sv("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+    let hot = null;
+    const clear = () => { if (hot && hot !== found) dots.get(hot).classList.remove("hot"); hot = null; };
+    hit.addEventListener("pointermove", (e) => {
+      const p = svgPoint(svg, e);
+      let best = null, bd = 24 * 24;
+      for (const c of C) {
+        if (!on(c)) continue;
+        const d = (x(c.wr) - p.x) ** 2 + (y(c.adj) - p.y) ** 2;
+        if (d < bd) { bd = d; best = c; }
+      }
+      clear();
+      if (!best) { hideTip(); return; }
+      hot = best; dots.get(best).classList.add("hot");
+      const diff = 100 * (best.adj - best.wr);
+      showTip(e.clientX, e.clientY, [[best.c, `${best.r} · ${best.pk} partidas`],
+        [pct(best.wr), "winrate aparente"], [pct(best.adj), "corregido por nivel"],
+        [(diff >= 0 ? "+" : "−") + Math.abs(diff).toFixed(0) + " pp", diff >= 0 ? "mejor de lo que parece" : "peor de lo que parece"],
+        [String(best.elo), "Elo medio de quien lo elige"]]);
+    });
+    hit.addEventListener("pointerleave", () => { clear(); hideTip(); });
+
+    const rows = C.filter(on).sort((a, b) => (b.adj - b.wr) - (a.adj - a.wr))
+      .map((c) => [c.c, c.r, String(c.pk), pct(c.pr), pct(c.wr), pct(c.adj), String(c.elo)]);
+    table($("#dr-table"), ["Campeón", "Rol", "Partidas", "Presencia", "Winrate aparente", "Corregido", "Elo de quien lo elige"], rows);
+  }
+  draw();
+  return draw;
+}
+
+// =====================================================================
+// 4 · Probabilidad de victoria
+// =====================================================================
+function winprob() {
+  const Wp = D.winprob; if (!Wp || !$("#wp-chart")) return;
+  const minutes = Object.keys(Wp.curve).sort((a, b) => a - b);
+  let minute = minutes.includes("15") ? "15" : minutes[0];
+  const slider = $("#wp-gold");
+  let gold = Number(slider.value);
+  const at = (m, g) => { const row = Wp.curve[m].find((r) => r[0] === g); return row ? row[1] : null; };
+  chips($("#wp-min"), minutes.map((m) => [m, "Minuto " + m]), minute, (m) => { minute = m; update(); });
+  slider.addEventListener("input", () => { gold = Number(slider.value); update(); });
+
+  function chart() {
+    const box = $("#wp-chart"); box.replaceChildren();
+    const W = widthOf(box), H = Math.round(Math.min(340, Math.max(260, W * 0.55))), L = 48, R = 14, T = 14, B = 44;
+    const x = lin(-8000, 8000, L, W - R), y = lin(0, 1, H - B, T);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img",
+      "aria-label": `Probabilidad de victoria según la ventaja de oro; minuto ${minute}, ${int(gold)} de oro: ${pct(at(minute, gold))}` }, box);
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+      sv("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), class: t === 0 ? "axis" : "grid" }, svg);
+      sv("text", { x: L - 8, y: y(t) + 4, "text-anchor": "end" }, svg, pct(t));
+    }
+    for (const g of (W < 460 ? [-8000, 0, 8000] : [-8000, -4000, 0, 4000, 8000])) {
+      sv("line", { x1: x(g), x2: x(g), y1: T, y2: H - B, class: g === 0 ? "axis" : "grid" }, svg);
+      sv("text", { x: x(g), y: H - B + 18, "text-anchor": g === -8000 ? "start" : g === 8000 ? "end" : "middle" }, svg, (g > 0 ? "+" : "") + int(g));
+    }
+    sv("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "title" }, svg, "Ventaja de oro del equipo");
+    const path = (m) => Wp.curve[m].map((r, i) => `${i ? "L" : "M"}${x(r[0]).toFixed(1)},${y(r[1]).toFixed(1)}`).join("");
+    minutes.filter((m) => m !== minute).forEach((m) => sv("path", { d: path(m), class: "line" }, svg));
+    sv("path", { d: path(minute), class: "line main" }, svg);
+    const cross = sv("line", { y1: T, y2: H - B, class: "cross", visibility: "hidden" }, svg);
+    sv("line", { x1: x(gold), x2: x(gold), y1: T, y2: H - B, class: "marker" }, svg);
+    sv("circle", { cx: x(gold), cy: y(at(minute, gold)), r: 6, class: "dot main" }, svg);
+    const hit = sv("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent", style: "cursor:pointer" }, svg);
+    const snap = (e) => Math.max(-8000, Math.min(8000, Math.round((-8000 + (svgPoint(svg, e).x - L) / (W - L - R) * 16000) / 250) * 250));
+    hit.addEventListener("pointermove", (e) => {
+      const g = snap(e);
+      cross.setAttribute("x1", x(g)); cross.setAttribute("x2", x(g)); cross.setAttribute("visibility", "visible");
+      showTip(e.clientX, e.clientY, [[(g > 0 ? "+" : "") + int(g) + " de oro", ""],
+        ...minutes.map((m) => [pct(at(m, g)), "minuto " + m, m === minute ? css("--series-1") : css("--context")])]);
+    });
+    hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+    hit.addEventListener("click", (e) => { gold = snap(e); slider.value = gold; hideTip(); update(); });
+  }
+
+  function update() {
+    const p = at(minute, gold);
+    $("#wp-p").textContent = pct(p);
+    $("#wp-gv").textContent = (gold > 0 ? "+" : "") + int(gold);
+    $("#wp-sent").textContent = gold === 0 ? `Con el oro igualado en el minuto ${minute}, la partida está al ${pct(p)}.`
+      : `Con ${int(Math.abs(gold))} de oro ${gold > 0 ? "de ventaja" : "de desventaja"} en el minuto ${minute}, el equipo gana ${(() => { const n = Math.round(p * 10); return n === 0 ? "menos de 1" : n === 10 ? "casi 10" : n === 1 ? "1" : "unas " + n; })()} de cada 10 partidas.`;
+    const mins = $("#wp-mins"); mins.replaceChildren();
+    minutes.forEach((m) => { const d = el("div", { class: m === minute ? "on" : "" }, null, mins); el("b", {}, pct(at(m, gold)), d); d.append("min " + m); });
+    chart();
+  }
+
+  // ¿Cuándo está decidida?
+  function decided() {
+    const box = $("#wp-dec");
+    if (!box || !Wp.decided.length) return;
+    box.replaceChildren();
+    const W2 = widthOf(box), H2 = 210, L2 = 44, T2 = 26, B2 = 30, n = Wp.decided.length;
+    const band = (W2 - L2) / n, bw = Math.min(24, band * 0.5);
+    const y2 = lin(0, 1, H2 - B2, T2);
+    const s2 = sv("svg", { viewBox: `0 0 ${W2} ${H2}`, class: "chart", role: "img",
+      "aria-label": "Partidas decididas por minuto: " + Wp.decided.map((d) => `minuto ${d[0]} ${pct(d[1])}`).join(", ") }, box);
+    for (const t of [0, 0.5, 1]) {
+      sv("line", { x1: L2, x2: W2, y1: y2(t), y2: y2(t), class: t === 0 ? "axis" : "grid" }, s2);
+      sv("text", { x: L2 - 8, y: y2(t) + 4, "text-anchor": "end" }, s2, pct(t));
+    }
+    Wp.decided.forEach(([m, sh], i) => {
+      const cx = L2 + band * (i + 0.5), top = y2(sh), r = Math.min(4, y2(0) - top);
+      const g = sv("g", { class: "hit", tabindex: 0, role: "img", "aria-label": `Minuto ${m}: ${pct(sh)} decididas` }, s2);
+      sv("rect", { class: "bg", x: cx - band / 2 + 4, y: T2 - 20, width: band - 8, height: H2 - B2 - T2 + 20, rx: 6, fill: "transparent" }, g);
+      sv("path", { class: "col", d: `M${cx - bw / 2},${y2(0)} V${top + r} Q${cx - bw / 2},${top} ${cx - bw / 2 + r},${top} H${cx + bw / 2 - r} Q${cx + bw / 2},${top} ${cx + bw / 2},${top + r} V${y2(0)} Z` }, g);
+      sv("text", { x: cx, y: top - 7, "text-anchor": "middle", class: "val" }, g, pct(sh));
+      sv("text", { x: cx, y: H2 - 10, "text-anchor": "middle" }, g, "Minuto " + m);
+      tipFor(g, () => [[pct(sh), `de las partidas ya decididas en el minuto ${m}`]]);
+    });
+  }
+  update();
+  decided();
+  return () => { chart(); decided(); };
+}
+
+for (const f of [scoutingValidation, scoutingExplorer, rival, draft, winprob]) {
+  try { const r = f(); if (typeof r === "function") redraws.push(r); } catch (err) { console.error(f.name, err); }
+}
+})();
+{% endraw %}
+</script>
+</body>
+</html>

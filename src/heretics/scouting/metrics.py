@@ -63,16 +63,28 @@ def normalize(df: pd.DataFrame, min_group: int = 30) -> pd.DataFrame:
 
 
 def player_seasons(z: pd.DataFrame, settings: Settings, coefs: pd.DataFrame | None = None) -> pd.DataFrame:
-    """Una fila por jugador, año y rol: métricas brutas, z encogidas, score compuesto y fiabilidad."""
+    """Una fila por jugador, año, rol y nivel (LEC / ERL): métricas brutas, z encogidas, score y fiabilidad.
+
+    LEC y ERL van en filas separadas: un jugador que ese año jugó en las dos (p. ej. con la academia y con el
+    primer equipo) tiene una temporada de cada nivel, y la de LEC lo saca de la lista de candidatos.
+    """
     sc = settings["scouting"]
     k = float(sc["shrinkage_k"])
-    g = z.groupby(["playerid", "year", "position"])
+    cross = set(settings.cross_leagues)
+    # Liga y equipo de la temporada: los de su liga doméstica (los torneos cruzados como EMEA Masters no cuentan)
+    z = z.assign(_dom=~z["league"].isin(cross))
+    keys = ["playerid", "year", "position", "level"]
+    home = (z[z["_dom"]].groupby(keys)
+            .agg(league=("league", lambda s: s.mode().iat[0]), teamid=("teamid", lambda s: s.mode().iat[0])))
+    g = z.groupby(keys)
     agg = g.agg(
         games=("gameid", "nunique"), wins=("result", "sum"),
-        league=("league", lambda s: s.mode().iat[0]), level=("level", lambda s: s.mode().iat[0]),
-        teamid=("teamid", lambda s: s.mode().iat[0]), champions=("champion", "nunique"),
-        last_date=("date", "max"),
-    )
+        league_any=("league", lambda s: s.mode().iat[0]), teamid_any=("teamid", lambda s: s.mode().iat[0]),
+        champions=("champion", "nunique"), last_date=("date", "max"),
+    ).join(home)
+    agg["league"] = agg["league"].fillna(agg["league_any"])
+    agg["teamid"] = agg["teamid"].fillna(agg["teamid_any"])
+    agg = agg.drop(columns=["league_any", "teamid_any"])
     raw = g[GAME_METRICS].mean().add_prefix("raw_")
     zz = g[[f"z_{m}" for m in GAME_METRICS]].mean()
     out = agg.join(raw).join(zz).reset_index()

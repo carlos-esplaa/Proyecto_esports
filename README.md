@@ -10,6 +10,31 @@
 > Con los datos reales basta con `python run_all.py --mode real` ([cómo conseguirlos](data/README.md)): el
 > código es el mismo y se ha probado de extremo a extremo con CSV reales de Oracle's Elixir.
 
+## Qué sale con los datos reales
+
+Ejecutado con Oracle's Elixir 2020–2026 (**40.380 partidas de 33 ligas, hasta el 06/12/2026**):
+
+- **Scouting: el score anticipa quién rinde en LEC; el KDA y el winrate, no.** En los **81 jugadores que
+  saltaron de una ERL a LEC**, el score en ERL tiene una correlación de **0,46 [0,26; 0,62]** con su
+  rendimiento posterior en LEC, frente a **0,07** del KDA y **0,07** del winrate del equipo. De los que estaban
+  en la mitad alta del score, el 54 % rindió por encima de la mediana de LEC; en la mitad baja, el 20 %.
+  Lista corta 2026: Looki y Deadly (bot, LFL), Zicssi y Thayger (jungla, LFL), Sayn (mid, AL), Mercy9 (mid, LES),
+  Piero (support, LFL), Batuuu (support, LES), Irrelevant (top, PRM) y Kozi (top, LES).
+- **Probabilidad de victoria: con 2.000 de oro de ventaja al minuto 15 se gana el 75 % de las veces.** El
+  modelo, evaluado en 5.976 partidas posteriores al entrenamiento, está bien calibrado (error de calibración
+  0,02; AUC 0,83 al 15), y solo en el 34 % de las partidas el ganador ya está por encima del 80 % al minuto 15.
+- **Draft: el nivel del equipo explica casi todo lo predecible.** Añadir los campeones al Elo apenas mejora la
+  predicción en parches no vistos (log loss 0,6298 frente a 0,6305), y ninguna pareja de campeones supera el
+  margen de ruido. Lo que sí aparece son picks que ganan más de lo que el nivel de quien los elige explica
+  (Qiyana jungla, +10 pp con 141 partidas).
+- **Informe de rival: la media de la liga es tan buena como el historial del rival.** En 182 semanas de LEC,
+  el informe no predice los picks, los bans, el primer dragón ni la duración mejor que la media de la liga.
+  La conclusión práctica es que el informe sirve para describir el estilo del rival; para predecir su próxima
+  partida no supera a la media de la liga.
+
+Los resultados reales se guardan en `reports_real/` (no versionado); la web los publica cuando el workflow
+consigue descargar los datos.
+
 **Web del portfolio:** [carlos-esplaa.github.io/Proyecto_esports](https://carlos-esplaa.github.io/Proyecto_esports).
 Un workflow de GitHub Actions la regenera dos veces por semana con los datos de Oracle's Elixir más recientes
 (si la descarga falla, mantiene los últimos datos que consiguió). **Power BI:** [powerbi/Heretics.pbip](powerbi/README.md),

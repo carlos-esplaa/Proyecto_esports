@@ -21,7 +21,9 @@ otras ligas grandes (más partidas por parche). Ventana móvil de los últimos 6
    hacia 0,5 con un prior de 20 partidas. Un campeón que solo juegan los dos mejores equipos tendrá winrate
    bruto alto y ajustado normal: ese es el «sobrevalorado».
 3. **Sinergias**: lo que gana una pareja (top-jungla, mid-jungla, ADC-soporte) por encima de la suma de cada
-   campeón por separado, con el mismo suavizado.
+   campeón por separado, con el mismo suavizado. Solo se recomienda practicar una pareja si su sinergia supera
+   el margen de ruido de un winrate con esa muestra (±1,96·√(0,25/n): ±21 pp con 21 partidas); con los datos
+   reales de 2026 ninguna lo supera.
 4. **Arquetipos de composición** (engage, poke, pick-off, proteger al carry, split push, escalado, early) a
    partir de etiquetas manuales por campeón en
    [data/reference/champion_tags.csv](../data/reference/champion_tags.csv).

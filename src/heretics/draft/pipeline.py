@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from .. import db
@@ -177,20 +178,35 @@ def run(settings: Settings | None = None) -> dict:
         findings.append(f"**No copiar {o['champion']} por su winrate**: bruto {o['winrate']:.0%} pero ajustado "
                         f"{o['adj_wr']:.0%}; lo eligen equipos con Elo medio {o['elo_pickers']:.0f}.")
     if len(syn):
-        s = syn.iloc[0]
-        if s["synergy"] >= 0.03:
+        # Ruido de un winrate con n partidas: ±1.96·sqrt(0.25/n). Solo se recomienda practicar una pareja
+        # cuya sinergia supera ese margen; si no, se avisa de que no se distingue del azar.
+        syn_ci = 1.96 * np.sqrt(0.25 / syn["n"].astype(float))
+        solid = syn[syn["synergy"] > syn_ci]
+        if len(solid):
+            s = solid.iloc[0]
             findings.append(f"**Pareja {s['champ_a']} + {s['champ_b']}** ({s['pair']}): {100 * s['synergy']:+.1f} pp sobre "
-                            f"lo esperable por separado (n={int(s['n'])}); vale la pena practicarla como combinación.")
+                            f"lo esperable por separado (n={int(s['n'])}, por encima del ruido); vale la pena "
+                            f"practicarla como combinación.")
         else:
-            findings.append(f"**No forzar parejas**: la mejor ({s['champ_a']} + {s['champ_b']}, n={int(s['n'])}) solo suma "
-                            f"{100 * s['synergy']:+.1f} pp sobre lo esperable por separado; las parejas fuertes lo son por "
-                            f"cada campeón, no por la combinación.")
+            s = syn.iloc[0]
+            margin = 1.96 * np.sqrt(0.25 / float(s["n"]))
+            findings.append(f"**No forzar parejas**: la mejor ({s['champ_a']} + {s['champ_b']}, n={int(s['n'])}) suma "
+                            f"{100 * s['synergy']:+.1f} pp sobre lo esperable por separado, dentro del margen de ruido "
+                            f"(±{100 * margin:.0f} pp con esa muestra); las parejas fuertes lo son por cada campeón, "
+                            f"no por la combinación.")
     full = agg.set_index("model")
     gain = full.loc["Solo Elo + lado", "log_loss"] - full.loc["Campeones + Elo + lado", "log_loss"]
-    model_txt = (f"Añadir los campeones al Elo {'mejora' if gain > 0 else 'no mejora'} la predicción en parches no vistos "
-                 f"(log loss {full.loc['Campeones + Elo + lado', 'log_loss']:.4f} vs {full.loc['Solo Elo + lado', 'log_loss']:.4f}): "
-                 + ("el draft aporta información, aunque el nivel del equipo pesa mucho más."
-                    if gain > 0 else "con estos datos el draft no aporta señal estable más allá del nivel del equipo."))
+    ll_full, ll_elo = full.loc["Campeones + Elo + lado", "log_loss"], full.loc["Solo Elo + lado", "log_loss"]
+    cmp_txt = f"(log loss {ll_full:.4f} vs {ll_elo:.4f})"
+    if gain >= 0.002:
+        model_txt = (f"Añadir los campeones al Elo mejora la predicción en parches no vistos {cmp_txt}: el draft aporta "
+                     f"información, aunque el nivel del equipo pesa mucho más.")
+    elif gain > -0.002:
+        model_txt = (f"Añadir los campeones al Elo apenas cambia la predicción en parches no vistos {cmp_txt}: el "
+                     f"draft aporta como mucho una señal pequeña; el nivel del equipo explica casi todo lo predecible.")
+    else:
+        model_txt = (f"Añadir los campeones al Elo empeora la predicción en parches no vistos {cmp_txt}: con estos "
+                     f"datos el draft no aporta señal estable más allá del nivel del equipo.")
 
     # Salidas
     demo_note = demo_truth_check(over, under) if demo else ""

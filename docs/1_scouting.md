@@ -46,6 +46,12 @@ Resultados de la última ejecución, tabla de casos y figura en
 ρ = 0,42 [0,01; 0,78], por encima del KDA (0,31) y similar al winrate del equipo (0,48), con intervalos que se
 solapan. Por eso el resumen presenta la lista como **indicativa**, no como una predicción.
 
+**Con los datos reales (Oracle's Elixir 2020–2026):** 81 saltos ERL → LEC, ρ = **0,46 [0,26; 0,62]**, frente
+a 0,07 del KDA y 0,07 del winrate del equipo, cuyos intervalos incluyen el cero. De la mitad alta del score,
+el 54 % rindió por encima de la mediana de LEC (mitad baja: 20 %); AUC 0,73 para distinguir a quien ascendió.
+Cada temporada de un jugador se separa por nivel: las partidas de LEC y las de ERL de un mismo año no se
+mezclan, y la liga y el equipo salen de sus partidas domésticas (no de EMEA Masters).
+
 ## Entregables
 
 | Fichero | Para quién |

@@ -41,7 +41,7 @@ Resumen para el staff: [resumen_draft.md](resumen_draft.md) · Dashboard: [dashb
 | Solo campeones + lado | 0.6394 | 0.2232 | 0.6961 | 451 |
 | Solo lado (referencia) | 0.6935 | 0.2502 | 0.5000 | 451 |
 
-Añadir los campeones al Elo no mejora la predicción en parches no vistos (log loss 0.5890 vs 0.5883): con estos datos el draft no aporta señal estable más allá del nivel del equipo.
+Añadir los campeones al Elo apenas cambia la predicción en parches no vistos (log loss 0.5890 vs 0.5883): el draft aporta como mucho una señal pequeña; el nivel del equipo explica casi todo lo predecible.
 
 ![Modelo](fig_modelo.png)
 

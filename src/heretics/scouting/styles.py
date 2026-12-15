@@ -61,9 +61,9 @@ def fit_styles(seasons: pd.DataFrame, features: list[str], min_games: int, seed:
                 names[c] = f"{n} ({seen[n]})"
         part["style"] = part["style_cluster"].map(names)
         part["style_silhouette"] = round(float(sil), 3)
-        out.append(part[["playerid", "year", "position", "style_cluster", "style", "style_silhouette"]])
+        out.append(part[["playerid", "year", "position", "level", "style_cluster", "style", "style_silhouette"]])
     return pd.concat(out, ignore_index=True) if out else pd.DataFrame(
-        columns=["playerid", "year", "position", "style_cluster", "style", "style_silhouette"])
+        columns=["playerid", "year", "position", "level", "style_cluster", "style", "style_silhouette"])
 
 
 def similar_players(candidates: pd.DataFrame, references: pd.DataFrame, features: list[str],

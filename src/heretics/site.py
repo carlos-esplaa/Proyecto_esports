@@ -109,7 +109,7 @@ def draft_card(d: Path) -> dict | None:
         ll = w["w"] / w["n"]  # media ponderada por partidas, igual que en RESULTADOS.md
         if {"Campeones + Elo + lado", "Solo Elo + lado"} <= set(ll.index):
             gain = ll["Solo Elo + lado"] - ll["Campeones + Elo + lado"]
-            kpis.append({"v": "sí" if gain > 0 else "no",
+            kpis.append({"v": "sí" if gain >= 0.002 else ("apenas" if gain > -0.002 else "no"),
                          "l": "¿el draft mejora al Elo en parches no vistos? (log loss "
                               f"{_num(ll['Campeones + Elo + lado'], 3)} vs {_num(ll['Solo Elo + lado'], 3)})"})
     from .draft.analysis import classify

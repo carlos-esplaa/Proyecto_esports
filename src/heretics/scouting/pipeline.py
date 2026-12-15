@@ -33,7 +33,7 @@ def build(settings: Settings) -> dict:
     z = M.normalize(games, int(sc["min_group_games"]))
     seasons = M.player_seasons(z, settings, coefs)
     styles = fit_styles(seasons, sc["style_features"], min_games, settings.seed)
-    seasons = seasons.merge(styles, on=["playerid", "year", "position"], how="left")
+    seasons = seasons.merge(styles, on=["playerid", "year", "position", "level"], how="left")
 
     cases = promotion_cases(seasons, min_games)
     val = validate(cases, seasons, min_games, settings.seed)
@@ -41,7 +41,12 @@ def build(settings: Settings) -> dict:
     if not (seasons["level"] == "erl").any():
         raise RuntimeError("No hay partidas de ligas ERL en los datos cargados (revisa leagues.erl en "
                            "config/settings.yaml y los años de real_data.years).")
-    year = int(seasons.loc[seasons["level"] == "erl", "year"].max())
+    # Temporada más reciente con muestra: Oracle's Elixir puede traer ya unas pocas partidas de la siguiente
+    # (clasificatorias), y elegir esa dejaría el ranking casi vacío.
+    erl_ok = seasons[(seasons["level"] == "erl") & (seasons["games"] >= min_games)]
+    per_year = erl_ok.groupby("year")["playerid"].nunique()
+    enough = per_year[per_year >= int(sc.get("min_candidates", 40))]
+    year = int(enough.index.max() if len(enough) else seasons.loc[seasons["level"] == "erl", "year"].max())
     in_lec = set(seasons.loc[(seasons["level"] == "top") & (seasons["year"] == year), "playerid"])
     cand = seasons[(seasons["level"] == "erl") & (seasons["year"] == year) & (seasons["games"] >= min_games)
                    & ~seasons["playerid"].isin(in_lec)].copy()

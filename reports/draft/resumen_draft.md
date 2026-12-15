@@ -30,8 +30,8 @@ Buen winrate bruto que se explica sobre todo por el nivel de los equipos que los
 
 1. **Priorizar Vex** (Mid): gana +13.4 pp por encima de lo esperado por el nivel de quien lo juega (n=17) con solo un 21% de presencia. Con esa muestra es un candidato para probar en scrims, no una certeza.
 2. **No copiar Zilean por su winrate**: bruto 65% pero ajustado 52%; lo eligen equipos con Elo medio 1643.
-3. **No forzar parejas**: la mejor (Kalista + Zilean, n=17) solo suma +2.0 pp sobre lo esperable por separado; las parejas fuertes lo son por cada campeón, no por la combinación.
+3. **No forzar parejas**: la mejor (Kalista + Zilean, n=17) suma +2.0 pp sobre lo esperable por separado, dentro del margen de ruido (±24 pp con esa muestra); las parejas fuertes lo son por cada campeón, no por la combinación.
 
-_Modelo:_ Añadir los campeones al Elo no mejora la predicción en parches no vistos (log loss 0.5890 vs 0.5883): con estos datos el draft no aporta señal estable más allá del nivel del equipo.
+_Modelo:_ Añadir los campeones al Elo apenas cambia la predicción en parches no vistos (log loss 0.5890 vs 0.5883): el draft aporta como mucho una señal pequeña; el nivel del equipo explica casi todo lo predecible.
 
 **Comprobación contra la verdad simulada (solo demo):** el generador «plantó» 8 campeones sobrevalorados y 8 infravalorados. De los 5 señalados como sobrevalorados, 3 son plantados; de los 5 infravalorados, 0 lo son. (No todos los plantados tienen partidas suficientes en la ventana actual.)
